@@ -16,3 +16,190 @@ differences: 22
 ######## later-tweaks
 new home
 logged in after about 1 s
+recorded 107 keys, theme org.kde.breezedark.desktop
+-- later changes by the user: cursor theme, font size 12, second panel height 50
+kdedefaults identical
+undone to org.kde.breezedark.desktop; kept 1 later choices
+== after the undo, same session
+DIFFERS     config/dconf/user
+KEY config/gtk-3.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> stubcursors
+KEY config/gtk-3.0/settings.ini [Settings] gtk-font-name: Noto Sans,  11 -> Noto Sans,  12
+KEY config/gtk-4.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> stubcursors
+KEY config/gtk-4.0/settings.ini [Settings] gtk-font-name: Noto Sans,  11 -> Noto Sans,  12
+KEY config/kcminputrc [Mouse] cursorTheme: Breeze_Light -> stubcursors
+KEY config/kdeglobals [General] font: Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1 -> Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 50
+DIFFERS     config/xsettingsd/xsettingsd.conf
+differences: 30
+   (of these 21 are the installed files)
+== after one more login
+DIFFERS     config/dconf/user
+DIFFERS     config/gtk-3.0/assets/close-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/close-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-normal.svg
+KEY config/gtk-3.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> stubcursors
+KEY config/gtk-3.0/settings.ini [Settings] gtk-font-name: Noto Sans,  11 -> Noto Sans,  12
+KEY config/gtk-4.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> stubcursors
+KEY config/gtk-4.0/settings.ini [Settings] gtk-font-name: Noto Sans,  11 -> Noto Sans,  12
+KEY config/kcminputrc [Mouse] cursorTheme: Breeze_Light -> stubcursors
+KEY config/kdeglobals [General] font: Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1 -> Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 50
+DIFFERS     config/xsettingsd/xsettingsd.conf
+differences: 54
+
+######## later-scheme
+new home
+logged in after about 1 s
+recorded 107 keys, theme org.kde.breezedark.desktop
+-- later change by the user: colour scheme BreezeDark
+kdedefaults identical
+undone to org.kde.breezedark.desktop; kept 124 later choices
+== after the undo, same session
+DIFFERS     config/dconf/user
+DIFFERS     config/gtk-3.0/assets/close-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/close-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-normal.svg
+DIFFERS     config/gtk-3.0/colors.css
+KEY config/gtk-3.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+DIFFERS     config/gtk-4.0/colors.css
+KEY config/gtk-4.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/kdeglobals [General] ColorScheme: BreezeClassic -> BreezeDark
+KEY config/kdeglobals [General] ColorSchemeHash: 8cd8f7664300c9b5a7a7f59a5fc1a83d4fe62ab3 -> 27363f5706202c1c8261fbda7381ddaab8ad48f3
+KEY config/kdeglobals [WM] activeBackground: 78,176,128 -> 39,44,49
+KEY config/kdeglobals [WM] activeForeground: 0,0,0 -> 252,252,252
+KEY config/kdeglobals [WM] inactiveBackground: 239,240,241 -> 32,36,40
+KEY config/kdeglobals [WM] inactiveBlend: 75,71,67 -> 161,169,177
+KEY config/kdeglobals [WM] inactiveForeground: 189,195,199 -> 161,169,177
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
+DIFFERS     config/xsettingsd/xsettingsd.conf
+differences: 120
+   (of these 21 are the installed files)
+== after one more login
+DIFFERS     config/dconf/user
+DIFFERS     config/gtk-3.0/assets/close-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/close-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-normal.svg
+DIFFERS     config/gtk-3.0/colors.css
+KEY config/gtk-3.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+DIFFERS     config/gtk-4.0/colors.css
+KEY config/gtk-4.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/kdeglobals [General] ColorScheme: BreezeClassic -> BreezeDark
+KEY config/kdeglobals [General] ColorSchemeHash: 8cd8f7664300c9b5a7a7f59a5fc1a83d4fe62ab3 -> 27363f5706202c1c8261fbda7381ddaab8ad48f3
+KEY config/kdeglobals [WM] activeBackground: 78,176,128 -> 39,44,49
+KEY config/kdeglobals [WM] activeForeground: 0,0,0 -> 252,252,252
+KEY config/kdeglobals [WM] inactiveBackground: 239,240,241 -> 32,36,40
+KEY config/kdeglobals [WM] inactiveBlend: 75,71,67 -> 161,169,177
+KEY config/kdeglobals [WM] inactiveForeground: 189,195,199 -> 161,169,177
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
+DIFFERS     config/xsettingsd/xsettingsd.conf
+differences: 120
+
+######## no-session
+new home
+logged in after about 1 s
+recorded 107 keys, theme org.kde.breezedark.desktop
+-- undo while logged out (no display, no plasmashell)
+kdedefaults identical
+undone to org.kde.breezedark.desktop; kept 0 later choices
+== after the undo, same session
+DIFFERS     config/dconf/user
+DIFFERS     config/gtk-3.0/assets/close-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/close-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-normal.svg
+DIFFERS     config/gtk-3.0/colors.css
+KEY config/gtk-3.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-3.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze
+DIFFERS     config/gtk-4.0/colors.css
+KEY config/gtk-4.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-4.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
+DIFFERS     config/xsettingsd/xsettingsd.conf
+ONLY BEFORE share/klipper/history3.sqlite-shm
+ONLY BEFORE share/klipper/history3.sqlite-wal
+differences: 54
+   (of these 21 are the installed files)
+== after one more login
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
+differences: 22

@@ -1,29 +1,29 @@
 new home
-logged in after about 0 s
+logged in after about 1 s
 s "2"
-s "22"
+s "20"
 activities, desktops, panels:
 s "2 2 2"
 == control: differences caused by one plain logout and login
 differences: 0
 == record
-recorded 113 keys, theme org.kde.breezedark.desktop
+recorded 107 keys, theme org.kde.breezedark.desktop
 
-real	0m0.828s
-user	0m0.527s
-sys	0m0.311s
+real	0m0.676s
+user	0m0.473s
+sys	0m0.213s
 == install and use
 apply invoked=1 selectedContents=319
-361.514 [40489 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
-361.553 [40489 svc] anim: wrote 0.5
-361.577 [40489 svc] shadow: wrote 128
-361.598 [40489 svc] align: wrote AlignLeft
-361.611 [40489 svc] panel 2: height 46 -> 60
-361.619 [40489 svc] panel 20: height 30 -> 60
-366.319 [40582 svc] start id=org.example.booted.light XDG_CONFIG_DIRS=/home/lab/.co
-371.531 [40683 svc] start id=org.example.booted.light XDG_CONFIG_DIRS=/home/lab/.co
-381.152 [40981 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
-386.752 [41088 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+252.649 [72985 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+252.696 [72985 svc] anim: wrote 0.5
+252.724 [72985 svc] shadow: wrote 128
+252.751 [72985 svc] align: wrote AlignLeft
+252.857 [72985 svc] panel 2: height 46 -> 60
+252.872 [72985 svc] panel 18: height 30 -> 60
+257.384 [73081 svc] start id=org.example.booted.light XDG_CONFIG_DIRS=/home/lab/.co
+263.719 [73197 svc] start id=org.example.booted.light XDG_CONFIG_DIRS=/home/lab/.co
+273.659 [73439 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+279.901 [73555 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
 == while the theme was active (only what changed against the baseline, colours left out)
 KEY config/breezerc [Common] ShadowStrength: None -> 128
 KEY config/breezerc [Windeco] TitleAlignment: None -> AlignLeft
@@ -80,19 +80,19 @@ KEY config/kdeglobals [WM] inactiveBlend: 75,71,67 -> 161,169,177
 KEY config/kdeglobals [WM] inactiveForeground: 189,195,199 -> 161,169,177
 DIFFERS     config/ksplashrc
 DIFFERS     config/plasmarc
-KEY config/plasmashellrc [PlasmaViews][Panel 20][Defaults] thickness: 30 -> 60
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 60
 KEY config/plasmashellrc [PlasmaViews][Panel 2][Defaults] thickness: 46 -> 60
 DIFFERS     config/xsettingsd/xsettingsd.conf
 differences: 142
 == undo step 0: follower off, extras off
-387.063 [41088 svc] done id=org.example.booted.dark
-396.108 [41380 off] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
-396.133 [41380 off] anim: removed
-396.152 [41380 off] shadow: removed
-396.173 [41380 off] align: removed
-396.183 [41380 off] panel 2: restored 46
-396.195 [41380 off] panel 20: restored 30
-396.203 [41380 off] done id=off-requested
+280.178 [73555 svc] done id=org.example.booted.dark
+289.742 [73799 off] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+289.768 [73799 off] anim: removed
+289.794 [73799 off] shadow: removed
+289.813 [73799 off] align: removed
+289.826 [73799 off] panel 18: restored 30
+289.841 [73799 off] panel 2: restored 46
+289.850 [73799 off] done id=off-requested
 == undo A: only re-apply the previous theme
 DIFFERS     config/dconf/user
 DIFFERS     config/gtk-3.0/assets/close-active.svg
@@ -131,17 +131,18 @@ DIFFERS     config/kcminputrc
 KEY config/kdeglobals [General] ColorScheme: BreezeClassic -> None
 KEY config/kdeglobals [General] ColorSchemeHash: 8cd8f7664300c9b5a7a7f59a5fc1a83d4fe62ab3 -> 27363f5706202c1c8261fbda7381ddaab8ad48f3
 KEY config/kdeglobals [Icons] Theme: stubicons -> None
-KEY config/kdeglobals [KDE] DefaultDarkLookAndFeel: None -> org.example.booted.dark
-KEY config/kdeglobals [KDE] DefaultLightLookAndFeel: None -> org.example.booted.light
 KEY config/kdeglobals [KDE] widgetStyle: Fusion -> None
+KEY config/kdeglobals [WM] activeBackground: 78,176,128 -> 39,44,49
+KEY config/kdeglobals [WM] activeForeground: 0,0,0 -> 252,252,252
    plus 61 colour keys
 == undo B: previous theme, then every recorded key
 kdedefaults identical
-undone to org.kde.breezedark.desktop
+undone to org.kde.breezedark.desktop; kept 0 later choices
 
-real	0m1.834s
-user	0m1.092s
-sys	0m0.529s
+real	0m2.688s
+user	0m1.695s
+sys	0m0.845s
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
 ONLY AFTER  config/systemd/user/bootedtest-follow.path
 ONLY AFTER  config/systemd/user/bootedtest-follow.service
 ONLY AFTER  share/bootedtest/ledger.sh
@@ -163,8 +164,9 @@ ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/metadata.json
 ONLY AFTER  share/wallpapers/BootedTest/contents/images/1920x1200.png
 ONLY AFTER  share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
 ONLY AFTER  share/wallpapers/BootedTest/metadata.json
-differences: 21
+differences: 22
 == after one more login
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
 ONLY AFTER  config/systemd/user/bootedtest-follow.path
 ONLY AFTER  config/systemd/user/bootedtest-follow.service
 ONLY AFTER  share/bootedtest/ledger.sh
@@ -186,5 +188,5 @@ ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/metadata.json
 ONLY AFTER  share/wallpapers/BootedTest/contents/images/1920x1200.png
 ONLY AFTER  share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
 ONLY AFTER  share/wallpapers/BootedTest/metadata.json
-differences: 21
-raw trees: /tmp/claude-0/s/451550809136/scratchpad/booted/share/e4-custom-154505
+differences: 22
+raw trees: /tmp/claude-0/s/451550809136/scratchpad/booted/share/e4-custom-164952
