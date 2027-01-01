@@ -2,9 +2,9 @@
 
 Verified against: Plasma 6.8.4 · Checked: 2027-01-01
 
-Scope: items 1 to 7 of the external-facts check. "Queried" means the value was read today from a package index, image manifest, wiki source or forum post with the command shown; "assumed" means it was not. frame.work itself was not contacted (it refuses automated clients); Framework's own words come from community.frame.work raw posts, knowledgebase.frame.work and KDE's announcement pages. Downloads are under `/tmp/claude-0/s/451550809136/scratchpad/dl/verify-ext/` (untrusted, never executed).
+Scope: items 1 to 7 of the external-facts check. "Queried" means the value was read today from a package index, image manifest, wiki source or forum post with the command shown; "assumed" means it was not. frame.work itself was not contacted (it refuses automated clients); Framework's own words come from community.frame.work raw posts, knowledgebase.frame.work and KDE's announcement pages. Downloads went to a scratch directory (`dl/verify-ext/`, untrusted, never executed); the query scripts are kept in `research/verification/tools-C/`.
 
-> Status: in progress. An item without a verdict row has not been checked yet.
+Status: all seven items checked; gaps are listed under "Still open".
 
 ## Verdicts
 
@@ -19,7 +19,7 @@ Scope: items 1 to 7 of the external-facts check. "Queried" means the value was r
 | 2c | Default login manager: SDDM is still the common case | REFUTED | Plasma Login Manager is the default on Fedora KDE 44 and 45, Kinoite 44 and 45, Bazzite, Aurora, KDE neon, Arch (`plasma-meta`, archinstall) and new CachyOS installs. SDDM remains on Kubuntu 26.04 and 26.10, Debian 13 and testing, openSUSE Tumbleweed and Leap 16.x, NixOS, KDE Linux and SteamOS |
 | 2d | `frameworkintegration` (knshandler) is present on a default Plasma install | PARTLY | Hard dependency of plasma-workspace on Fedora, Debian, Ubuntu and openSUSE; present in the Kinoite, Bazzite, Aurora and neon images; explicit in the NixOS module. On Arch, CachyOS and SteamOS it arrives only through `breeze` (not through plasma-workspace or plasma-desktop), so a minimal Arch install without `breeze` lacks it |
 | 2e | One Qt D-Bus tool name can be relied on | REFUTED | `qdbus6` on Arch, CachyOS, SteamOS, Debian, Ubuntu, openSUSE; `qdbus-qt6` on Fedora, Kinoite, Bazzite and Aurora (no `/usr/bin/qdbus6` there); plain `qdbus` on NixOS (assumed from the module comment). `busctl` (systemd) is in every system of the matrix; `gdbus` is a separate package on openSUSE (`glib2-tools`) and Debian/Ubuntu (`libglib2.0-bin`) |
-| 2f | Immutable targets: Kinoite, Bazzite, Aurora, KDE Linux, SteamOS have a read-only /usr | CONFIRMED (by image type) | All five are delivered as bootc/ostree or erofs/A-B images (manifests read); not booted here |
+| 2f | Immutable targets: Kinoite, Bazzite, Aurora, KDE Linux, SteamOS have a read-only /usr | CONFIRMED | By image type only: all five are delivered as bootc/ostree or erofs/A-B images (manifests read); none was booted here |
 | 3a | Laptop 13 Pro announced 2026-04-21 | CONFIRMED | Staff post `community.frame.work/raw/81951` #1 dated 2026-04-21 18:31 UTC; Phoronix, Tom's Hardware, Engadget coverage of the same day (search) |
 | 3b | Second-generation Laptop 12 (Intel Core Series 3) announced 2026-08-18, batch 1 in October | CONFIRMED | Staff post `raw/84179` #1 dated 2026-08-18 15:32 UTC: "Batch 1 shipping in October"; GamingOnLinux (2026/08), Fedora Magazine, Notebookcheck (search) |
 | 3c | Laptop 12 is sold pre-built with Fedora KDE Plasma pre-loaded | CONFIRMED | `raw/84179` #1: "we're introducing pre-built configurations with Fedora 44 KDE Plasma Desktop pre-loaded"; #29 (staff): "it's standard Fedora KDE not Kinoite"; OEM image post `raw/86307` (2026-11-19) |
@@ -33,12 +33,12 @@ Scope: items 1 to 7 of the external-facts check. "Queried" means the value was r
 | 4a | Panel resolutions, refresh rates and gamut in file 02 rows C, D, E, F, G | CONFIRMED | Framework's own launch posts (`raw/51758`, `raw/81951`, `raw/65009`, `raw/31433`, `raw/74547`) re-read; quotes below |
 | 4b | Only the 2024 2.8K panel has rounded corners; the Laptop 13 Pro panel is square | CONFIRMED | `raw/51758`: "the corners are rounded (the top corners by 3mm and bottom corners by 1mm)"; `raw/81951`: "We've also eliminated the rounded corners from the last generation" |
 | 4c | Laptop 13 Pro: touch yes, stylus "not announced" | PARTLY | Touch confirmed ("in-cell touch technology"). Stylus: a community member states "The F13Pro doesn't have stylus support, just finger touch" (`raw/84343` #2, 2026-08-24); no staff statement found |
-| 4d | Laptop 12 surface finish "reported matte" | REFUTED (weakly) | Tom's Guide's review lists the display as "overly glossy" (search result summary; the review page itself was not opened). Treat the Laptop 12 as a glossy touch panel |
+| 4d | Laptop 12 surface finish "reported matte" | REFUTED | Weak evidence: Tom's Guide's review lists the display as "overly glossy" (search result summary; the review page itself was not opened). Treat the Laptop 12 as a glossy touch panel |
 | 4e | Laptop 12: 1920x1200, 60 Hz, touch and stylus, narrow gamut | CONFIRMED | `raw/65009`: "We also customized the 1920x1200 display to deliver >400 nit brightness along with touch and stylus support"; RTINGS: 60 Hz, poor colour gamut (search); Tom's Hardware measured 451 nit (search) |
 | 4f | Laptop 12 ambient light sensor | UNCONFIRMED | Nothing found in the forum search or reviews |
-| 4g | Rows A and B (2256x1504, 60 Hz, 100 % sRGB) and the VRR lower bound of panel C | UNCONFIRMED (not re-checked) | Not re-read in this pass; file 02's own sources stand |
+| 4g | Rows A and B (2256x1504, 60 Hz, 100 % sRGB) and the VRR lower bound of panel C | UNCONFIRMED | Not re-read in this pass; file 02's own sources stand |
 | 5a | KWin 6.8 needs a DRM render node or `/dev/udmabuf` to composite, also with `--virtual` | CONFIRMED | `kwin/src/core/gpumanager.cpp:79-92` (software device only if `/dev/udmabuf` opens), `:232-258` (otherwise udev render nodes or `KWIN_RENDER_NODES`), `kwin/src/compositor.cpp:256-264` ("Found no render device!"), `kwin/src/core/renderdevice.cpp:377-400` (software device = Mesa `EGL_MESA_device_software` + udmabuf allocator) |
-| 5b | A GitHub-hosted Ubuntu runner can provide what KWin needs | CONFIRMED for the kernel, UNCONFIRMED end to end | Runner image `ubuntu-24.04` 20261129.29.1 runs kernel 7.0.0-1020-azure; that kernel's config has `CONFIG_UDMABUF=y`, `CONFIG_DRM_VGEM=m`, `CONFIG_DRM_VKMS=m`, `CONFIG_DRM_VIRTIO_GPU=m`, `CONFIG_KVM=m`, and `vgem.ko`/`vkms.ko` are in the base `linux-modules` package. No job was run on a runner |
+| 5b | A GitHub-hosted Ubuntu runner can provide what KWin needs | PARTLY | Confirmed for the kernel, unconfirmed end to end. Runner image `ubuntu-24.04` 20261129.29.1 runs kernel 7.0.0-1020-azure; that kernel's config has `CONFIG_UDMABUF=y`, `CONFIG_DRM_VGEM=m`, `CONFIG_DRM_VKMS=m`, `CONFIG_DRM_VIRTIO_GPU=m`, `CONFIG_KVM=m`, and `vgem.ko`/`vkms.ko` are in the base `linux-modules` package. No job was run on a runner |
 | 5c | KDE's own CI runs KWin headless with kernel help | CONFIRMED | KDE's Linux CI image build script: "# KWin's autotests need VKMS" → `vkms` and "# and a render node" → `vgem` in `/etc/modules-load.d/`; jobs run in QEMU/KVM guests (`vm-runner`, video model `qxl`); tests get `LIBGL_ALWAYS_SOFTWARE=true`; the Selenium runner starts `kwin_wayland --no-lockscreen --virtual --exit-with-session` and records video |
 | 5d | A QEMU guest with a virtual GPU is the normal route | PARTLY | It is the route for whole-system tests (KDE Linux openQA: boot, SDDM login, Plasma Welcome) and KDE's CI itself runs inside KVM guests. For desktop screenshots it is not required: inside the guest KDE uses `vkms` + `vgem` + llvmpipe, which a hosted runner can load directly |
 | 6a | No KDE Store item, AUR or Arch package is named "Bezel" | CONFIRMED | OCS search on api.kde-look.org, api.gnome-look.org and api.pling.com (10 description-only hits each, none named Bezel); AUR RPC name search 0; archlinux.org search 0; sources.debian.org 0; extensions.gnome.org 0 |
@@ -95,7 +95,7 @@ Legend: **Q** = queried today from the source named in the last column; **A** = 
 | SteamOS 3.8 (stable) | 6.4.3 **Q** | SDDM **A** (patched `sddm` 0.21.0-7.x packages in `holo-main`; session starts by autologin) | **A** via `breeze` (`frameworkintegration` 6.16.0 is in the repository **Q**) | `qdbus6` **A** (Arch packaging, `qt6-tools` 6.9.1) | **A** | 25.04.3 **Q** | yes **A** (A/B image, `steamos-readonly`) | `steamdeck-packages.steamos.cloud/archlinux-mirror/{extra,jupiter,holo}-3.8/os/x86_64/` |
 | SteamOS 3.9 / 3.10 (repositories exist; release status not checked) | 6.7.3 / 6.8.2 **Q** | **A** | **A** | **A** | **A** | 26.04.3 / 26.08.2 **Q** | yes **A** | same mirror, `extra-3.9`, `extra-3.10`, `extra-main` |
 
-Commands (scripts in `/tmp/claude-0/s/451550809136/scratchpad/ve-scripts/`): `rpmmd.py` streams an rpm-md `primary.xml.zst` and prints package versions, who requires a capability and which package owns a `/usr/bin` file; `ghcr.py` and `ghcr2.py` read an OCI manifest and config with an anonymous pull token and list the files of single layers with `tar -t` (nothing extracted or run); `pkgsite.py` reads `packages.ubuntu.com` and `packages.debian.org` pages; `arch.py` reads the Arch JSON endpoints.
+Commands (scripts in `research/verification/tools-C/`): `rpmmd.py` streams an rpm-md `primary.xml.zst` and prints package versions, who requires a capability and which package owns a `/usr/bin` file; `ghcr.py` and `ghcr2.py` read an OCI manifest and config with an anonymous pull token and list the files of single layers with `tar -t` (nothing extracted or run); `pkgsite.py` reads `packages.ubuntu.com` and `packages.debian.org` pages; `arch.py` reads the Arch JSON endpoints.
 
 What the matrix changes:
 
@@ -250,9 +250,58 @@ No global theme, colour scheme, Plasma Style, window decoration, icon theme, Kon
 
 ## Corrections to the research files
 
+Edited in place today (minimal changes; pre-edit copies of the four files were kept in the scratch directory):
+
+| File | Section | What was wrong or missing | What is right |
+|---|---|---|---|
+| `01-framework-brand-and-design.md` | Key takeaway 3 | "The only Framework items on the KDE Store are a 2021 splash screen and a 2026 ... applet" | Three items: the splash screen, the applet and a 2024 wallpaper that uses the gear logo (id 2149021) |
+| `01-framework-brand-and-design.md` | 5.1, Bazzite row | Status "not settled" | The knowledge-base article names only Ubuntu and Fedora as officially supported; treat Bazzite as community-supported until frame.work/linux is read |
+| `01-framework-brand-and-design.md` | 5.1, last paragraph | Plasma release of Fedora 44/45 KDE "was not checked here" | Both carry 6.8.4, with Plasma Login Manager and `qdbus-qt6` |
+| `02-framework-hardware-targets.md` | 1.2 row D, evidence D, open question 4 | Laptop 13 Pro stylus: "not announced", no answer found | A community member states finger touch only (topic 84343 post 2); still no staff statement |
+| `02-framework-hardware-targets.md` | 1.2 row E, evidence E, open question 3 | Laptop 12 surface "reported matte" | Tom's Guide's review lists it as overly glossy; plan for glossy |
+| `06-distribution-install-versioning.md` | 3, table | Kinoite, Bazzite, CachyOS, KDE neon, KDE Linux rows were "[unverified] not queried" | Queried values inserted (Bazzite and Aurora 6.8.4; CachyOS 6.8.4; neon ISO 6.8.1 on an Ubuntu 24.04 base; KDE Linux is git master) |
+| `06-distribution-install-versioning.md` | 3, new paragraph before 3.1 | Login manager, dependency helper and D-Bus tool per distribution were missing | Summary added, pointing to this file |
+| `06-distribution-install-versioning.md` | Key takeaway 9 | Did not say where Plasma Login Manager is already the default | Sentence added |
+| `06-distribution-install-versioning.md` | 5.4 | "Whether the 6.8 dialogs require that tag is not settled" | `lookandfeel.knsrc` has no `TagFilter`; the category decides. Plasma Styles are filtered on `plasma##version==5` |
+| `06-distribution-install-versioning.md` | 5.7, Terms row | "its text was not retrieved" | Terms read and quoted (opendesktop.org/terms/publishing, version 2015-09-15) |
+| `06-distribution-install-versioning.md` | 11.3 and key takeaway 17 | Trademarks and other stores "not checked" | Other stores checked; Bezel Inc. class 9 word mark, Nonstrict's app and The Bezel Project recorded |
+| `06-distribution-install-versioning.md` | Open questions 4, 5, 8 | Open | Answered or narrowed, with the remaining part stated |
+| `08-prior-art.md` | Key takeaways (Framework prior art) and D.4 | "The only Framework item for Plasma is a splash screen" | Two more store items added (FrameWidge applet, logo wallpaper); neither is a theme |
+
+Not edited (files not assigned here); please apply:
+
+| File | Section | What is wrong | What is right |
+|---|---|---|---|
+| `03-plasma-theming-layers.md`, `05-beyond-theming-configuration.md`, `10-lab-notes.md` (wherever a D-Bus command is given) | any `qdbus6 ...` or `qdbus ...` example | One tool name is assumed | Three names exist (`qdbus6`, `qdbus-qt6`, `qdbus`); Fedora, Kinoite, Bazzite and Aurora have only `qdbus-qt6`. Probe in that order or use `busctl --user` |
+| `03-plasma-theming-layers.md` and any plan text on the login screen | SDDM treated as the usual login manager | see item 2 | Plasma Login Manager is the default on Fedora KDE 44/45, Kinoite, Bazzite, Aurora, neon, Arch and new CachyOS installs; those images contain no `sddm` package |
+| `10-lab-notes.md` | Takeaway 16, section 10 "Tier 2", open question 3 | "Does a hosted CI runner expose `/dev/udmabuf` or a DRM render node?" is open | GitHub's `ubuntu-24.04` runner kernel (7.0.0-1020-azure) has `CONFIG_UDMABUF=y` and ships `vgem.ko` and `vkms.ko`; KDE's CI loads `vkms` and `vgem`. Still to run: the probe job |
+| `08-prior-art.md` | B.3 CachyOS (already says SDDM is "transitional") | no error | Confirmed from the installer: default branch lists `plasma-login-manager`, older branch lists `sddm` |
+| Task context line ("Frameworks 6.33, Qt 6.12" next to Plasma 6.8.4) | n/a | Reads like a fixed pairing | 6.8 needs Frameworks 6.30 and Qt 6.11 at minimum; distributions pair 6.8.4 with Frameworks 6.33 and Qt 6.11.3 (Fedora 44) or 6.12.1 (Fedora 45, Arch, Tumbleweed) |
 
 ## New findings that change the design
 
+1. **The login screen is a Plasma Login Manager problem first, not an SDDM problem.** Fedora KDE 44 and 45 (the Framework-tested system and the Laptop 12 factory image), Kinoite, Bazzite, Aurora, KDE neon, Arch's recommended install and new CachyOS installs ship Plasma Login Manager and, on the Fedora-based images and neon, no SDDM package at all. An "SDDM theme" as the optional root component would miss the reference platform. Any login-screen work must target Plasma Login Manager first (system-wide files plus its "Apply Plasma Settings" path), keep SDDM as the second target (Kubuntu, Debian, openSUSE, NixOS, SteamOS), and stay out of the default install.
+2. **The extras tool cannot call one `qdbus` binary.** Names are `qdbus6` (Arch family, Debian, Ubuntu, openSUSE), `qdbus-qt6` (Fedora family including Bazzite and Aurora) and `qdbus` (NixOS). Use a probe list or `busctl --user`, which exists on every system in the matrix; do not rely on `gdbus`.
+3. **The store dependency route is not blocked by a missing helper on mainstream systems**, because `frameworkintegration` is a hard dependency of plasma-workspace on Fedora, Debian, Ubuntu and openSUSE. It can be missing on minimal Arch-family installs without `breeze`. Since Bezel keeps Breeze, `breeze` is a de-facto requirement anyway and the installer should check for it.
+4. **Automated full-desktop screenshots look feasible on free hosted runners without a virtual machine.** The GitHub `ubuntu-24.04` runner kernel has udmabuf built in and ships `vgem` and `vkms`; KDE's own CI uses exactly `vkms` + `vgem` + llvmpipe + `kwin_wayland --virtual`. This moves the lab's "tier 2" from "needs special hardware" to "needs a probe job". It is not proven until that job runs.
+5. **Support window arithmetic:** 6.7 ends on 2027-01-19 and 6.8 on 2027-03-16; 6.9.0 arrives on 2027-02-23. A first Bezel release in early 2027 will meet 6.9 on Fedora, Arch, CachyOS and Tumbleweed within weeks, while Kubuntu 26.04, Leap 16.1 and NixOS 26.05 stay on the 6.6 LTS until 2029. The test matrix that matters is therefore 6.6 and 6.9, with 6.8 as the development base; Kubuntu 26.10 (6.7.5) and Debian testing (6.7.4) sit on a series that is about to lose upstream support.
+6. **Plasma 6.6 systems carry Frameworks 6.24 to 6.26 and Konsole 25.12 to 26.04.** Anything the theme or extras tool uses must exist in those versions, not only in Frameworks 6.33 and Konsole 26.12.
+7. **The name has one item for the owner to decide:** a reported live US word mark BEZEL in class 9 (software) held by a watch marketplace. Nothing in the Linux desktop space collides. Use distinctive identifiers and always pair the name with its descriptor.
+8. **The KDE Store's own terms forbid pretending affiliation and infringing trademarks or logos.** This gives a second, independent reason for "no Framework logo, no Framework in the product name", besides the staff statement in thread 51704.
+9. **`#FF7447` is a relayed value for one plastic part**, not a published brand colour. Documentation should describe it that way, and the colour should stay a replaceable accent.
+10. **Hardware facts that touch design:** the Laptop 12 (the model that ships with Plasma) has a glossy, narrow-gamut, 60 Hz touch panel with stylus; the Laptop 13 Pro has touch but, by community report, no active stylus. Dark, saturated surfaces will show reflections and dull colour on the Laptop 12, which argues for checking contrast with some margin.
 
 ## Still open
 
+- Run the CI probe on a hosted runner: `ls -l /dev/udmabuf /dev/dri`, `sudo modprobe vgem vkms`, then the rig with the devices passed into the container; confirm KWin composites and a full-desktop capture works. Everything in item 5 beyond the kernel configuration is unproven.
+- USPTO and EUIPO records for BEZEL (serial 99071112 and 88829635) were not opened; the class 9 scope and status come from aggregators.
+- frame.work pages were not read: the per-product Linux lists (Bazzite's status), the wallpaper page and its licence, any brand or trademark policy, and the Laptop 12 and 13 Pro specification sheets.
+- No Framework-published hex value for the orange exists; gnome-prism's use of the same value was not re-read in this pass.
+- Laptop 12: ambient light sensor unknown; glossy finish rests on one review summary. Laptop 13 Pro: stylus answer is community-only. VRR floor of the 2024 2.8K panel and the 60 Hz claim for the 2256x1504 panels were not re-checked.
+- Kinoite: Plasma and Konsole versions are inferred from the shared RPM repository; the image manifest gives package names only.
+- KDE neon: the package archive answered HTTP 502; the value is from the 2026-10-25 ISO manifest. Which binary name neon's `qt6-tools` installs was not read.
+- NixOS: the `qdbus` binary name is inferred from a module comment. SteamOS: login manager, helper presence and tool name are inferred from Arch packaging; whether SteamOS 3.9 or 3.10 is released was not checked.
+- CachyOS: the installer's default branch was read, not an installed system; the `breeze` dependency chain for `frameworkintegration` is assumed.
+- openSUSE Leap 16.0 and 16.1: only the release repositories were read, not the update repositories.
+- KDE Store: the upload form, per-file tag choices offered there, two-factor login and any official upload endpoint were not examined; the general terms page was fetched but not analysed.
+- Lineup rows other than the two 2026 launches (Laptop 13, Laptop 16, Desktop, accessories) were not re-checked against a second source.

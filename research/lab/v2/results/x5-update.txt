@@ -1,0 +1,34 @@
+===== 5a. is [Colors:Header][Inactive] honoured?
+  in the stock BreezeDark file:  Header/Inactive BG=32,35,38  Header BG=41,44,48  Window BG=32,35,38  [WM] inactiveBackground=32,36,40
+  scheme files written: Header/Inactive BG in BezelV2Loud = 255,0,255; [WM] lines in NoWM variant: 0; TintFactor line: 1
+  plasma-apply-colorscheme BezelV2Dark         Header/Inactive BG=32,35,38     Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=32,36,40     WM activeBackground=39,44,49
+  plasma-apply-colorscheme BezelV2Loud         Header/Inactive BG=32,35,38     Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=32,36,40     WM activeBackground=39,44,49
+  plasma-apply-colorscheme BezelV2LoudNoWM     Header/Inactive BG=32,35,38     Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=255,0,255    WM activeBackground=41,44,48
+  plasma-apply-colorscheme BezelV2LoudWM       Header/Inactive BG=32,35,38     Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=0,255,0      WM activeBackground=39,44,49
+  plasma-apply-colorscheme BezelV2LoudTint0    Header/Inactive BG=255,0,255    Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=32,36,40     WM activeBackground=39,44,49
+  plasma-apply-lookandfeel -a …loud          Header/Inactive BG=32,35,38     Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=32,36,40     WM activeBackground=39,44,49
+===== 5b. the installed .colors file is changed in place
+  applied: DecorationFocus=255,120,0  ColorSchemeHash=556c076d2ef3…  sha1(file)=556c076d2ef3…
+  file edited, nothing run: DecorationFocus=255,120,0  ColorSchemeHash=556c076d2ef3…  sha1(file)=a4c537585190…
+The requested theme "BezelV2Dark" is already set as the theme for the current Plasma session.
+  [exit 0]
+  after plasma-apply-colorscheme BezelV2Dark: DecorationFocus=255,120,0  ColorSchemeHash=556c076d2ef3…  sha1(file)=a4c537585190…
+The requested theme "BezelV2Dark" is already set as the theme for the current Plasma session.
+  [exit 0]
+  after plasma-apply-colorscheme /full/path: DecorationFocus=255,120,0  ColorSchemeHash=556c076d2ef3…  sha1(file)=a4c537585190…
+  after plasma-apply-lookandfeel -a ID --keep-auto: DecorationFocus=0,200,0  ColorSchemeHash=a4c537585190…  sha1(file)=a4c537585190…
+===== 5c. update of the whole theme: what one re-apply refreshes
+-- diff after only replacing files (expected: none)
+-- diff after plasma-apply-lookandfeel -a ID --keep-auto
+      8   -DecorationHover=255,120,0
+      8   +DecorationHover=250,100,0
+      1   diff -ru snap-v1/kdeglobals snap-v2-applied/kdeglobals
+      1   diff -ru snap-v1/kdedefaults/kwinrc snap-v2-applied/kdedefaults/kwinrc
+      1   diff -ru snap-v1/kdedefaults/kdeglobals snap-v2-applied/kdedefaults/kdeglobals
+      1   -Theme=breeze-dark
+      1   +Theme=breeze
+      1   +BorderSize=Large
+-- v3 drops BorderSize and the icon theme key again; re-apply
+  kdedefaults/kwinrc BorderSize after the key was dropped from the package: 'Large'   kdedefaults/kdeglobals [Icons] Theme: 'breeze'
+-- does the re-apply remove a user-level override of a theme key? (user sets the cursor theme by hand, then the update re-applies)
+  user kcminputrc [Mouse] cursorTheme after re-apply: '(removed)'

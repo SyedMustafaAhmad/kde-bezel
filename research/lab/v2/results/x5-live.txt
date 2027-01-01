@@ -1,0 +1,45 @@
+== signals for: re-apply of the SAME theme, nothing changed on disk
+    /org/freedesktop/DBus NameLost       :1.38  
+    /kdeglobals        ConfigChanged  KDE widgetStyle 
+    /KGlobalSettings   notifyChange     args=2,0
+    /kdeglobals        ConfigChanged  Colors:HeaderInactive,General BackgroundAlternate,BackgroundNormal,DecorationFocus,DecorationHover,ForegroundActive,ForegroundInactive,ForegroundLink,ForegroundNegative,ForegroundNeutral,ForegroundNormal,ForegroundPositive,ForegroundVisited,ColorScheme 
+    /KGlobalSettings   notifyChange     args=0,0
+    /kdeglobals        ConfigChanged  Icons Theme 
+    /plasmarc          ConfigChanged  Theme name 
+    /kcminputrc        ConfigChanged  Mouse cursorTheme 
+    /KGlobalSettings   notifyChange     args=5,0
+    /kwinrc            ConfigChanged  org.kde.kdecoration2 theme 
+    /kwinrc            ConfigChanged  org.kde.kdecoration2 NoPlugin 
+    /KWin              reloadConfig     
+== signals for: apply of the OTHER theme (dark -> light)
+    /org/freedesktop/DBus NameLost       :1.42  
+    /kdeglobals        ConfigChanged  KDE LookAndFeelPackage 
+    /kdeglobals        ConfigChanged  KDE widgetStyle 
+    /KGlobalSettings   notifyChange     args=2,0
+    /kdeglobals        ConfigChanged  Colors:HeaderInactive,General,WM BackgroundAlternate,BackgroundNormal,DecorationFocus,DecorationHover,ForegroundActive,ForegroundInactive,ForegroundLink,ForegroundNegative,ForegroundNeutral,ForegroundNormal,ForegroundPositive,ForegroundVisited,ColorScheme,activeBackground,activeBlend,activeForeground,inactiveBackground,inactiveBlend,inactiveForeground 
+    /KGlobalSettings   notifyChange     args=0,0
+    /kdeglobals        ConfigChanged  Icons Theme 
+    /plasmarc          ConfigChanged  Theme name 
+    /kcminputrc        ConfigChanged  Mouse cursorTheme 
+    /KGlobalSettings   notifyChange     args=5,0
+    /kwinrc            ConfigChanged  org.kde.kdecoration2 theme 
+    /kwinrc            ConfigChanged  org.kde.kdecoration2 NoPlugin 
+    /KWin              reloadConfig     
+== Plasma Style: same name, file changed on disk, re-apply (is plasmarc notified?)
+    /org/freedesktop/DBus NameLost       :1.46  
+    /kdeglobals        ConfigChanged  KDE widgetStyle 
+    /KGlobalSettings   notifyChange     args=2,0
+    /kdeglobals        ConfigChanged  General,Colors:HeaderInactive ColorScheme,BackgroundAlternate,BackgroundNormal,DecorationFocus,DecorationHover,ForegroundActive,ForegroundInactive,ForegroundLink,ForegroundNegative,ForegroundNeutral,ForegroundNormal,ForegroundPositive,ForegroundVisited 
+    /KGlobalSettings   notifyChange     args=0,0
+    /kdeglobals        ConfigChanged  Icons Theme 
+    /plasmarc          ConfigChanged  Theme name 
+    /kcminputrc        ConfigChanged  Mouse cursorTheme 
+    /KGlobalSettings   notifyChange     args=5,0
+    /kwinrc            ConfigChanged  org.kde.kdecoration2 theme 
+    /kwinrc            ConfigChanged  org.kde.kdecoration2 NoPlugin 
+    /KWin              reloadConfig     
+  plasma style caches: plasmashell 
+== removing a stale key from a kdedefaults file by absolute path
+  before: kdedefaults/kwinrc BorderSize='Large' effective='Large'
+  kwriteconfig6 --file /abs/kdedefaults/kwinrc … --delete: exit 0
+  after: lines in kdedefaults/kwinrc: 0  effective=''  other keys kept: 2

@@ -1,0 +1,4 @@
+mode 2256x1504 scale 1.5 rotate none   | logical (scripting API) 1504x1003  | ruler file opened by plasmashell: 3008x2006.png(1) | client probe: 
+mode 2880x1920 scale 2 rotate none   | logical (scripting API) 1440x960   | ruler file opened by plasmashell: 2880x1920.png(1) | client probe: 
+mode 2560x1600 scale 1.25 rotate none   | logical (scripting API) 2048x1280  | ruler file opened by plasmashell: 4096x2560.png(1) | client probe: 
+mode 2256x1504 scale 1.25 rotate none   | logical (scripting API) 1805x1203  | ruler file opened by plasmashell: 3610x2406.png(1) | client probe: 

@@ -27,6 +27,12 @@ Status while this file is being written: sections appear as each experiment fini
 | 4b | `kwriteconfig6 --delete` is a correct undo for a key that was absent | REFUTED as written; CONFIRMED with the lower layers hidden | x4-ledger.txt 4b: in the session environment the delete left `BorderSize[$d]` in the user file and the effective value became empty instead of the `kdedefaults` value. With `XDG_CONFIG_DIRS=/nonexistent` the line was removed and the `kdedefaults` value showed again |
 | 4c | `kwriteconfig6` refuses immutable keys | CONFIRMED | x4-ledger.txt 4c: exit status 2, no output, nothing written, for `Key[$i]`, a `[Group][$i]`, a file-level `[$i]` in a lower layer, `Key[$i]` in the user's own file, and a read-only user file (kwriteconfig.cpp:77-79) |
 | 4d | a write always creates a line in the user file | REFUTED | x4-ledger.txt 4b: writing a value equal to the value coming from a lower layer exits 0 and writes nothing |
+| 5a | A scheme's `[Colors:Header][Inactive]` colours are replaced by its `[Colors:Window]` colours when the scheme is applied | CONFIRMED, with one exception | `lab/v2/results/x5-update.txt` 5a: file says `255,0,255`, kdeglobals got `32,35,38` (= Window `BackgroundNormal`) through both `plasma-apply-colorscheme` and a Global Theme. Source: kcms/colors/colorsapplicator.cpp:247-266. Exception: a scheme whose `[General]` has a `TintFactor` key keeps its own values |
+| 5a2 | The titlebar colours of a scheme without a `[WM]` group are derived from `[Colors:Header]` | CONFIRMED | same run: without `[WM]`, `inactiveBackground` became the file's Header/Inactive colour (`255,0,255`) and `activeBackground` the Header colour; with `[WM]` the explicit values are copied (colorsapplicator.cpp:287-309) |
+| 5b | Re-running `plasma-apply-colorscheme NAME` after editing the installed `NAME.colors` refreshes the colours | REFUTED | x5-update.txt 5b: "already set", exit 0, `DecorationFocus` and `ColorSchemeHash` unchanged, also with a full path. `plasma-apply-lookandfeel -a ID --keep-auto` rewrote colours and hash |
+| 5c | One `plasma-apply-lookandfeel -a ID --keep-auto` after replacing the files refreshes colours and changed or added `defaults` keys in the running session | CONFIRMED for colours and defaults; UNCONFIRMED for the Plasma Style | x5-update.txt 5c (diff of kdeglobals and kdedefaults), `x5-live.txt` (signals). A Plasma Style of unchanged name is not reloaded: ksvg/src/ksvg/private/imageset_p.cpp:576-585 returns early when the name is the same |
+| 5d | Keys that a new version of the theme no longer sets disappear on re-apply | REFUTED | x5-update.txt 5c: `kdedefaults/kwinrc BorderSize=Large` and `[Icons] Theme=breeze` stayed after the keys were dropped from `contents/defaults` |
+| 5e | A re-apply leaves the user's own overrides alone | REFUTED for whitelisted keys | x5-update.txt 5c: a hand-set `kcminputrc [Mouse] cursorTheme` was removed by the re-apply (as in lab notes 3.3) |
 
 ## 1. Accent colour versus a theme
 
@@ -172,7 +178,7 @@ Which source to read for "the active Global Theme":
 | `kdeglobals [KDE] LookAndFeelPackage` (user file) | **absent** when the active theme equals the compiled default `org.kde.breeze.desktop` |
 | `kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default org.kde.breeze.desktop` | correct in every tested state, and follows a distribution default set in `/etc/xdg/kdeglobals` |
 
-Verdict: usable, with care. A watch on the **directory** `~/.config/kdedefaults` for `CLOSE_WRITE` of `package` fires exactly once per apply and fires last, so extras can follow the selected theme from it. It also fires when the same theme is re-applied, so the handler must be idempotent, and it must debounce (the truncate makes the file momentarily empty: read on `CLOSE_WRITE`, not on `MODIFY`). It does not fire when only a colour scheme or Plasma Style is changed by hand, which is the desired behaviour. Read the id from the file itself in the handler and cross-check with the `kreadconfig6` form above. A lighter alternative that needs no watcher process: subscribe to the D-Bus signal `org.kde.kconfig.notify.ConfigChanged` on path `/kdeglobals` for group `KDE`, key `LookAndFeelPackage`; every apply route writes that key through KConfig with notification (tool: lnftool.cpp:108-109 via the generated settings class; auto-switcher: :129-130). That signal was seen in the run-1 monitor for group `KDE`, but which key names it carried was not broken down, so treat the D-Bus route as plausible, not measured.
+Verdict: usable, with care. A watch on the **directory** `~/.config/kdedefaults` for `CLOSE_WRITE` of `package` fires exactly once per apply and fires last, so extras can follow the selected theme from it. It also fires when the same theme is re-applied, so the handler must be idempotent, and it must debounce (the truncate makes the file momentarily empty: read on `CLOSE_WRITE`, not on `MODIFY`). It does not fire when only a colour scheme or Plasma Style is changed by hand, which is the desired behaviour. Read the id from the file itself in the handler and cross-check with the `kreadconfig6` form above. A D-Bus alternative was measured in run 5 (`x5-live.txt`): `org.kde.kconfig.notify.ConfigChanged` on path `/kdeglobals` with group `KDE`, key `LookAndFeelPackage` is emitted when the active id changes, but **not** when the same theme is applied again, so it can detect switches and cannot detect re-applies or updates. The file watch covers both.
 ## 4. Undo ledger probe
 
 Script: `lab/v2/x4-ledger.sh`; candidate functions: `lab/v2/ledger.sh`; output: `lab/v2/results/x4-ledger.txt`. Layers in the test: user file `~/.config/kwinrc`, `~/.config/kdedefaults/kwinrc`, and a stand-in for `/etc/xdg` (`XDG_CONFIG_DIRS=$HOME/.config/kdedefaults:$HOME/sysxdg`). KConfig 6.33.0.
@@ -254,6 +260,63 @@ bz_restore() {
 Test transcript (dash): `bz_read` → `OnlyUser: present 'fromuser'`, `Empty: present ''`, `OnlyDefaults: absent`, nested and spaced groups present; `bz_write` on an immutable key → rc 2; `BZ_TYPE=bool bz_write … yes` → `blurEnabled=true`; a value of `--` is written intact; record → write `BorderSize=Tiny` → `bz_restore … absent` leaves 0 lines in the user file and the effective value is `Normal` from `kdedefaults`; `bz_restore … present '1'` puts `floating=1` back. Both `bz_write` and the hidden-layer delete emitted `org.kde.kconfig.notify.ConfigChanged` on `/kwinrc` (monitor output at the end of the result file).
 
 Ledger rules that follow: record `present|absent` plus the decoded value with `bz_read` before the first change only (never overwrite an existing ledger entry on a second run); treat exit 2 from `bz_write` as "locked by the administrator: skip and report"; store values as data, not as shell code. Limits: a pre-existing `Key[$d]` tombstone is recorded as absent and would not be recreated; concurrent writers are not handled (KConfig rewrites whole files).
+## 5. Colour scheme update path
+
+Scripts: `lab/v2/x5-update.sh` (offscreen), `lab/v2/x5-live.sh` (session). Outputs: `lab/v2/results/x5-update.txt`, `x5-live.txt`.
+
+**(a) Header colours.** Variants of the dark test scheme, each with `[Colors:Header][Inactive] BackgroundNormal=255,0,255` in the file; values read back from `~/.config/kdeglobals`:
+
+| Scheme applied | `[Colors:Header][Inactive] BackgroundNormal` | `[Colors:Window] BackgroundNormal` | `[WM] inactiveBackground` | `[WM] activeBackground` |
+|---|---|---|---|---|
+| unmodified (file: 32,35,38) | 32,35,38 | 32,35,38 | 32,36,40 | 39,44,49 |
+| loud Header/Inactive, `[WM]` as in Breeze Dark | **32,35,38** | 32,35,38 | 32,36,40 | 39,44,49 |
+| the same through `plasma-apply-lookandfeel` | **32,35,38** | 32,35,38 | 32,36,40 | 39,44,49 |
+| loud, `[WM]` group removed from the file | **32,35,38** | 32,35,38 | **255,0,255** | 41,44,48 (= Header) |
+| loud, `[WM] inactiveBackground=0,255,0` | **32,35,38** | 32,35,38 | 0,255,0 | 39,44,49 |
+| loud, `[General] TintFactor=0` added | 255,0,255 | 32,35,38 | 32,36,40 | 39,44,49 |
+
+So: every key of `[Colors:Header][Inactive]` is overwritten with the same key of `[Colors:Window]` at apply time (the code comment cites bug 516396), unless the scheme declares a `TintFactor`, in which case all `[…][Inactive]` groups are passed through the tint function instead. The window decoration does not read that group; it reads `[WM]`, which is copied from the scheme's `[WM]` group when present and otherwise derived from the **file's** Header colours (including the file's Header/Inactive). Design rule: put the wanted titlebar colours in `[WM]` explicitly, set `[WM] inactiveBackground` and `inactiveBlend` to the Window background, and do not design with a distinct inactive header colour. `TintFactor=0` is not a usable workaround: with a user accent it also rewrites the `[WM]` colours (colorsapplicator.cpp:320-331).
+
+**(b) File changed in place.**
+
+```
+applied:                                   DecorationFocus=255,120,0  ColorSchemeHash=556c076d…  sha1(file)=556c076d…
+file edited (DecorationFocus=0,200,0):     DecorationFocus=255,120,0  ColorSchemeHash=556c076d…  sha1(file)=a4c53758…
+$ plasma-apply-colorscheme BezelV2Dark     → The requested theme "BezelV2Dark" is already set…   [exit 0]   nothing changed
+$ plasma-apply-colorscheme /full/path/BezelV2Dark.colors   → the same
+$ plasma-apply-lookandfeel -a org.example.bezelv2.dark --keep-auto
+                                           DecorationFocus=0,200,0    ColorSchemeHash=a4c53758…  sha1(file)=a4c53758…
+```
+
+The stale hash also means the next login would re-apply the colours by itself: `startplasma` compares `ColorSchemeHash` with the SHA-1 of the scheme file and calls `setColors()` when they differ (startkde/startplasma.cpp:446-466). Source only; no login was performed.
+
+**(c) Update of the theme files.** Starting from the applied dark test theme, the package's `defaults` got a changed key (`[kdeglobals][Icons] Theme`), an added key (`[kwinrc][org.kde.kdecoration2] BorderSize=Large`), and the scheme a changed colour.
+
+| Step | Change in `~/.config/kdeglobals` and `~/.config/kdedefaults/*` |
+|---|---|
+| files replaced, nothing run | none |
+| `plasma-apply-lookandfeel -a ID --keep-auto` | kdeglobals: 8 colour lines updated, new hash; kdedefaults/kdeglobals: `[Icons] Theme=breeze`; kdedefaults/kwinrc: `+BorderSize=Large` |
+| the two keys removed from `defaults` again, re-apply | **both stale values remain** in kdedefaults |
+| user sets `kcminputrc [Mouse] cursorTheme` by hand, re-apply | the user's line is **removed** |
+
+Signals sent by a re-apply of the same, unchanged theme in the live session (dbus-monitor): `ConfigChanged` on `/kdeglobals` (`KDE widgetStyle`; all colour groups and `General`; `Icons Theme`), `/plasmarc` (`Theme name`), `/kcminputrc` (`Mouse cursorTheme`), `/kwinrc` (`org.kde.kdecoration2 theme`, `NoPlugin`), three `org.kde.KGlobalSettings.notifyChange` (style, palette, cursor) and `org.kde.KWin.reloadConfig`. Running applications, KWin and the GTK bridge therefore pick the new values up. `ConfigChanged … KDE LookAndFeelPackage` is sent only when the id actually changes (seen on the dark → light apply, absent on the re-apply), which settles the D-Bus alternative mentioned in section 3: it detects theme changes but not re-applies.
+
+The Plasma Style is the weak spot. plasmashell receives the `plasmarc` notification, but `ImageSetPrivate::setImageSetName()` returns at once when the name has not changed (ksvg/src/ksvg/private/imageset_p.cpp:579-585), so new SVG files under the same style name are not loaded by a re-apply. Not observable here (no rendering); by code the new files are read after plasmashell restarts, or after switching to another style and back.
+
+**Minimal update sequence (tested parts marked).**
+
+```sh
+# 1. copy the new files over the old ones (all components first)                                   [tested]
+# 2. remove keys the new version no longer sets from the kdedefaults files, by absolute path       [tested: exit 0, other keys kept]
+kwriteconfig6 --file "${XDG_CONFIG_HOME:-$HOME/.config}/kdedefaults/kwinrc" --group org.kde.kdecoration2 --key BorderSize --delete ''
+# 3. re-apply whichever Bezel theme is active; never drop the day/night schedule                   [tested]
+id=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default org.kde.breeze.desktop)
+case $id in org.example.bezelv2.*) plasma-apply-lookandfeel -a "$id" --keep-auto ;; esac
+# 4. only if Plasma Style files changed: restart plasmashell (or tell the user to log out and in)  [source only]
+#    systemctl --user restart plasma-plasmashell.service   ||   plasmashell --replace &
+```
+
+Because step 3 deletes the user's own values for every key the theme sets, an updater that wants to be polite should record those user-layer values with `bz_read` before step 3 and write back the ones that were present (primitives tested in section 4; the combination was not run). Re-applying the accent clearing of section 1 is not needed: the keys stay cleared.
 ## Corrections to the research files
 
 
@@ -268,6 +331,8 @@ Ledger rules that follow: record `present|absent` plus the decoded value with `b
 7. **Always pass `--keep-auto` when the installer applies a theme**, otherwise it silently disables a day/night schedule the user had switched on; and skip the apply when `AutomaticLookAndFeel` is already `true`, because the auto-switcher applies the scheduled variant as soon as the pair is registered.
 8. **`kwriteconfig6 --delete` is not a safe undo inside a Plasma session.** It leaves a `Key[$d]` tombstone whenever a lower layer (`kdedefaults`, i.e. every key a Global Theme sets, or `/etc/xdg`) has a value, which masks the theme's value instead of revealing it. The undo must run the delete with `XDG_CONFIG_DIRS=/nonexistent` (section 4, `bz_restore`). The same environment trick is the reliable "is this key the user's own?" probe.
 9. **Shell traps in the KConfig tools:** `kreadconfig6 --type bool|num` answers through the exit status and prints nothing; `kwriteconfig6` signals "immutable" only by exit status 2; a write equal to the effective value writes nothing. The extras tool must check exit codes and must not infer "present" from a successful write.
+10. **An update needs its own code path; "copy files" is not enough and "re-apply" is not harmless.** Nothing refreshes until `plasma-apply-lookandfeel -a ID --keep-auto` runs (or the user logs in again, which refreshes colours only). That re-apply (a) wipes user overrides of every key in `defaults`, (b) leaves behind keys the new version dropped, and (c) does not reload a Plasma Style whose name is unchanged. The updater therefore has to: snapshot and restore user-layer overrides, delete dropped keys from `~/.config/kdedefaults/*` by absolute path, and restart plasmashell (or ask for a re-login) when Plasma Style files changed. Keeping the set of keys in `defaults` stable across releases avoids (b).
+11. **Colour scheme design constraints confirmed by test:** `[Colors:Header][Inactive]` is discarded at apply time (replaced by the Window colours), and the decoration takes its colours from `[WM]`. Bezel's `.colors` files must carry an explicit `[WM]` group consistent with the Window background, or a missing `[WM]` group will resurrect the discarded Header/Inactive colour in inactive titlebars.
 
 ## Still open
 
