@@ -43,6 +43,7 @@ else
     check "animation speed" 0.75 "$(k kdeglobals KDE AnimationDurationFactor)"
     check "orange selection" 255,116,71 "$(k kdeglobals Colors:Selection BackgroundNormal)"
     check "konsole" "Bezel Dark.profile" "$(k konsolerc 'Desktop Entry' DefaultProfile)"
+    case "$(js "var d=desktops()[0]; d.currentConfigGroup=['Wallpaper','org.kde.image','General']; print(d.readConfig('Image'))")" in *wallpapers/Bezel*) ok "wallpaper" ;; *) bad "wallpaper not set" ;; esac
     check "launcher" bezel-launcher "$(js "panels()[0].widgets().forEach(function(w){if(w.type=='org.kde.plasma.kickoff'){w.currentConfigGroup=['General'];print(w.readConfig('icon'))}})")"
 fi
 [ -n "${OUT:-}" ] && . /repo/visual/lib.sh && shot "$KIND-dark"

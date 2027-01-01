@@ -253,13 +253,14 @@ cmd_layout() {
 }
 
 # --- Wallpaper and launcher button ------------------------------------------------------------------------------
-# A desktop nobody chose a picture for follows the theme by itself, but only looks once. Switching the wallpaper
-# type back and forth makes it look again. Pictures from your own files, slideshows and the like are left alone.
-# What is changed is recorded in $STATE/shell by the script that Plasma runs.
+# A desktop nobody chose a picture for shows the theme's default, but a running shell only finds out at the next
+# login. So Bezel names its wallpaper there explicitly and takes the name out again when you leave. Pictures from
+# your own files, slideshows and the like are left alone. Plasma itself records the old values in $STATE/shell.
 
 SHELL_JS='
 var st = function (g) { return ConfigFile(STATE, g); };
-var nudge = function (d) { d.wallpaperPlugin = "org.kde.color"; d.wallpaperPlugin = "org.kde.image"; };
+var ours = function (i) { return i.indexOf("/wallpapers/Bezel") >= 0; };
+var show = function (d, i) { image(d); d.writeConfig("Image", i); d.wallpaperPlugin = "org.kde.color"; d.wallpaperPlugin = "org.kde.image"; };
 var image = function (d) { d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]; return String(d.readConfig("Image", "") || ""); };
 var launchers = function (f) { panels().forEach(function (p) { p.widgets().forEach(function (w) {
     if (["org.kde.plasma.kickoff", "org.kde.plasma.kicker", "org.kde.plasma.kickerdash"].indexOf(w.type) >= 0) {
@@ -269,8 +270,7 @@ if (MODE === "enter") {
         if (d.wallpaperPlugin !== "org.kde.image") { print("kept-wallpaper "); return; }
         var i = image(d), vendor = /^(file:\/\/)?\/(usr|nix|run\/current-system)\//.test(i);
         if (i && !vendor && !FULL) { print("kept-wallpaper "); return; }
-        if (i) { st("desktop-" + d.id).writeEntry("Image", i); image(d); d.writeConfig("Image", ""); }
-        nudge(d);
+        if (!ours(i)) { st("desktop-" + d.id).writeEntry("Image", i); show(d, PICTURE); }
     });
     launchers(function (w, icon) {
         if (icon === "bezel-launcher") { return; }
@@ -280,22 +280,19 @@ if (MODE === "enter") {
     });
 } else if (MODE === "leave") {
     desktops().forEach(function (d) {
-        if (d.wallpaperPlugin !== "org.kde.image" || image(d)) { return; }
-        var old = st("desktop-" + d.id).readEntry("Image");
-        if (old) { image(d); d.writeConfig("Image", String(old)); }
-        nudge(d);
+        if (d.wallpaperPlugin === "org.kde.image" && ours(image(d))) { show(d, String(st("desktop-" + d.id).readEntry("Image") || "")); }
     });
     launchers(function (w, icon) {
         if (icon === "bezel-launcher") { w.writeConfig("icon", String(st("launcher-" + w.id).readEntry("icon") || "start-here-kde-symbolic")); w.reloadConfig(); }
     });
 } else {
-    desktops().forEach(function (d) { if (d.wallpaperPlugin === "org.kde.image" && !image(d)) { nudge(d); } });
+    desktops().forEach(function (d) { if (d.wallpaperPlugin === "org.kde.image" && ours(image(d))) { show(d, ""); show(d, PICTURE); } });
 }
 print("shell-ok");'
-shell_part() { # enter|leave|nudge [full]
+shell_part() { # enter|leave|redraw [full]
     shell_up || return 0
     full=false; [ "${2:-}" = full ] && full=true
-    out=$(shell_js "var STATE = '$STATE/shell', MODE = '$1', FULL = $full; $SHELL_JS")
+    out=$(shell_js "var STATE = '$STATE/shell', PICTURE = 'file://$DATA/wallpapers/Bezel/', MODE = '$1', FULL = $full; $SHELL_JS")
     case $out in *kept-wallpaper*) kept "your wallpaper" ;; esac
     case $out in *kept-launcher*) kept "your launcher icon" ;; esac
     [ "$1" = leave ] && rm -f "$STATE/shell"
@@ -488,7 +485,7 @@ paint() { # COLOUR: put the files of that bezel colour in place
 cmd_accent() {
     [ -n "${1:-}" ] || { say "Colours: $(cut -d' ' -f1 "$DATA/bezel/accents" | tr '\n' ' ')"; say "Now: $(cat "$DATA/bezel/accent" 2>/dev/null || echo orange)"; return 0; }
     [ "$DRY" = 1 ] && { say "would change the bezel to $1"; return 0; }
-    paint "$1"; is_bezel "$(active)" && drop_accent; refresh; shell_part nudge
+    paint "$1"; is_bezel "$(active)" && drop_accent; refresh; shell_part redraw
     signal /KIconLoader org.kde.KIconLoader iconChanged i 0
     say "The bezel is now $1."
 }
@@ -556,7 +553,6 @@ cmd_uninstall() {
         [ -f "$STATE/baseline/own" ] && load_covered "$STATE/baseline/own"
         signal /KGlobalSettings org.kde.KGlobalSettings notifyChange ii 0 0
         reload
-        shell_part nudge
     fi
     [ "$DRY" = 1 ] && { say "would delete $(wc -l < "$STATE/files") files, and put your panels back if Bezel replaced them"; return 0; }
     [ -f "$STATE/layout" ] && [ $session = 1 ] && restore_panels "$(cat "$STATE/layout")" && say "Your panels are back."
