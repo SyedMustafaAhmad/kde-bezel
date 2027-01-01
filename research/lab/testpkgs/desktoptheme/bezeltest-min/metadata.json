@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Bezel lab" } ],
+        "Description": "Minimal Plasma Style: metadata plus one SVG, to test fallback to the default style",
+        "Id": "bezeltest-min",
+        "License": "CC0-1.0",
+        "Name": "Bezel Test Min",
+        "Version": "0.0.1"
+    },
+    "X-Plasma-API": "5.0"
+}

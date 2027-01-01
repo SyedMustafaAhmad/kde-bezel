@@ -2,19 +2,219 @@
 
 Verified against: Plasma 6.8 (branch Plasma/6.8 source, KDE Frameworks master) · Researched: 2027-01-01
 
-> Status: IN PROGRESS. Sections are being filled in as findings are verified. Anything marked TODO is not yet researched.
+Scope: the overview of every themable layer in Plasma 6.8, how each is applied, and how the layers interact. Depth on Global Theme internals is in 04, non-theme configuration in 05, distribution in 06, wallpapers in 07, colour scheme / Plasma Style / decoration specifications in 09.
+
+Evidence tags: [source] read in current source code (paths are relative to the local KDE checkouts, branch Plasma/6.8 for Plasma repositories and master for Frameworks, Konsole and the developer docs); [docs] official documentation; [tested] executed; [community] forum, wiki or press; [unverified] from memory or a single weak source. Nothing in this file was executed on a live Plasma session; items that need a live test are listed at the end.
 
 ## Key takeaways for Bezel
 
-- TODO (written last, after the deep dives are verified)
+- **A Plasma 6.8 Global Theme is mostly a selector, not a container.** Applying one sets: colour scheme, widget-style name, window decoration, icons, Plasma Style, cursor theme, six fonts, task switcher, splash, desktop wallpaper, border size; and, only if the user ticks "Desktop and window layout" (off by default), the panel layout, title-bar buttons and window placement (`plasma-workspace/libklookandfeel/klookandfeelmanager.h:32-56`, `kcms/lookandfeel/kcm.cpp:259`) [source]. It contains only defaults, a layout script, previews, a splash and a task switcher; every other asset must already be installed (D1).
+- **Old advice is wrong for 6.8: a Global Theme can no longer restyle the lock screen, logout screen, OSD or system dialogs.** Those directories were removed from the look-and-feel package one release at a time (lock screen 6.1, OSD 6.4, system dialogs 6.7, logout 6.8); the lock and logout QML now live in the shell package and the OSD is compiled into plasmashell (table in C2) [source].
+- **Therefore an installer is required.** "Install, open System Settings, pick Bezel Dark" works natively for the appearance half, but only after a user-level installer has placed the assets; and the lock screen wallpaper, sounds, Konsole, Kate, cursor size, accent reset and day/night pairing are outside the Global Theme and need a script (D4). None of that needs root.
+- **The login screen is the only part of the core experience that needs root, and there are now two login managers.** SDDM (still shipped in 6.8) accepts QML themes in `/usr/share/sddm/themes`; Plasma Login Manager (new in 6.6, default on fresh Fedora KDE installs since Fedora 44) has **no theme support at all**, only a wallpaper setting and a copy of the user's colours/Plasma Style/fonts (C1). A "background + settings sync" step gives the same result on both.
+- **Dark versus light is computed from one number:** window background gray < 192 means dark, in kde-gtk-config, the portal and Qt alike (C7.1). Both Bezel schemes must sit clearly on the correct side or GTK, libadwaita, Firefox and wallpaper variants flip.
+- **GTK apps follow the KDE colour scheme only while the GTK theme is `Breeze`.** kde-gtk-config writes `_breeze`-suffixed colour definitions to `~/.config/gtk-{3,4}.0/colors.css`; any other GTK theme ignores them. Do not ship a GTK theme. libadwaita apps get dark/light and accent only; Flatpak GTK apps need an optional read-only override to see the colours; Flatpak Qt apps get the full colour scheme through the portal (C7).
+- **A Plasma Style without a `colors` file follows the colour scheme and accent; with one it is pinned.** One Bezel Plasma Style can serve both Dark and Light (B3).
+- **A user's existing accent colour overrides the scheme's focus, hover, link and selection colours** when the scheme is applied; `TitlebarIsAccentColored` and `TintFactor` in the `.colors` file control how far an accent spreads (B3) [source].
+- **`Colors:Header` is the single source of title-bar colour** for the Breeze decoration, Breeze-styled tool areas and GTK header bars; without it the legacy `[WM]` colours are used (B3) [source].
+- **Breeze icons recolour themselves** from eight stylesheet classes, and the full-colour folder icons use `ColorScheme-Accent`, so folders follow the Bezel accent with no icon work. A small override icon theme is feasible but must ship whole icon families at every size, because name fallback happens inside a theme before Breeze is consulted (C4) [source].
+- **Cursor themes need two formats in 6.8:** `cursors_scalable/` (SVG + metadata.json, preferred by KWin, sharp at fractional scale) and `cursors/` (XCursor, for everything else) (C5) [source].
+- **Custom widget shapes are the expensive part.** Compiled styles and decorations (Klassy, Darkly, Breeze forks) need root and break on updates; Kvantum needs its engine installed and ignores the colour scheme; Union (CSS styles in `~/.local/share/union/styles/`, selected by `widgetStyle=Union` + `unionStyle=<id>`) ships with 6.8 but is officially "In Development" and a Global Theme can set only half of its selection (C11) [source]. v1 should stay on Breeze.
+- **Two free automatic hooks:** KTextEditor picks the syntax theme whose background equals the palette's base colour, so a correctly coloured `bezel-*.theme` file selects itself; Konsole can switch between a light and a dark profile with the system (`konsolerc [LightDarkTheme]`) (C10) [source].
+- **Sound themes, Plymouth and GRUB are not selectable by a Global Theme.** Sounds are one user-level key; boot theming needs root plus an initramfs rebuild, and the stock `bgrt` splash already shows the Framework firmware logo, so leave boot alone (C8, C9).
+- **Plasma 6.8 installs a Wayland session only**; X11 matters just for XWayland apps and login greeters (A, reading notes) [source].
+- **Command-line tools exist for the main layers** (`plasma-apply-lookandfeel`, `-colorscheme`, `-desktoptheme`, `-cursortheme`, `-wallpaperimage`; `plasma-changeicons` and `kwin-applywindowdecoration` in libexec); everything else is `kwriteconfig6` on documented keys (A1).
 
 ## A. Master table of every layer
 
-TODO
+Reading notes:
+
+- The table is split into two halves with the same row numbers, because eleven columns do not fit a readable Markdown table. A1 answers "what is it and how is it applied"; A2 answers "can a Global Theme pick it, and what does it cost".
+- User paths assume default XDG locations (`~/.local/share` = XDG data home, `~/.config` = XDG config home). System paths are `/usr/share/...` (or `/usr/local/share`, or any other entry of `$XDG_DATA_DIRS`).
+- System Settings module names are the 6.8 names read from each module's JSON metadata: the "Colors & Themes" group (category id `themes`) contains Global Theme, Colors, Application Style, Plasma Style, Window Decorations, Icons, Pointers, System Sounds, Splash Screen, Login Screen (SDDM), Boot Splash Screen; "Login Screen" (Plasma Login Manager) and "Screen Locking" sit under Security & Privacy; Wallpaper and Animations under Appearance; Task Switcher under Window Management; Fonts under the fonts category (`kcm_*.json` `X-KDE-System-Settings-Parent-Category` in plasma-workspace, plasma-desktop, kwin, kscreenlocker, sddm-kcm, plasma-login-manager, plymouth-kcm) [source].
+- Session type: plasma-workspace 6.8 installs only a Wayland session file (`plasma-workspace/login-sessions/CMakeLists.txt` installs `wayland-sessions/plasma.desktop` and nothing for X11; the `WITH_X11_SESSION` option at `plasma-workspace/CMakeLists.txt:13` is labelled "deprecated" and referenced nowhere else) [source]. "X11" in the notes therefore means X11 applications running through XWayland, plus login greeters.
+- Command-line tools that exist in 6.8: on PATH `plasma-apply-lookandfeel`, `plasma-apply-colorscheme`, `plasma-apply-desktoptheme`, `plasma-apply-cursortheme`, `plasma-apply-wallpaperimage`; in LIBEXECDIR `plasma-changeicons`, `kwin-applywindowdecoration` (`add_executable`/`install` lines in `plasma-workspace/kcms/{lookandfeel/tool,colors,desktoptheme,cursortheme,icons}/CMakeLists.txt`, `plasma-workspace/wallpapers/image/CMakeLists.txt`, `kwin/src/kcms/decoration/CMakeLists.txt:41,54`) [source]. Everything else is `kwriteconfig6` plus a reload signal.
+
+### A1. What each layer is and how it is applied
+
+| # | Layer | What it controls | File format | Install path (user / system) | How applied: Settings page; CLI; config written |
+|---|---|---|---|---|---|
+| 1 | **Global Theme** (look-and-feel package) | A bundle that *names* other layers (colours, widget style, decoration, icons, Plasma Style, cursor, fonts, task switcher, splash, wallpaper, border size) and optionally carries a desktop layout, title-bar button layout, window placement, a splash and a task switcher | KPackage `Plasma/LookAndFeel`: `metadata.json`, `contents/defaults` (INI), `contents/layouts/…layout.js`, `contents/layouts/defaults`, `contents/previews/`, `contents/splash/`, `contents/windowswitcher/`, `contents/colors`, `contents/plasmoidsetupscripts/` (`plasma-workspace/shell/packageplugins/lookandfeel/lookandfeel.cpp:19-52`) | `~/.local/share/plasma/look-and-feel/<id>/` / `/usr/share/plasma/look-and-feel/<id>/` | Global Theme; `plasma-apply-lookandfeel -a <id> [--resetLayout]`; `kdeglobals [KDE] LookAndFeelPackage` plus every key of the layers it sets |
+| 2 | **Colour scheme** | Every colour of Qt/KDE apps, Plasma (unless the Plasma Style overrides), title bars, recoloured icons; feeds GTK and the portal | INI `<Name>.colors`: `[Colors:View/Window/Button/Selection/Tooltip/Complementary/Header]` (+`[…][Inactive]`), `[ColorEffects:*]`, `[General]` (`Name`, `TitlebarIsAccentColored`, `TintFactor`), `[KDE] contrast/frameContrast`, `[WM]` | `~/.local/share/color-schemes/` / `/usr/share/color-schemes/` | Colors; `plasma-apply-colorscheme <Name> [--accent-color <c>]`; `kdeglobals [General] ColorScheme`, `ColorSchemeHash`, and the scheme's groups **copied into** `kdeglobals` (`plasma-workspace/kcms/colors/colorsapplicator.cpp:125-330`) |
+| 3 | **Plasma Style** (desktop theme) | Panels, widget popups, tooltips, OSD and notification backgrounds, system tray, task manager, Plasma buttons, sliders, analogue clock: everything Plasma shell draws from SVG | Directory: `metadata.json`, SVG/SVGZ in `widgets/`, `dialogs/`, `icons/`, `opaque/`, `translucent/`, `solid/`; optional `colors` (own palette), optional `plasmarc` (`[Wallpaper] defaultWallpaperTheme`, `[ContrastEffect]`, `[BlurBehindEffect]`, `[AdaptiveTransparency]`) (`libplasma/src/plasma/private/theme_p.cpp:34-62, 298-350, 378-390`) | `~/.local/share/plasma/desktoptheme/<id>/` / `/usr/share/plasma/desktoptheme/<id>/` | Plasma Style; `plasma-apply-desktoptheme <id>`; `plasmarc [Theme] name` |
+| 4 | **Application style, QtWidgets** (Breeze, Fusion, Kvantum, Klassy, Darkly …) | Shape, metrics and animation of every QtWidgets control; through qqc2-desktop-style also Qt Quick desktop apps | Compiled QStyle plugin (`.so`). Kvantum themes are data (`.svg` + `.kvconfig`) for a compiled engine | plugin: `/usr/lib*/qt6/plugins/styles/` only; Breeze options `~/.config/breezerc`; Kvantum themes `~/.config/Kvantum/<Name>/` | Application Style; no CLI; `kdeglobals [KDE] widgetStyle` |
+| 5 | **Qt Quick Controls styles** (`org.kde.desktop` = qqc2-desktop-style, `org.kde.breeze` = qqc2-breeze-style) | Controls in Qt Quick apps | QML modules shipped with KDE; not themable data | system only | Automatic (C11): desktop apps get `org.kde.desktop`, which mirrors the QStyle; no user setting except `QT_QUICK_CONTROLS_STYLE` |
+| 6 | **Union style** | Same scope as 4 + 5 + Kirigami from one CSS definition; in development | Directory `metadata.json` + `contents/css/style.css` + `contents/images/`; packed as `.unionstyle` (tar.gz) | `~/.local/share/union/styles/<id>/` / `/usr/share/union/styles/<id>/` | Application Style (same grid, with an "in development" warning); `union-styletool install <file>`; `kdeglobals [KDE] widgetStyle=Union` + `unionStyle=<id>` |
+| 7 | **Window decoration, C++** (KDecoration3 plugin: Breeze, Klassy …) | Title bar, buttons, borders, shadows drawn by KWin | Compiled plugin | `/usr/lib*/qt6/plugins/org.kde.kdecoration3/` only; Breeze options in `~/.config/breezerc [Windeco]`, `[Common]` | Window Decorations; `<libexec>/kwin-applywindowdecoration <name>`; `kwinrc [org.kde.kdecoration2] library`, `theme` (group name is still "kdecoration2") (`kwin/src/kcms/decoration/kwindecorationsettings.kcfg`) |
+| 8 | **Window decoration, Aurorae** (SVG themes; QML decorations) | Same as 7, from data files | `aurorae/themes/<Name>/`: `metadata.desktop`, `<Name>rc`, `decoration.svg`, one SVG per button. Two engines read it in 6.8: `org.kde.kwin.aurorae` (v1, QML renderer, also loads QML decorations from `kwin/decorations/<id>/`) and `org.kde.kwin.aurorae.v2` (C++ renderer) (`aurorae/v1/aurorae.cpp:101-121`, `aurorae/v2/decorationthemeprovider.cpp:22-40`, `aurorae/v2/decorationtheme.cpp:57,142`) | `~/.local/share/aurorae/themes/<Name>/` / `/usr/share/aurorae/themes/<Name>/` | Window Decorations; `kwin-applywindowdecoration` / `plasma-apply-aurorae`; `kwinrc [org.kde.kdecoration2] library=org.kde.kwin.aurorae[.v2]`, `theme=__aurorae__svg__<Name>` |
+| 9 | **Icons** | Application, action, status, place, mimetype icons everywhere (Qt, Plasma, GTK) | freedesktop icon theme: `index.theme` + SVG/PNG dirs (C4) | `~/.local/share/icons/<id>/` / `/usr/share/icons/<id>/` | Icons; `<libexec>/plasma-changeicons <id>`; `kdeglobals [Icons] Theme` |
+| 10 | **Cursors** | Pointer shapes | `index.theme` + `cursors/` (XCursor) + `cursors_scalable/` (SVG + `metadata.json`) (C5) | `~/.local/share/icons/<id>/` or `~/.icons/<id>/` / `/usr/share/icons/<id>/` | Pointers; `plasma-apply-cursortheme <id>`; `kcminputrc [Mouse] cursorTheme`, `cursorSize` |
+| 11 | **Fonts** | UI, fixed, small, toolbar, menu, window-title fonts; rendering | font files; settings are `QFont` strings (C6) | `~/.local/share/fonts/` / `/usr/share/fonts/` | Fonts; no CLI; `kdeglobals [General] font, fixed, smallestReadableFont, toolBarFont, menuFont`, `[WM] activeFont`; `~/.config/fontconfig/fonts.conf` |
+| 12 | **Splash screen** (KSplash) | The screen between login and desktop | A `Plasma/LookAndFeel` package containing `contents/splash/Splash.qml` (C3) | as row 1 | Splash Screen; no CLI; `ksplashrc [KSplash] Theme`, `Engine` |
+| 13 | **Login screen, SDDM** | Greeter UI before any user session | Directory: `metadata.desktop`, `Main.qml`, `theme.conf`, `theme.conf.user`, assets (C1.1) | none / `/usr/share/sddm/themes/<id>/` | Login Screen (SDDM); `sddmthemeinstaller -i <archive>`; `/etc/sddm.conf.d/kde_settings.conf [Theme] Current` (+ `theme.conf.user`) |
+| 14 | **Login screen, Plasma Login Manager** | Same, on systems that switched from SDDM | No theme format. Only wallpaper plugin/config, clock, and a copy of the user's colours, Plasma Style, fonts, cursor (C1.2) | none / `/etc/plasmalogin.conf`, `~plasmalogin/` | Login Screen (Security & Privacy); no CLI; `/etc/plasmalogin.conf [Greeter] WallpaperPluginId`, `[Greeter][Wallpaper][<plugin>][General] Image` |
+| 15 | **Lock screen** | Screen shown when the session is locked | QML inside the shell package `org.kde.plasma.desktop` (`contents/lockscreen/`); not a theme (C2) | (shell package) `/usr/share/plasma/shells/org.kde.plasma.desktop/` | Screen Locking > Appearance; no CLI; `kscreenlockerrc [Greeter] WallpaperPlugin`, `[Greeter][Wallpaper][<plugin>][General] Image`, `[Greeter][LnF][General] …` |
+| 16 | **Logout screen** | Shut down / restart / log out prompt | QML inside the shell package (`contents/logout/Logout.qml`), loaded as `Plasma/Shell` (`plasma-workspace/logout-greeter/main.cpp:85-86`) | (shell package) | none (styled by colours and Plasma Style) |
+| 17 | **Task switcher layout** (Alt+Tab) | Layout and visuals of the window switcher | KPackage `KWin/WindowSwitcher`: `metadata.json`, `contents/ui/main.qml`; or `contents/windowswitcher/WindowSwitcher.qml` inside a look-and-feel package (`kwin/src/tabbox/tabboxhandler.cpp:163-180`, `kwin/src/plugins/kpackage/windowswitcher/windowswitcher.cpp:17-26`) | `~/.local/share/kwin/tabbox/<id>/` / `/usr/share/kwin/tabbox/<id>/` | Task Switcher; no CLI; `kwinrc [TabBox] LayoutName` (`kwin/src/tabbox/tabbox.cpp:598`) |
+| 18 | **On-screen displays** (volume, brightness) | OSD popup | QML compiled into plasmashell (module `org.kde.plasma.workspace.osd`: `plasma-workspace/shell/CMakeLists.txt:74-83`); not replaceable | n/a | none; look comes from the Plasma Style (dialog background SVG) and colours |
+| 19 | **Notification popups, system dialogs, widget explorer, panel edit UI** | Plasma shell furniture | QML in plasmoids and the shell package; not a theme | n/a | none; look comes from Plasma Style and colours; popup position and behaviour are settings (05) |
+| 20 | **Sound theme** | Notification and system event sounds | freedesktop sound theme: `index.theme` + `stereo/*.oga` (C8) | `~/.local/share/sounds/<id>/` / `/usr/share/sounds/<id>/` | System Sounds; no CLI; `kdeglobals [Sounds] Theme`, `Enable` |
+| 21 | **Wallpaper** (image packages) | Desktop background; separately lock screen and login backgrounds | Single image, or package `<Name>/metadata.json` + `contents/images/<W>x<H>.<ext>` and optional `contents/images_dark/` for the dark variant (`plasma-workspace/wallpapers/image/plugin/finder/packagefinder.cpp:98, 220-227`). Detail: 07 | `~/.local/share/wallpapers/<Name>/` / `/usr/share/wallpapers/<Name>/` | Wallpaper (or right-click desktop); `plasma-apply-wallpaperimage <file-or-package>`; per-containment config in `plasma-org.kde.plasma.desktop-appletsrc` |
+| 22 | **Wallpaper plugins** | Wallpaper *types* (image, colour, slideshow, shader, video …) | KPackage `Plasma/Wallpaper` (QML + `config/main.xml`) | `~/.local/share/plasma/wallpapers/<id>/` / `/usr/share/plasma/wallpapers/<id>/` | chosen in the wallpaper dialog; stored per containment; lock screen: `kscreenlockerrc [Greeter] WallpaperPlugin` |
+| 23 | **Boot splash** (Plymouth) | Graphics between boot loader and login | `<name>.plymouth` + script/images (C9) | none / `/usr/share/plymouth/themes/<name>/` | Boot Splash Screen (if `plymouth-kcm` is installed); `plymouth-set-default-theme -R <name>`; `/etc/plymouth/plymouthd.conf [Daemon] Theme` + initramfs rebuild |
+| 24 | **Boot loader** (GRUB; systemd-boot) | Boot menu | GRUB: `theme.txt` + assets; systemd-boot: nothing (C9) | none / `/boot/grub/themes/<name>/` | none in System Settings; edit `/etc/default/grub` `GRUB_THEME=`, run `grub-mkconfig` |
+| 25 | **GTK 2/3/4 applications** | Widgets and colours of GTK apps (GIMP, Inkscape, Thunar, many Flatpaks) | GTK theme directory (`gtk-2.0/`, `gtk-3.0/`, `gtk-4.0/` CSS); KDE normally uses `Breeze` from breeze-gtk and injects colours (C7) | `~/.themes/<Name>/` or `~/.local/share/themes/<Name>/` / `/usr/share/themes/<Name>/` (`kde-gtk-config/kded/gtkconfig.cpp:70-81`) | Application Style > Configure GNOME/GTK Application Style; `qdbus6 org.kde.GtkConfig /GtkConfig setGtkTheme <Name>`; `~/.config/gtk-{3,4}.0/settings.ini`, `colors.css`, `gtk.css`, `~/.gtkrc-2.0`, GSettings, xsettingsd |
+| 26 | **libadwaita applications** | GNOME-style apps | not themable by design; follows dark/light and accent only (C7.2) | n/a | automatic through GSettings and the portal |
+| 27 | **Flatpak and Snap applications** | Whatever toolkit is inside | host themes are invisible except icons, cursors, fonts; colours arrive through the Settings portal (C7.3, C7.4) | n/a | automatic; optional `flatpak override` for GTK colours |
+| 28 | **Konsole** | Terminal palette, fonts, transparency | `<Name>.colorscheme` (INI) and `<Name>.profile` (INI) (C10) | `~/.local/share/konsole/` / `/usr/share/konsole/` | Konsole > Settings > Manage Profiles; `kwriteconfig6`; `konsolerc [Desktop Entry] DefaultProfile`, `[LightDarkTheme] …` |
+| 29 | **Kate / KSyntaxHighlighting** | Editor colours and syntax colours in all KTextEditor apps | `<name>.theme` (JSON) (C10) | `~/.local/share/org.kde.syntax-highlighting/themes/` / `/usr/share/org.kde.syntax-highlighting/themes/` | automatic by palette match (C10), or chosen in each application's colour theme settings |
+| 30 | **Firefox** | Browser chrome | WebExtension static theme (`manifest.json` `theme` + `dark_theme`) (C10) | per Firefox profile | in Firefox (add-on); policy file as root for silent install |
+| 31 | **Chromium, Chrome, Electron apps** | Browser chrome; app UIs | Chrome theme extension; per-app themes | per app profile | per app; dark/light follows the portal |
+| 32 | **Terminal programs** | vim, tmux, bat, prompts … | one format per program | dotfiles | per program; ANSI-16 programs follow the Konsole scheme |
+| 33 | **Desktop layout** (panels, widgets, their settings) | Which panels exist, where, which widgets | Plasma scripting JavaScript (`layout.js`) inside a Global Theme or a layout template; live state in `plasma-org.kde.plasma.desktop-appletsrc`, `plasmashellrc` | inside row 1 | Global Theme with "Desktop and window layout" ticked, or `--resetLayout`; or plasmashell's `evaluateScript` D-Bus call. Detail: 04, 05 |
+| 34 | **Behaviour settings** (animation speed, KWin effects and scripts, title-bar buttons, window placement, shortcuts, touchpad, night light …) | Everything that is not artwork | KConfig keys in `kdeglobals`, `kwinrc`, `kcminputrc`, `plasmarc`, … | `~/.config/` (user) / `/etc/xdg/` (system defaults) | individual Settings pages; `kwriteconfig6` + reload signals. A Global Theme reaches only the few listed in row 1. Detail: 05 |
+
+### A2. Reach of a Global Theme, store category, cost and risk
+
+Columns: **GT** = can a Global Theme select it just by being applied (source: the content flags and key list in `plasma-workspace/libklookandfeel/klookandfeelmanager.h:32-56` and `klookandfeelmanager.cpp:66-103`) [source]. **Root** / **Compiled** refer to what a third-party theme needs, not to the stock components. Store categories are the literal `Categories=` strings of each module's `.knsrc` file [source].
+
+| # | Layer | GT? (how) | KDE Store category | Root? | Compiled? | Wayland / X11 notes | Risk across Plasma updates |
+|---|---|---|---|---|---|---|---|
+| 1 | Global Theme | n/a | "Global Themes (Plasma 6)" | no | no | none | Medium. The package format has lost a capability in almost every release (lock screen 6.1, OSD 6.4, system dialogs 6.7, logout 6.8; table in C2). What remains (defaults, layouts, splash, switcher, previews) is the stable core |
+| 2 | Colour scheme | **Yes**: `[kdeglobals][General] ColorScheme=<Name>` in `defaults`, or a `contents/colors` file | "KDE Color Scheme KDE4" | no | no | none | Low. Format stable since KDE 4; `Header` set and `TintFactor`/`TitlebarIsAccentColored` are later additions |
+| 3 | Plasma Style | **Yes**: `[plasmarc][Theme] name=` | "Plasma Theme" | no | no | Blur and contrast behind panels need the compositor; fine on Wayland | Low to medium. SVG element ids occasionally gain members; missing ones fall back to the default (Breeze) style |
+| 4 | Application style (QtWidgets) | **Key only**: `[kdeglobals][KDE] widgetStyle=`; cannot install a plugin or write Kvantum's config | none for C++ styles (the Application Style page's "Get New" is GTK only) | **yes** for a new plugin | **yes** | none | Breeze: none. Kvantum: medium. Breeze forks: high |
+| 5 | Qt Quick Controls styles | no (automatic) | none | n/a | n/a | none | n/a |
+| 6 | Union style | **Half**: `widgetStyle=Union` yes; `unionStyle=<id>` no | none yet | no | no (CSS) | none | High until the "In Development" label is dropped; expected to become the standard path |
+| 7 | Window decoration, C++ | **Key only**: `[kwinrc][org.kde.kdecoration2] library=`, `theme=`; cannot install a plugin | none | **yes** | **yes** | Server-side decoration applies to Qt apps and to XWayland apps; GTK apps draw their own header bars | Breeze: none. Forks: high (KDecoration2 to 3 transition broke every third-party plugin) |
+| 8 | Window decoration, Aurorae | **Yes**: `library=org.kde.kwin.aurorae`, `theme=__aurorae__svg__<Name>`; also `BorderSize`, and button order via `layouts/defaults` | "Plasma 6 Window Decorations", "Window Decoration Aurorae" | no | no | same as 7 | Medium. A second engine (v2, 2025) now exists beside v1; rendering differences between them need testing (09) |
+| 9 | Icons | **Yes**: `[kdeglobals][Icons] Theme=` | "KDE Icon Theme" | no | no | none | Low |
+| 10 | Cursors | **Yes** (theme, not size): `[kcminputrc][Mouse] cursorTheme=` | "X11 Mouse Theme" | no (yes for the login screen) | no | Wayland: KWin renders SVG cursors at any scale; X11/XWayland and most toolkits use the XCursor bitmaps, so both formats are needed | Low |
+| 11 | Fonts | **Yes** (the six font keys); cannot install font files or change rendering | "KDE-Look.org Fonts" (font installer) | no | no | `forceFontDPI` is X11-only | Low; failure mode is silent substitution if the font is missing |
+| 12 | Splash screen | **Yes**, automatically when the package contains `splash/` | "Plasma 6 Splashscreens" | no | no | none | Low to medium (QML imports change between major versions) |
+| 13 | Login screen, SDDM | **No** | "SDDM Theme" | **yes** | no (QML) | Greeter runs on X11 or Wayland depending on distro config; QML must not assume either | Medium. QML imports (`org.kde.breeze.components`, Plasma components) change; SDDM itself is being replaced |
+| 14 | Login screen, Plasma Login Manager | **No** | none (not themable) | **yes** | n/a | Wayland only, systemd only | Low for the config keys; the project is young (first release 6.6) |
+| 15 | Lock screen | **No** (QML not replaceable; wallpaper not set by Global Theme) | none | no | n/a | none | Config keys: low. Replacing QML through a custom shell package: very high |
+| 16 | Logout screen | **No** | none | n/a | n/a | none | n/a |
+| 17 | Task switcher layout | **Yes**: `[kwinrc][WindowSwitcher] LayoutName=` (written to `[TabBox] LayoutName`), and the package may carry its own `windowswitcher/` | "Kwin Switching Layouts Plasma 6" | no | no (QML) | none | Medium (KWin QML API) |
+| 18 | OSD | **No** (compiled in) | none | n/a | n/a | none | n/a |
+| 19 | Notification popups, system dialogs | **No** | none | n/a | n/a | none | n/a |
+| 20 | Sound theme | **No** | none (no Get New in 6.8; install from file only) | no | no | none | Low |
+| 21 | Wallpaper | **Yes** for the desktop: `[Wallpaper] Image=<package name>` in `defaults`; **No** for lock and login screens | "KDE Wallpaper …" size categories | no (yes for login) | no | none | Low |
+| 22 | Wallpaper plugins | **No** (a layout script can set one per desktop) | "Plasma Wallpaper Plugin6" | no | no (QML; some ship compiled helpers) | none | Medium (QML API) |
+| 23 | Boot splash (Plymouth) | **No** | "Plymouth Themes" | **yes** + initramfs rebuild | no | n/a | Low for the theme, high operational risk |
+| 24 | Boot loader | **No** | "GRUB Themes" exists on the store site; not integrated in System Settings [unverified] | **yes** | no | n/a | Low for the theme, high operational risk |
+| 25 | GTK 2/3/4 apps | **Indirect**: colours, icons, cursor, fonts, dark/light follow automatically through `kde-gtk-config` when the Global Theme changes; the GTK theme *name* is not a Global Theme key | "GTK 3.x Theme/Style" | no | no | Wayland: GSettings; X11/XWayland: xsettingsd | Low while GTK theme = Breeze; a custom GTK theme is high maintenance (GTK 3 and 4 CSS, libadwaita ignores it) |
+| 26 | libadwaita apps | **Indirect**: dark/light and accent only | none | no | n/a | none | n/a |
+| 27 | Flatpak / Snap apps | **Indirect**: portal values; KDE colours for Qt Flatpaks; nothing for Snaps beyond dark/light | none | no (`flatpak override --user`) | n/a | none | Low |
+| 28 | Konsole | **No** | "Konsole Color Schemes" | no | no | none | Low |
+| 29 | Kate / KSyntaxHighlighting | **No**, but self-selecting by palette match once installed | none in-app [unverified] | no | no | none | Low |
+| 30 | Firefox | **No** | addons.mozilla.org | root only for silent install | no | none | Low for an AMO theme |
+| 31 | Chromium / Electron | **No** | Chrome Web Store | root only for silent install | no | none | n/a |
+| 32 | Terminal programs | **No** | none | no | no | none | n/a |
+| 33 | Desktop layout | **Yes, opt-in**: only when the user ticks the layout option (or `--resetLayout`); it replaces the user's panels | (part of Global Theme) | no | no (JS) | none | Medium: widget ids and config keys change between releases |
+| 34 | Behaviour settings | **Mostly no**: only title-bar buttons, border size, window placement, borderless-maximised | none | no | no | some keys are compositor-specific | Medium: keys get renamed (05) |
 
 ## B. Interaction map: who draws which pixels, and who wins
 
-TODO
+### B1. One desktop, many painters
+
+A Plasma desktop is not drawn by one program. Each region of the screen belongs to a different process with its own theming inputs, which is why a "full package" has to cover several layers to look like one design.
+
+```mermaid
+flowchart TB
+  subgraph inputs["Theme inputs (files the theme ships or names)"]
+    CS["Colour scheme\n(.colors, copied into kdeglobals)"]
+    ACC["Accent colour\n(kdeglobals General/AccentColor)"]
+    PS["Plasma Style\n(SVG + optional colors file)"]
+    WS["Widget style\n(Breeze / Kvantum / Union)"]
+    DECO["Window decoration\n(Breeze C++ or Aurorae SVG)"]
+    ICON["Icon theme"]
+    CUR["Cursor theme"]
+    FONT["Fonts"]
+    WALL["Wallpaper"]
+    LNF["Global Theme package\n(defaults, layout, splash, switcher)"]
+  end
+
+  subgraph painters["Who paints"]
+    SHELL["plasmashell\npanels, widget popups, tray, tooltips,\nOSD, notifications, desktop wallpaper"]
+    KWIN["KWin\ntitle bars, borders, shadows,\ntask switcher, effects, cursor"]
+    QT["Qt / KDE apps\nQtWidgets + Qt Quick"]
+    GTK["GTK 3/4 apps\n(host)"]
+    ADW["libadwaita apps"]
+    FP["Flatpak apps"]
+    LOCK["kscreenlocker_greet\nlock screen"]
+    LOGOUT["logout greeter"]
+    SPLASH["ksplashqml\nsplash"]
+    LOGIN["SDDM or Plasma Login greeter\n(separate system user)"]
+  end
+
+  ACC -->|overrides focus, hover, link,\nselection colours when applied| CS
+  CS --> SHELL
+  PS --> SHELL
+  ICON --> SHELL
+  WALL --> SHELL
+  CS --> KWIN
+  DECO --> KWIN
+  CUR --> KWIN
+  LNF -->|windowswitcher QML| KWIN
+  CS --> QT
+  WS --> QT
+  ICON --> QT
+  FONT --> QT
+  CS -->|kde-gtk-config:\ncolors.css, settings.ini, GSettings| GTK
+  ICON --> GTK
+  CS -->|portal: dark/light + accent only| ADW
+  CS -->|portal: kdeglobals for Qt,\ndark/light + accent for GTK| FP
+  CS --> LOCK
+  PS --> LOCK
+  WALL -.->|separate setting\nkscreenlockerrc| LOCK
+  CS --> LOGOUT
+  PS --> LOGOUT
+  LNF -->|splash QML| SPLASH
+  CS -.->|copied by root helper\n(settings sync)| LOGIN
+  PS -.->|copied by root helper| LOGIN
+  WALL -.->|copied by root helper| LOGIN
+```
+
+### B2. Region by region
+
+| Screen region | Process | Drawn from | Colours come from | Evidence |
+|---|---|---|---|---|
+| Panel background, widget popups, tooltips, system tray popups | plasmashell | Plasma Style SVGs (`widgets/panel-background`, `dialogs/background`, `widgets/tooltip`, …) | the Plasma Style's `colors` file if it has one, else the system colour scheme | `libplasma/src/plasma/private/theme_p.cpp:378-390` [source] |
+| Controls inside widgets (buttons, sliders, list highlights) | plasmashell | PlasmaComponents drawn from Plasma Style SVGs | same | libplasma [source] |
+| Blur / background contrast behind panels and popups | KWin effects, parameters supplied by the Plasma Style | Plasma Style `plasmarc` `[BlurBehindEffect]`, `[ContrastEffect]`, `[AdaptiveTransparency]` | n/a | `theme_p.cpp:318-350` [source] |
+| Panel size, position, floating, widget list | plasmashell | layout state (`plasma-org.kde.plasma.desktop-appletsrc`, `plasmashellrc`), **not** the Plasma Style | n/a | see 04, 05 |
+| Volume/brightness OSD, notification popups | plasmashell | built-in QML on a Plasma Style dialog background | as Plasma Style | `plasma-workspace/shell/CMakeLists.txt:74-83` [source] |
+| Desktop wallpaper | plasmashell | wallpaper plugin + image package (dark variant chosen automatically if `images_dark/` exists) | n/a | `plasma-workspace/wallpapers/image/plugin/finder/packagefinder.cpp:98` [source] |
+| Window title bar, buttons, border, shadow (Qt apps, XWayland apps, anything without client-side decoration) | KWin | decoration plugin | Breeze: the window's colour scheme. `Header` colour set if the scheme has one, else the `[WM]` group (`activeBackground`, `inactiveBackground`, …). Aurorae SVG themes carry their own colours in the SVG/rc (see 09) | `kwin/src/decorations/decorationpalette.cpp:131-149` [source] |
+| Title-bar button order, border size | KWin | `kwinrc [org.kde.kdecoration2] ButtonsOnLeft/Right`, `BorderSize` | n/a | `kwin/src/kcms/decoration/kwindecorationsettings.kcfg` [source] |
+| Alt+Tab switcher | KWin | task switcher QML package | colour scheme + Plasma Style | `kwin/src/tabbox/tabboxhandler.cpp:163-180` [source] |
+| Pointer | KWin (Wayland) or the client | cursor theme (`cursors_scalable` first) | n/a | `kwin/src/utils/cursortheme.cpp:246-249` [source] |
+| Contents of QtWidgets apps (Dolphin, Kate, Konsole chrome) | the app | QStyle named by `widgetStyle` | `kdeglobals` `Colors:*` | `plasma-integration/.../khintssettings.cpp:98-114, 427-460` [source] |
+| Contents of Qt Quick desktop apps (System Settings, Discover) | the app | `org.kde.desktop`, which delegates to the same QStyle | same | `kdeplatformtheme.cpp:368-397` [source] |
+| Icons in Qt apps and Plasma | each process | icon theme; monochrome and accent parts recoloured at load | palette of the process | `kiconthemes/src/kiconloader.cpp:670-725` [source] |
+| Contents and header bar of GTK 3/4 apps | the app | GTK theme `Breeze` (breeze-gtk); header-bar buttons are images that `kde-gtk-config` renders **from the active KWin decoration** into `~/.config/gtk-{3,4}.0/assets/` | `colors.css` generated from the colour scheme | `kde-gtk-config/kded/gtkconfig.cpp:302-310`, `configvalueprovider.cpp:203-240, 279-500` [source] |
+| libadwaita apps | the app | libadwaita's own stylesheet | own palette; only dark/light and accent follow | C7.2 |
+| Flatpak apps | the app (sandboxed) | toolkit inside the runtime | C7.3 | C7.3 |
+| Lock screen | `kscreenlocker_greet` (runs as the user) | shell package QML + wallpaper plugin | user's colour scheme and Plasma Style; wallpaper from `kscreenlockerrc` | C2 |
+| Logout prompt | logout greeter (user) | shell package QML | user's colour scheme and Plasma Style | `plasma-workspace/logout-greeter/main.cpp:85-86` [source] |
+| Splash | `ksplashqml` (user) | `Splash.qml` of the selected look-and-feel package | whatever the QML hard-codes (Breeze: black) | C3 |
+| Login screen | greeter running as `sddm` or `plasmalogin` | SDDM theme QML, or PLM's built-in QML | that system user's **copies** of `kdeglobals` and `plasmarc`, refreshed only by the root "Apply Plasma Settings" sync | C1 |
+| Boot splash | plymouthd (initramfs) | Plymouth theme | theme's own | C9 |
+
+### B3. Who wins when layers disagree
+
+1. **Plasma Style `colors` file versus the colour scheme.** The file wins for everything plasmashell draws. If the Plasma Style has no `colors` file, Plasma follows the system colour scheme, including the user's accent and dark/light switching (`theme_p.cpp:378-390`: `colors = nullptr` when the file is absent) [source]. The stock themes show both patterns: `breeze` (id `default`) has SVGs and no `colors`; `breeze-dark` and `breeze-light` are nothing but `colors` + `metadata.json` + `plasmarc` and inherit every SVG from the default (`libplasma/src/desktoptheme/`) [source]. "Breeze Twilight" is simply light apps (`ColorScheme=BreezeLight`) plus `plasmarc Theme name=breeze-dark` (`plasma-workspace/lookandfeel/org.kde.breezetwilight/contents/defaults`) [source]. For Bezel this means one SVG-bearing Plasma Style without a `colors` file serves both Bezel Dark and Bezel Light; a "dark panel on light desktop" variant would be a second, tiny Plasma Style that contains only a `colors` file and names Bezel as its fallback (fallback mechanics: 09).
+2. **User accent colour versus the scheme's own accent.** When a scheme is applied and `kdeglobals [General] AccentColor` is set to a real colour, the applicator overwrites `ForegroundActive`, `ForegroundLink`, `DecorationFocus`, `DecorationHover` in every colour set and recomputes the `Selection` background from the accent (`plasma-workspace/kcms/colors/colorsapplicator.cpp:125-137, 175-232`) [source]. With the key absent or transparent, the scheme's own values are used untouched. So a user who already had a custom accent (or "accent from wallpaper") will see Bezel tinted with *their* accent. An installer that wants the designed accent must remove `AccentColor` and set `accentColorFromWallpaper=false` (`plasma-workspace/kcms/colors/colorssettings.kcfg`), or call `plasma-apply-colorscheme` with an explicit `--accent-color` [source for the keys; behaviour of the Global Theme applier with respect to an existing accent is a test item].
+3. **Scheme-controlled accent behaviour.** Two keys in the `.colors` file's `[General]` group decide how an accent spreads: `TitlebarIsAccentColored=true` makes the active title bar (Header set and `[WM] activeBackground`) take the accent; the presence of `TintFactor=<0..1>` tints *all* colours towards the accent (`colorsapplicator.cpp:152-155, 268-283, 301-318`) [source]. Leaving both out gives a neutral theme with accent only on focus, hover, links and selections, which suits a restrained hardware-brand look.
+4. **Header colour set versus `[WM]`.** If the scheme defines `Colors:Header`, KWin's Breeze decoration, the tool-bar/menu-bar area of Breeze-styled apps, and GTK header bars all use it; if not, title bars fall back to the legacy `[WM]` colours (`decorationpalette.cpp:131-149`; `kde-gtk-config/kded/configvalueprovider.cpp:463-499`) [source]. Define `Colors:Header` and its `[Colors:Header][Inactive]` subgroup deliberately: it is the single place that colours title bars across Qt and GTK.
+5. **The Breeze decoration has no colours of its own.** It asks KWin for the window's palette, which KWin builds from the colour scheme (point 4). Changing the colour scheme recolours title bars with no decoration-side setting. An Aurorae SVG decoration does not do this (its colours are in the artwork), so Dark and Light need separate Aurorae themes, or the Bezel decoration stays on Breeze with a Bezel colour scheme.
+6. **Dark or light is derived, not declared.** One rule, three implementations: gray value of the window background < 192 means dark (GTK: `configvalueprovider.cpp:193-201`; portal: xdg-desktop-portal-kde `settings.cpp:266-280`; Qt: `khintssettings.cpp:471-485`) [source]. Wallpaper dark variants, Konsole profile sync, Firefox and libadwaita all key off this. A mid-gray "graphite" light theme below 192 would flip all of them to dark.
+7. **Application style versus Plasma Style.** They never overlap: windows use the widget style, plasmashell uses the Plasma Style. Corner radius, focus ring and control heights therefore have to be designed twice (or the Plasma Style designed to match Breeze's metrics if the widget style stays Breeze).
+8. **KWin decoration versus client-side decorations.** GTK header-bar apps, Firefox/Chromium with their own title bars, and Electron apps ignore the KWin decoration. Breeze GTK narrows the gap by using button images rendered from the current decoration (point above), which works for C++ and Aurorae decorations alike (`kde-gtk-config/kded/kwin_bridge/`) [source].
+9. **Global Theme versus individual settings.** Applying a Global Theme overwrites each individual setting it names and records them as the new defaults; any later change on an individual Settings page overrides the Global Theme's value for that layer only. By default System Settings applies the *appearance* half and leaves the *layout* half (panels, title-bar buttons, window placement) unticked, with the warning "Applying a Desktop layout will delete the current set of desktops, panels, docks, and widgets" (`plasma-workspace/kcms/lookandfeel/kcm.cpp:259, 533-541`, `ui/SimpleOptions.qml:30-64`) [source]. Detail in 04.
+10. **Per-application overrides.** KDE apps can pick their own colour scheme from their Settings menu, Konsole and Kate have their own palettes, and `QT_QUICK_CONTROLS_STYLE` / `QT_STYLE_OVERRIDE` environment variables beat `kdeglobals`. A theme should not set any of these.
 
 ## C. Deep dives
 
@@ -67,15 +267,15 @@ install -d /usr/share/sddm/themes/bezel         # copy the theme directory here
 printf '[Theme]\nCurrent=bezel\n' > /etc/sddm.conf.d/10-bezel.conf   # or kwriteconfig6 --file /etc/sddm.conf.d/kde_settings.conf --group Theme --key Current bezel
 ```
 
-Writing `kde_settings.conf` directly keeps System Settings in agreement with the installer (the KCM reads and rewrites that file); a separate drop-in sorts before `kde_settings.conf` and would be overridden by it once the user touches the KCM. Test a theme without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/bezel` [docs: SDDM THEMING.md gives `sddm-greeter --test --theme`; the `-qt6` binary name and `--test-mode` spelling are [unverified] for the packaged build and should be checked in the lab].
+Writing `kde_settings.conf` directly keeps System Settings in agreement with the installer (the KCM reads and rewrites that file). SDDM "loads all files in the configuration directories followed by the configuration file … with the latter having highest precedence" (SDDM `data/man/sddm.conf.rst.in`) [docs], so a drop-in named `10-bezel.conf` would be overridden by `kde_settings.conf` as soon as that file also sets `[Theme] Current`, and both lose to `/etc/sddm.conf`. Test a theme without logging out: `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/bezel` (options `--test-mode`, `--theme <path>` in SDDM `src/greeter/GreeterApp.cpp:381-387`; the Qt 6 build of the greeter is named `sddm-greeter-qt6`, `src/greeter/CMakeLists.txt`) [source, SDDM develop branch]. In test mode login and power actions have no effect (SDDM `docs/THEMING.md`) [docs].
 
 **Can a Global Theme set the SDDM theme?** No, not in 6.8. The Global Theme applier (`plasma-workspace/libklookandfeel/klookandfeelmanager.h:32-56`) has content flags for colours, widget style, window decoration, icons, Plasma Style, cursors, fonts, window switcher, splash, wallpaper, border size, desktop layout, titlebar layout and window placement, and nothing for the login screen [source]; a search of `klookandfeelmanager.cpp` and `kcms/lookandfeel/kcm.cpp` for `sddm` returns nothing [source]. It could not work without root anyway.
 
 #### C1.2 Plasma Login Manager (PLM): new, not themable by third parties
 
 - **What it is.** "Plasma Login provides a display manager for KDE Plasma, forked from SDDM and with a new frontend providing a greeter, wallpaper plugin integration and System Settings module (KCM)" (`plasma-login-manager/README.md`) [source]. It is released with Plasma (`plasma-login-manager/CMakeLists.txt:3` `PROJECT_VERSION "6.8.4"`) [source]. First shipped with Plasma 6.6 (the auth helper has a migration function `adjustPermissionsFromPlasma6_6()` with the comment "Plasma 6.6 ran some things as root. For 6.7 onwards we run them as the plasmalogin user", `plasma-login-manager/src/frontend/kcm/auth/plasmaloginauthhelper.cpp`) [source]. systemd is a hard requirement (`README.md`) [source].
-- **Does it replace SDDM?** It is KDE's intended successor, but in 6.8 both exist and the distribution chooses. Fedora KDE switched its default to PLM in Fedora 44 (https://fedoraproject.org/wiki/Changes/PlasmaLoginManager) and CachyOS defaults to it [community: https://itsfoss.com/news/fedora-44-plasma-login-manager/]; Arch packages it as `plasma-login-manager` alongside `sddm` (https://wiki.archlinux.org/title/Plasma_Login_Manager) [community]. Which login manager each Framework-relevant distribution ships by default at 6.8 is an open item for 06-distribution-install-versioning.md and the lab.
-- **How it is themed: it is not.** The greeter UI is compiled into the binary: `ecm_add_qml_module(plasma-login-greeter URI "org.kde.plasma.login" ...)` and `window->setSource(QUrl("qrc:/qt/qml/org/kde/plasma/login/Main.qml"))` (`plasma-login-manager/src/frontend/greeter/CMakeLists.txt`, `main.cpp:82`) [source]. There is no theme directory, no `metadata.desktop`, no `Current=` key. Third-party reporting agrees: "does not support arbitrary QML themes like SDDM does" [community: itsfoss link above].
+- **Does it replace SDDM?** It is KDE's intended successor, but in 6.8 both exist and the distribution chooses. Fedora's accepted change for Fedora 44 reads: "All Fedora KDE variants will use Plasma Login Manager (PLM) instead of SDDM for the default login manager", covering the KDE Plasma Desktop Edition, the Plasma Mobile spin and Kinoite; systems **upgraded** from older releases "will retain the previous … SDDM … by default" (https://fedoraproject.org/wiki/Changes/PlasmaLoginManager, category ChangeAcceptedF44) [docs]. So Fedora, the distribution Framework supports most visibly, has both in the field: fresh installs since F44 on PLM, upgraded machines on SDDM. CachyOS is reported to default to PLM [community: https://itsfoss.com/news/fedora-44-plasma-login-manager/]; Arch packages it as `plasma-login-manager` alongside `sddm` (https://wiki.archlinux.org/title/Plasma_Login_Manager) [community]. Other distributions: open item for 06-distribution-install-versioning.md and the lab.
+- **How it is themed: it is not.** The greeter UI is compiled into the binary: `ecm_add_qml_module(plasma-login-greeter URI "org.kde.plasma.login" ...)` and `window->setSource(QUrl("qrc:/qt/qml/org/kde/plasma/login/Main.qml"))` (`plasma-login-manager/src/frontend/greeter/CMakeLists.txt`, `main.cpp:82`) [source]. There is no theme directory, no `metadata.desktop`, no `Current=` key. Fedora's change page states the consequence plainly: "Plasma Login Manager does not support arbitrary QML themes like SDDM does. It's fixed to the Breeze theme. If you wish to use custom login themes, then you will want to use SDDM instead." [docs: Fedora change page above].
 - **What can be changed:**
 
 | What | Where | How | Evidence |
@@ -115,15 +315,15 @@ So the lock screen, logout screen, OSD and system dialogs that Plasma 5 and earl
 | Colours, fonts, icons, Plasma Style | follow the user's session settings (the greeter runs as the user and reads `kdeglobals` / `plasmarc`) | n/a | greeter is a normal user process using `PlasmaQuick` and Kirigami [source: `kscreenlocker/greeter/greeterapp.cpp`] |
 | Lock behaviour (timeout, grace, lock on resume) | `kscreenlockerrc` `[Daemon]` `Autolock`, `Timeout`, `LockGrace`, `LockOnResume` ... | not theming; see 05-beyond-theming-configuration.md | kcfg above [source] |
 
-**Setting the lock screen wallpaper from a script** (no root, works in 6.8; the greeter is started fresh on every lock and re-reads the file):
+**Setting the lock screen wallpaper from a script** (no root; the greeter is a separate process started by `KSldApp::startLockProcess` for each lock, `kscreenlocker/ksldapp.cpp:393-440`, so it reads the file anew every time) [source]:
 
 ```
 kwriteconfig6 --file kscreenlockerrc --group Greeter --key WallpaperPlugin org.kde.image
 kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General \
               --key Image "file:///home/USER/.local/share/wallpapers/Bezel/"
-# optional, if the wallpaper has a letterbox colour:
-kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key FillMode 2
 ```
+
+The keys are those of the image wallpaper plugin's schema (`plasma-workspace/wallpapers/image/imagepackage/contents/config/main.xml`) [source]: `Image` (file, URL or wallpaper-package path), `FillMode` (QML `Image.fillMode` integer, default 2 = scale and crop), `Color` (letterbox colour), `Blur`. For a package that has `contents/images_dark/`, the `Image` value may end in a URL fragment: none = follow the colour scheme (dark image under a dark scheme), `#light` or `#dark` = pin one, `#day-night` = switch by time of day (tooltip text in the same file) [source]. The lock screen uses the same plugin and schema, so one Bezel wallpaper package with both variants should serve Dark and Light on the lock screen without rewriting the key (confirm in the lab).
 
 `plasma-apply-wallpaperimage` only changes the desktop wallpaper through the plasmashell scripting interface; there is no `plasma-apply-*` tool for the lock screen [source: no such tool exists in `plasma-workspace/kcms/*` or `plasma-workspace/wallpapers`; check list in section A]. Preview without locking: `/usr/lib/kscreenlocker_greet --testing` (path is `/usr/libexec/` or `/usr/lib/<triplet>/libexec/` on some distributions) (`kscreenlocker/greeter/main.cpp:106`) [source].
 
@@ -136,7 +336,7 @@ kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group o
 - **Selection.** `~/.config/ksplashrc` `[KSplash]` `Theme=<look-and-feel package id>` (default `org.kde.breeze.desktop`) and `Engine=KSplashQML` (or `none` to disable) (`plasma-desktop/kcms/ksplash/splashscreensettings.kcfg`; `plasma-workspace/ksplash/ksplashqml/splashapp.cpp:58-60`) [source]. `startplasma` launches `ksplashqml <Theme>` (`plasma-workspace/startkde/startplasma.cpp:563`) [source]. If `Theme` is unset, ksplashqml falls back to the active Global Theme id from `kdeglobals [KDE] LookAndFeelPackage`, and if the chosen QML fails to load it falls back to the default package (`splashwindow.cpp:89-125`) [source].
 - **System Settings page.** Colors & Themes > Splash Screen (`kcm_splashscreen`); lists every look-and-feel package that has a `splashmainscript`, plus "None" (`plasma-desktop/kcms/ksplash/kcm.cpp:158-167`) [source]. KDE Store category "Plasma 6 Splashscreens", installed by KNewStuff as a `Plasma/LookAndFeel` kpackage (`plasma-desktop/kcms/ksplash/ksplash.knsrc`) [source].
 - **Global Theme.** Yes, selected automatically: when the applied package contains a splash, the applier writes `ksplashrc [KSplash] Theme=` with the value of `[ksplashrc][KSplash] Theme` from the package `defaults`, or the package's own id if that key is absent, and sets `Engine=KSplashQML` (`plasma-workspace/libklookandfeel/klookandfeelmanager.cpp:108-120, 536-545`) [source]. There is "no way to set none as splash in the l&f" (source comment, line 119).
-- **Command line.** `kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.example.bezel.dark` ; test with `ksplashqml --test --window <id>` [unverified flags; the binary accepts a theme id as positional argument per `startplasma.cpp:563`].
+- **Command line.** `kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.example.bezel.dark`. Preview without logging out: `ksplashqml --test --window <theme id or path>` (options `--test`, `--window`, `--nofork`, `--pid` and a positional theme argument: `plasma-workspace/ksplash/ksplashqml/splashapp.cpp:46-57`) [source].
 - **Light/dark.** The splash is a static QML file inside a package; to get a dark and a light splash, each of the two Global Theme packages carries its own `splash/`.
 
 ### C4. Icons
@@ -213,7 +413,7 @@ KWin **prefers** `cursors_scalable` and only falls back to `cursors` when the SV
 
 **Search paths (KWin):** `$XCURSOR_PATH` if set, otherwise `~/.icons` followed by `<each XDG data dir>/icons` (`kwin/src/utils/cursortheme.cpp:201-222`) [source]. User install: `~/.local/share/icons/<id>/` or `~/.icons/<id>/` (the KDE Store installer uses `~/.icons`: `InstallPath=.icons` in `plasma-workspace/kcms/cursortheme/xcursor/xcursor.knsrc`) [source]. System: `/usr/share/icons/<id>/`. Cursor and icon themes share the `icons/` namespace, so a cursor theme and an icon theme must not use the same directory name unless they are deliberately one directory.
 
-**Applying.** System Settings > Colors & Themes > Cursors; config `kcminputrc [Mouse] cursorTheme=<id>`, `cursorSize=<n>` (`plasma-workspace/kcms/cursortheme/cursorthemesettings.kcfg`) [source]. CLI: `plasma-apply-cursortheme <id>` (on PATH) [source: `kcms/cursortheme/CMakeLists.txt:71`]. Global Theme: yes, `[kcminputrc][Mouse] cursorTheme=` in `defaults` (`klookandfeelmanager.cpp:89, 484-486, 658`) [source]; cursor **size** is not part of the Global Theme. KDE Store category "X11 Mouse Theme" (the name is historical). `kde-gtk-config` mirrors theme and size to GTK (`gtk-cursor-theme-name`, GSettings `cursor-theme`, XSettings `Gtk/CursorThemeName`) [source: `gtkconfig.cpp:202-223`]. The login screen gets it through the SDDM/PLM settings sync (C1), but only if the cursor theme is installed system-wide.
+**Applying.** System Settings > Colors & Themes > Pointers (module `kcm_cursortheme`); config `kcminputrc [Mouse] cursorTheme=<id>`, `cursorSize=<n>` (`plasma-workspace/kcms/cursortheme/cursorthemesettings.kcfg`) [source]. CLI: `plasma-apply-cursortheme <id>` (on PATH) [source: `kcms/cursortheme/CMakeLists.txt:71`]. Global Theme: yes, `[kcminputrc][Mouse] cursorTheme=` in `defaults` (`klookandfeelmanager.cpp:89, 484-486, 658`) [source]; cursor **size** is not part of the Global Theme. KDE Store category "X11 Mouse Theme" (the name is historical). `kde-gtk-config` mirrors theme and size to GTK (`gtk-cursor-theme-name`, GSettings `cursor-theme`, XSettings `Gtk/CursorThemeName`) [source: `gtkconfig.cpp:202-223`]. The login screen gets it through the SDDM/PLM settings sync (C1), but only if the cursor theme is installed system-wide.
 
 **Build pipeline used by Breeze** (worth copying): author one SVG per cursor at nominal size 24 with an invisible rectangle `id="hotspot"`, render PNGs with Inkscape, run `xcursorgen` for `cursors/`, and deploy the original SVGs plus generated `metadata.json` to `cursors_scalable/` (`breeze/cursors/README.md`, `breeze/cursors/src/`) [source].
 
@@ -221,7 +421,7 @@ KWin **prefers** `cursors_scalable` and only falls back to `cursors` when the SV
 
 ### C6. Fonts
 
-**Can a theme change fonts? Yes, a Global Theme can.** The applier has a `Fonts` content flag, set when the package `defaults` contains any of `[kdeglobals][General] font`, `fixed`, `smallestReadableFont`, `toolBarFont`, `menuFont` or `[kdeglobals][WM] activeFont`, and it writes those six keys (`plasma-workspace/libklookandfeel/klookandfeelmanager.cpp:95-97, 258-313, 511-520`) [source]. Whether the System Settings UI applies the Fonts part by default when the user clicks a Global Theme (as opposed to it being an opt-in checkbox) is covered in 04-global-theme-internals.md.
+**Can a theme change fonts? Yes, a Global Theme can.** The applier has a `Fonts` content flag, set when the package `defaults` contains any of `[kdeglobals][General] font`, `fixed`, `smallestReadableFont`, `toolBarFont`, `menuFont` or `[kdeglobals][WM] activeFont`, and it writes those six keys (`plasma-workspace/libklookandfeel/klookandfeelmanager.cpp:95-97, 258-313, 511-520`) [source]. Fonts belong to the "Appearance settings" half of a Global Theme (`AppearanceSettings = (1 << 12) - 1` covers the `Fonts` bit, `klookandfeelmanager.h:35-46`), and that half is what System Settings applies by default (`plasma-workspace/kcms/lookandfeel/kcm.cpp:259`) [source]. So a Global Theme that lists fonts changes the user's fonts as soon as it is picked.
 
 **Where font settings live:**
 
@@ -431,12 +631,103 @@ The Konsole window chrome (tabs, menus) follows the normal colour scheme and wid
 
 ## D. What a Global Theme cannot reach
 
-TODO
+Baseline, from the 6.8 applier (`plasma-workspace/libklookandfeel/klookandfeelmanager.h:32-56`, `klookandfeelmanager.cpp:66-103, 425-545`) [source]: picking a Global Theme in System Settings can set the colour scheme, widget style name, window decoration plugin and theme, icon theme, Plasma Style, cursor theme, six fonts, task switcher layout, splash screen, desktop wallpaper and border size (the "Appearance settings" half, applied by default), and, only if the user ticks "Desktop and window layout", the panel/desktop layout, title-bar button order, window placement and borderless-maximised setting. Everything below needs something more.
+
+### D1. The Global Theme names assets it does not contain
+
+A look-and-feel package carries only its `defaults`, layout script, previews, splash QML, task-switcher QML and an optional `colors` file. The colour scheme file, Plasma Style, Aurorae decoration, icon theme, cursor theme, wallpaper package and fonts it refers to are separate installs in separate directories (A1 rows 2, 3, 8, 9, 10, 11, 21). If they are missing, each consumer silently falls back to Breeze. So "download only the Global Theme" never yields the full look; something has to install the other pieces first. (KPackage has a dependency hook, `X-KPackage-Dependencies` in `metadata.json`, resolved by helper executables `<libexec>/kf6/kpackagehandlers/<scheme>handler` during package installation: `kpackage/src/kpackage/private/packagejobthread.cpp:132-159, 303-318` [source]. No such handler executable was found in the kpackage, knewstuff, plasma-workspace or plasma-desktop trees checked here, so whether this works on a stock 6.8 system is an open question for 04/06.)
+
+### D2. Needs root
+
+| Item | Why | Section |
+|---|---|---|
+| SDDM theme install, selection and background | files in `/usr/share/sddm/themes`, config in `/etc/sddm.conf.d`; SDDM runs as another user | C1.1 |
+| Plasma Login Manager wallpaper and greeter options | `/etc/plasmalogin.conf`, image copied into the `plasmalogin` user's home | C1.2 |
+| Making the login screen use the user's colours, Plasma Style, cursor, fonts (SDDM and PLM "Apply Plasma Settings") | copies files into another user's home | C1 |
+| System-wide icon, cursor or font install so the login screen can see them | `/usr/share/icons`, `/usr/share/fonts` | C4-C6 |
+| Plymouth theme (+ initramfs rebuild), GRUB theme | `/usr/share/plymouth`, `/etc`, `/boot` | C9 |
+| Any compiled plugin: a QStyle, a KDecoration, the Kvantum engine, C++ KWin effects | plugin directories under `/usr/lib*` | C11 |
+| Silent install of a Firefox or Chromium theme | policy files under `/etc` | C10 |
+
+### D3. Needs compiled code (and therefore distro packaging)
+
+- Widget shapes other than Breeze's: a custom QStyle or a Breeze fork. Data-only alternatives: a Kvantum theme (engine must already be installed) or a Union style (CSS, engine ships with 6.8 but is labelled in development).
+- A decoration with behaviour Breeze and Aurorae cannot express: a custom KDecoration3 plugin. Data-only alternative: an Aurorae SVG theme.
+- C++ KWin effects (for example third-party window-corner rounding). QML/JavaScript effects and KWin scripts are user-installable; see 05.
+
+### D4. User-level, no root, but outside the Global Theme: needs a script or manual steps
+
+| Item | What to write | Section |
+|---|---|---|
+| Lock screen wallpaper and clock/media options | `kscreenlockerrc [Greeter]…` | C2 |
+| Sound theme | `kdeglobals [Sounds] Theme` | C8 |
+| Cursor size | `kcminputrc [Mouse] cursorSize` | C5 |
+| Union style id; Kvantum's active theme | `kdeglobals [KDE] unionStyle`; `~/.config/Kvantum/kvantum.kvconfig` | C11 |
+| Breeze style and decoration options (outlines, shadows, transparency) | `~/.config/breezerc` | 09 |
+| Resetting a pre-existing custom accent so the designed accent shows | remove `kdeglobals [General] AccentColor`, `accentColorFromWallpaper=false` | B3 |
+| Registering the pair for Plasma's automatic day/night switching | `kdeglobals [KDE] DefaultLightLookAndFeel`, `DefaultDarkLookAndFeel`, `AutomaticLookAndFeel` (`plasma-workspace/kcms/lookandfeel/lookandfeelsettings.kcfg`) [source] | 04 |
+| Konsole colour schemes, profiles and light/dark profile sync | files in `~/.local/share/konsole/`, `konsolerc` | C10 |
+| Kate/KTextEditor syntax themes | files in `~/.local/share/org.kde.syntax-highlighting/themes/` (then self-selecting) | C10 |
+| Installing font files before a theme names them | `~/.local/share/fonts/` + `fc-cache` | C6 |
+| Flatpak GTK colour access; libadwaita colour overrides | `flatpak override --user …`; extra CSS imported from `~/.config/gtk-4.0/gtk.css` | C7 |
+| Desktop layout without the user ticking the box | `plasma-apply-lookandfeel --apply <id> --resetLayout` (destroys the existing layout; must be consented) | 04, 05 |
+| Animation speed, KWin effects and scripts, panel fine-tuning, shortcuts | `kwriteconfig6` + reload signals | 05 |
+
+### D5. Cannot be replaced at all in 6.8 (only tinted through colours, Plasma Style, fonts and wallpaper)
+
+- Lock screen layout, logout prompt, OSD, notification popup layout, Plasma system dialogs (all moved out of the look-and-feel package or compiled in; C2).
+- Plasma Login Manager's greeter layout (compiled in; C1.2).
+- libadwaita widget shapes, Electron application UIs, Snap applications (C7, C10).
+- systemd-boot's menu (C9).
+
+### D6. Per-application items distributed elsewhere
+
+Firefox theme (addons.mozilla.org), Chromium theme (Chrome Web Store), editor/IDE themes, terminal-program themes (C10). Optional extras linked from the README; not part of the install.
+
+### D7. Conclusion for the packaging decision
+
+A Global Theme alone cannot deliver the "full package". The honest architecture is three tiers:
+
+1. **Two Global Themes** ("Bezel Dark", "Bezel Light") as the visible entry point in System Settings. Once the assets are installed, picking either one applies the whole appearance half natively, which is the experience the owner described.
+2. **A user-level installer** (no root) that puts every asset in place under `~/.local/share` and performs the D4 items. This is mandatory, because of D1.
+3. **One optional privileged step** for the login screen (D2), clearly separated, skippable, and identical in effect on SDDM and Plasma Login Manager if it limits itself to "background image + settings sync".
+
+Boot splash, compiled styles and browser themes stay out of scope for the installer.
 
 ## Recommendations for Bezel
 
-TODO
+1. **Ship data, never binaries.** Every layer Bezel owns in v1 should be a user-installable data format: colour schemes, Plasma Style, Aurorae decoration (or Breeze decoration tinted by the scheme), icon overrides, wallpapers, splash QML, Konsole and syntax themes. Trade-off: widget shapes stay Breeze's. Gain: no root, no packaging per distribution, no breakage when Qt or Plasma is rebuilt.
+2. **Make the colour scheme carry the identity.** It is the one layer that reaches Qt apps, Plasma, title bars, icons, GTK 3/4, Flatpak Qt apps, the lock screen, and (after sync) the login screen. Requirements derived in this file: full `Colors:Header` set including `[Inactive]`; window background gray >= 192 for Light and < 192 for Dark; decide deliberately on `TitlebarIsAccentColored` and `TintFactor` (recommended: both absent); view background and selection background chosen once and reused verbatim in the Kate theme and Konsole scheme.
+3. **One Plasma Style, no `colors` file**, so it follows both schemes and the user's accent. Add a colours-only variant later if a fixed dark panel is wanted.
+4. **Keep `widgetStyle=Breeze` and GTK theme `Breeze`.** Do not ship a GTK theme, a Kvantum theme or any Breeze fork. Prototype a Union style separately and ship it only as a clearly labelled preview until upstream drops the "In Development" label.
+5. **Icons: start with Breeze.** `breeze` for Light, `breeze-dark` for Dark already recolour and give accent-coloured folders. A small `Bezel` override theme (launcher icon, a few places icons) can follow; obey the "whole family, every size" rule from C4.
+6. **Cursors: Breeze in v1.** If a custom cursor is made later, ship both `cursors/` and `cursors_scalable/`.
+7. **Fonts: do not change by default.** Offer an opt-in "install and apply Bezel font" only with an OFL-licensed face, installed to `~/.local/share/fonts` before the six keys are written.
+8. **Splash: one `Splash.qml` per Global Theme package**, laid out in grid units relative to the screen, background colour equal to the login background and wallpaper base tone. No Framework logo unless 01 clears it.
+9. **Lock screen: set its wallpaper from the installer** (three `kwriteconfig6` lines). Do not attempt to replace its QML.
+10. **Login screen: "background + settings sync" on both login managers** as the single optional root step. On SDDM that means `theme.conf.user` for the stock Breeze theme (or a minimal Breeze-derived `bezel` theme directory if a distinct theme entry is wanted) plus the same file copies the KCM's sync performs; on Plasma Login Manager, `/etc/plasmalogin.conf` plus the same copies. Trade-off: the login layout stays Breeze's. Gain: one code path, no QML to maintain against two moving targets, and it survives distributions migrating from SDDM to PLM. A fully custom SDDM theme is an optional later extra for SDDM users only.
+11. **Boot: leave it.** The stock `bgrt` splash already shows the Framework firmware logo. Document this as a feature.
+12. **Konsole and Kate: install the files, and use the automatic hooks** (palette-matched syntax theme; Konsole light/dark profile sync) instead of forcing defaults. Ask before changing Konsole's default profile.
+13. **Installer behaviour:** idempotent; records every key it changes with the previous value so `uninstall` restores it; never edits files it does not own except through `kwriteconfig6`; applies the Global Theme with `plasma-apply-lookandfeel --apply`; offers the layout reset as an explicit choice; registers the pair for automatic day/night switching; prints what it skipped (root step, Flatpak override).
+14. **README honesty table:** a short matrix of "follows Bezel fully / follows dark-light only / not themed" for Qt apps, GTK apps, libadwaita, Flatpak, Snap, Firefox, Electron. Users forgive limits that are stated up front.
 
 ## Open questions and things to test
 
-TODO
+| # | Question | How to settle it |
+|---|---|---|
+| 1 | Which login manager does each target distribution ship by default with Plasma 6.8 (Fedora KDE, Kubuntu, Arch, openSUSE, KDE Linux, Bazzite/Aurora)? | `systemctl status display-manager` on each image; 06 and the lab |
+| 2 | Can the SDDM/PLM "Apply Plasma Settings" sync be reproduced safely by a script (ownership, SELinux contexts on Fedora, cache clearing), or should the installer open the Settings page and tell the user to press the button? | Replicate the helper's steps (`sddm-kcm/sddmauthhelper.cpp` sync; `plasma-login-manager/.../plasmaloginauthhelper.cpp` sync) in a VM with SELinux enforcing |
+| 3 | Does applying a Global Theme clear or keep an existing `AccentColor` / "accent from wallpaper"? | Set a custom accent, apply a Global Theme, read `kdeglobals [General]`; read `klookandfeelmanager.cpp` colour branch (lines 449-470) |
+| 4 | With an Aurorae SVG theme, which engine does the 6.8 Window Decorations page select (`org.kde.kwin.aurorae` v1 or `.v2`), are themes listed twice, and do the two engines render identically at 125-200 % scale? | Lab test; 09 |
+| 5 | Is there a working `X-KPackage-Dependencies` handler on a stock 6.8 system (which package ships `kpackagehandlers/knshandler`)? | `ls /usr/lib*/libexec/kf6/kpackagehandlers/`; install a store Global Theme that declares dependencies |
+| 6 | The image wallpaper plugin documents automatic dark/light image selection by colour scheme (C2). Does it behave the same inside the lock greeter and the Plasma Login greeter? | Set a package with both variants in `kscreenlockerrc` / the login KCM, toggle schemes, lock and log out |
+| 7 | Exact `QFont::toString()` field layout written by System Settings in 6.8 (Qt 6.9/6.10) | Set a font in Settings, read `kdeglobals` |
+| 8 | Do libadwaita apps on the target distributions follow the portal accent colour, and do `@define-color` overrides in `~/.config/gtk-4.0/gtk.css` still take effect with current libadwaita? | Run GNOME Text Editor / Nautilus under Plasma with an orange accent; add overrides |
+| 9 | Do Flatpak GTK 3 apps get the `Breeze` GTK extension automatically, and does the `xdg-config/gtk-3.0:ro` override make them use Bezel colours? What about GTK 4 non-libadwaita Flatpaks? | Install a GTK 3 Flatpak on a fresh user, inspect, add override |
+| 10 | Default Plymouth theme on each target distribution, and whether the Framework firmware logo is shown (BGRT) | `plymouth-set-default-theme`; boot a Framework machine |
+| 11 | Does Kate's palette match still select the Bezel syntax theme when the scheme is applied with a user accent or `TintFactor` (which alter `kdeglobals` colours)? | Apply scheme with a custom accent, open Kate, check Settings > Color Themes "automatic" result |
+| 12 | Which Konsole release first has `[LightDarkTheme]` profile sync (present in 26.08 and 26.12), and which Konsole version each target distribution ships | Check `release/26.04` and distro package versions |
+| 13 | SDDM greeter test invocation on current packages (`sddm-greeter-qt6 --test-mode --theme <dir>`) | Run it in the lab |
+| 14 | Kvantum paths/keys and the maintenance state of Klassy/Darkly on 6.8 (only relevant if someone proposes them) | 08-prior-art.md |
+| 15 | Will Plasma 6.9 let a Global Theme set `unionStyle`, and does Union lose its "In Development" label? | Watch `plasma/union` and `plasma-workspace/libklookandfeel` on master |
+| 16 | Snap theming facts (C7.4) were not verified against primary sources | Test on Kubuntu with the Firefox snap and one GTK snap |

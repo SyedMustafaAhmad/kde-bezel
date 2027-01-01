@@ -6,7 +6,23 @@ Evidence tags: [source] read in current KDE source (paths are relative to the lo
 
 ## Key takeaways for Bezel
 
-(Being written: the detailed sections below are already reliable.)
+1. **Target Plasma 6.6 as the minimum and build on 6.8.** Fedora KDE, the only Plasma system Framework itself tests, ships 6.8.4; every long-lived system below that (Kubuntu 26.04 LTS, openSUSE Leap 16.1, NixOS 26.05) ships exactly 6.6, which is KDE's LTS until February 2029. Debian 13 (6.3.6) and SteamOS 3.8 (6.4.3) fall below the line; Kubuntu 24.04 LTS is still Plasma 5.
+2. **Plasma ships three feature releases a year** (February, June, October), each with six bug-fix releases over about five months. Plasma 6.9 is due 2027-02-23 (Beta 1 on 2027-01-19). Frameworks is a separate monthly product; Plasma 7 is unscheduled.
+3. **The Light/Dark pair is a native Plasma concept only from 6.5** (day/night global theme switching), with a panel toggle from 6.7 and user-created global themes from 6.6. That is the strongest technical reason for the 6.6 floor.
+4. **A global theme package cannot declare a minimum Plasma version.** `X-Plasma-API-Minimum-Version` is enforced for widgets only. Version checks must live in the installer and the README.
+5. **Every release must raise `KPlugin.Version` in every `metadata.json`.** KPackage refuses to overwrite an equal or newer version, and the Get New/Discover update path then reports success while leaving the old files in place.
+6. **The KDE Store can do a one-click multi-part install, but it is the fragile path.** It works through `X-KPackage-Dependencies` (`kns://KNSRC/api.kde-look.org/ENTRY-ID`), needs one store product per component, and a single failed dependency aborts the global theme install and leaves a half-installed set. This is the most common complaint about store themes.
+7. **The store cannot deliver "everything applied automatically".** It installs and applies what a global theme covers; it does not select the SDDM theme, cannot touch Plasma Login Manager or Plymouth, and carries no settings beyond the global theme's own reach.
+8. **Nearly everything installs without root** into `~/.local/share` (global theme, colour schemes, Plasma Style, Aurorae decoration, wallpapers, cursors, icons, splash, KWin scripts, Konsole schemes, fonts for the user). Root is needed only for the login screen (SDDM or Plasma Login Manager), Plymouth, system-wide fonts and compiled styles.
+9. **Immutable systems (Kinoite, Bazzite, Kalpa, SteamOS) work for the user-level part and not for the root part** unless Bezel is delivered as a distribution package that can be layered. With Plasma Login Manager the greeter only sees system-wide theme files.
+10. **The recommended delivery is one repository with an offline, user-level installer script**, run by a single command shown at the top of the README, that installs standard packages into standard paths (so "Bezel Dark" and "Bezel Light" appear in System Settings like any other theme) and then applies the extra settings Plasma's theme system cannot carry, recording them for a clean uninstall.
+11. **Deleting a user-installed global theme in System Settings also deletes the colour scheme, Plasma Style and wallpaper its `defaults` file names.** If Bezel Light and Bezel Dark share those, removing one breaks the other. Design the package split with this in mind.
+12. **The dependency helper lives in `frameworkintegration`**, not in KPackage or KNewStuff. Where that package is missing, any theme with `X-KPackage-Dependencies` fails to install, including through `kpackagetool6`. Packages the installer handles itself should therefore carry no such key.
+13. **Plasma 5 and Plasma 6 store content is separated by category** ("Global Themes (Plasma 6)" is OCS category 722) and by a `plasma##majorversion=6` tag; `metadata.desktop`-only global themes are not valid Plasma 6 packages.
+14. **Updates**: store-installed items update through Discover; package-manager installs update with the system; script installs have no channel and must be re-run. All three need the same numeric version in the same places.
+15. **Upload to the store is a manual web form**; there is no documented official upload API, only a third-party tool that logs in with a password.
+16. **Licensing**: KDE's own theme files are GPL-2.0-or-later or LGPL (QML, SVG, colour schemes) and CC-BY-SA-4.0 (wallpapers, sounds). GPL-3.0-or-later for Bezel's packages and code, CC-BY-SA-4.0 for stand-alone artwork, and upstream licences kept on adapted files is the layout with the fewest traps.
+17. **No existing KDE Store item or AUR package is named "Bezel".** Package ids are permanent, must match `^[\w\-\.]+$`, and need no `.desktop` suffix.
 
 ## 1. How KDE Plasma is versioned
 
@@ -26,7 +42,7 @@ Plasma uses `MAJOR.MINOR.PATCH`, for example 6.8.4. [docs] https://community.kde
 - Three feature releases per year, one every four months ("New releases are planned to occur regularly at four month intervals, so usually three releases per year"). In practice: February, June, October. [docs] https://community.kde.org/Schedules/Plasma_6 (section Cadence)
 - Each feature release gets six bug-fix releases, spaced on Tuesdays at Fibonacci intervals of 1, 1, 2, 3, 5 and 8 weeks. After x.y.6 (about five months after x.y.0) the series is dead unless it is the LTS. [docs] same page, section Bugfix releases
 - Two public betas, four and two weeks before the final release; soft feature freeze two weeks before Beta 1. [docs]
-- Long-term support exists again: **Plasma 6.6 is the current LTS**, supported until about February 2029 (6.6.8 on 2027-02-16, 6.6.9 on 2027-10-12, 6.6.10 on 2028-10-31, final 6.6.11 on 2029-02-17). It is a commercial arrangement between Kubuntu Focus and Techpaladin Software, published through KDE. There was no LTS for 6.0 to 6.5. [docs] https://community.kde.org/Schedules/Plasma_6 (section Long-term support releases and the Future releases table)
+- Long-term support exists again: **Plasma 6.6 is the current LTS**, supported until about February 2029 (6.6.8 on 2027-02-16, 6.6.9 on 2027-10-12, 6.6.10 on 2028-10-31, final 6.6.11 on 2029-02-17). It is a commercial arrangement between Kubuntu Focus and Techpaladin Software, published through KDE. No earlier Plasma 6 series is marked LTS on the schedule page. [docs] https://community.kde.org/Schedules/Plasma_6 (section Long-term support releases and the Future releases table)
 
 Release dates actually observed (all [docs], same schedule page):
 
@@ -45,7 +61,7 @@ Release dates actually observed (all [docs], same schedule page):
 
 ### 1.3 Coupling to KDE Frameworks and Qt
 
-- KDE Frameworks (KF) is a separate product released **monthly** (6.0 in February 2024; 6.33 current in December 2026). Each Plasma feature release requires "the latest KDE Frameworks available at beta time and an agreed upon version of Qt". [docs] https://community.kde.org/Schedules/Plasma_6 (section Dependencies)
+- KDE Frameworks (KF) is a separate product released **monthly** (6.0 in February 2024; 6.33.0 is what Arch ships on 2027-01-01, https://archlinux.org/packages/extra/x86_64/kpackage/). Each Plasma feature release requires "the latest KDE Frameworks available at beta time and an agreed upon version of Qt". [docs] https://community.kde.org/Schedules/Plasma_6 (section Dependencies)
 - Plasma bug-fix releases do not raise the Frameworks requirement, but distributions normally ship newer Frameworks underneath an older Plasma. A theme therefore cannot infer the Frameworks version from the Plasma version.
 - Several theme-relevant libraries are Frameworks, not Plasma: `kpackage` (package installer), `knewstuff` (Get New... dialogs), `kcolorscheme`, `ksvg` (SVG theming engine), `kiconthemes`, `breeze-icons`. Others are Plasma products released with Plasma: `libplasma`, `plasma-workspace` (global theme machinery), `kwin`, `breeze`, `aurorae`, `kdecoration`, `sddm-kcm`, `plasma-login-manager`, `union`.
 
@@ -82,7 +98,7 @@ Sources: the curated per-version lists at https://community.kde.org/Plasma/Plasm
 | 6.0 | 2024-02 | Sound themes introduced; "Ocean" replaces "Oxygen" as default. | A sound theme is an optional, separately installed component. |
 | 6.0 | 2024-02 | Wallpaper settings available in System Settings; Wayland is the default session; Overview and Desktop Grid merged; Breeze refreshed ("fewer frames"); `-symbolic` icon lookups always prefer the symbolic icon. | Baseline look that every Plasma 6 user has. |
 | 6.0 | 2024-02 | Widgets without `X-Plasma-API-Minimum-Version: "6.0"` are refused. New store categories for Plasma 6 content. | See sections 4 and 5. |
-| 6.1 | 2024-06 | Edit Mode overhaul (desktop zooms out); keyboard backlight can follow the accent colour; Shake Cursor on by default; triple buffering. | None for static assets. |
+| 6.1 | 2024-06 | Edit Mode overhaul (desktop zooms out); keyboard backlight can follow the accent colour; Shake Cursor effect; triple buffering on Wayland. | None for static assets. |
 | 6.2 | 2024-10 | SVG cursor themes: "Initial implementation of SVG cursor theming, and ported the Breeze themes to use it". | A cursor theme can ship scalable SVG cursors, but only Plasma 6.2+ renders them; XCursor bitmaps are still needed as a fallback for other toolkits. |
 | 6.2 | 2024-10 | Accent colour respected by the Breeze Dark Plasma style and Breeze Twilight; accent colours tweaked; dialogs and pop-ups unified; Breeze windows drag only from header areas by default. | A Plasma Style that follows the system colour scheme gets accent support without extra work. |
 | 6.3 | 2025-02 | Fractional-scaling overhaul: KWin snaps to the pixel grid. Panels can be cloned; panel opacity and screen are scriptable; desktop widgets slightly translucent; Task Manager group indicator follows the accent colour. | Hairline borders and 1 px strokes in SVG assets behave better from 6.3. Layout scripts can set panel opacity from 6.3. Relevant to Framework 13 (2.8K at 175 to 200 percent). |
@@ -151,7 +167,7 @@ Queried on 2027-01-01 from each distribution's own package index. "Ships Plasma?
 
 "We officially support Ubuntu and Fedora. ... An exception to this is Fedora, where we officially support the KDE Plasma desktop environment as we actively test against it. While Kubuntu is technically considered untested, its Ubuntu base should closely reflect the officially supported Ubuntu experience." [docs] https://knowledgebase.frame.work/en_us/officially-supported-vs-compatible-linux-distributions-ByVPFgyTs (last updated 2026-07-08)
 
-Per-device lists of community-supported distributions (Bazzite, Arch, NixOS, Linux Mint, Bluefin and others) live on frame.work/linux, which could not be read directly; 02-framework-hardware-targets.md covers them. The consequence for this document: **Fedora KDE is the one Plasma system Framework itself tests**, so it is the reference platform, and Bazzite (Fedora Kinoite underneath) is the most likely immutable system among Framework users, particularly on the Framework Desktop and Laptop 16.
+Per-device lists of community-supported distributions (Bazzite, Arch, NixOS, Linux Mint, Bluefin and others) live on frame.work/linux; 02-framework-hardware-targets.md covers them. The consequence for this document: **Fedora KDE is the one Plasma system Framework itself tests**, so it is the reference platform, and Bazzite (Fedora Kinoite underneath) is the most likely immutable system among Framework users, particularly on the Framework Desktop and Laptop 16.
 
 ### 3.2 Recommended minimum version
 
@@ -250,9 +266,9 @@ Two consequences that matter:
 
 ### 5.1 What it is
 
-- store.kde.org is a KDE-branded view of the Pling/OpenDesktop content platform (operated by a third party, not by KDE e.V.). kde-look.org and pling.com show the same products. Plasma talks to it through the OCS (Open Collaboration Services) API at `https://api.kde-look.org/ocs/v1/`, the single provider listed in `https://autoconfig.kde.org/ocs/providers.xml`. [tested] both URLs fetched 2027-01-01
+- store.kde.org is a KDE-branded view of the Pling/OpenDesktop content platform (operated by the Pling/OpenDesktop company rather than by KDE's own infrastructure team [unverified]). kde-look.org and pling.com show the same products. Plasma talks to it through the OCS (Open Collaboration Services) API at `https://api.kde-look.org/ocs/v1/`, the single provider listed in `https://autoconfig.kde.org/ocs/providers.xml`. [tested] both URLs fetched 2027-01-01
 - Content is user-submitted and not reviewed before it appears. After a global theme deleted user files in March 2024, KDE publicly warned that global themes and widgets "can and will run arbitrary code". [community] https://discuss.kde.org/t/warning-global-themes-and-widgets-created-by-3rd-party-developers-for-plasma-can-and-will-run-arbitrary-code-you-are-encouraged-to-exercise-extreme-caution-when-using-these-products/12714 and https://planet.kde.org/david-edmundson-2024-03-20-trusting-content-on-the-kde-store
-- In Plasma this shows up as `ContentWarning=Executables` in the knsrc files of every category that can contain QML or scripts (global themes, splash screens, SDDM themes, Plymouth themes, window decorations, widgets, KWin scripts). The dialog shows a warning for these categories. [source] knsrc files below; knewstuff/README.md:167-172
+- In Plasma this shows up as `ContentWarning=Executables` in the knsrc files of every category that can contain QML or scripts (global themes, splash screens, SDDM themes, Plymouth themes, window decorations, widgets, KWin scripts). [source] knsrc files below; the key's meaning ("content that can include executable scripts such as JavaScript or QML") is documented in knewstuff/README.md:167-172
 
 ### 5.2 Categories and install behaviour (from the knsrc files in Plasma 6.8)
 
@@ -292,7 +308,7 @@ All rows [source], read from the named files in the 6.8 trees. Notes:
 | Plasma Themes | `ID.tar.gz` | One directory with `metadata.json` (or legacy `metadata.desktop`), `plasmarc`, `colors`, `widgets/`, `dialogs/` ... | same |
 | Plasma 6 Splashscreens | `ID.tar.gz` | One directory with `metadata.json` and `contents/splash/Splash.qml` | Same package type as a global theme. |
 | Plasma Color Schemes | the bare `Name.colors` file | (no archive needed) | 33 of 40 newest entries upload a bare `.colors` file. [tested] OCS query of category 112 |
-| Plasma 6 Window Decorations | `Name.tar.gz` | One directory `Name/` containing `Namerc`, `decoration.svg`, button SVGs, `metadata.desktop` | Unpacked straight into `aurorae/themes/`; the directory name is the theme id. |
+| Plasma 6 Window Decorations | `Name.tar.gz` | One directory `Name/` containing the theme's rc file and SVGs (exact file list in 09-style-colors-decorations.md) | Unpacked straight into `aurorae/themes/`; the directory name is the theme id. |
 | Wallpapers | a single image, or `Name.tar.gz` with one directory `Name/` holding `metadata.json` and `contents/images/WxH.ext` (and optionally `contents/images_dark/`) | | `subdir-archive` unpacks into a subdirectory named after the file. [source] plasma-workspace/shell/packageplugins/wallpaperimages/wallpaperpackage.cpp:25-45 |
 | Full Icon Themes, Cursors | `Name.tar.gz` / `.tar.xz` | One directory `Name/` with `index.theme` | Unpacked into `icons/` or `~/.icons/`. |
 | SDDM Login Themes | `Name.tar.gz` | One directory `Name/` with `metadata.desktop`, `Main.qml`, `theme.conf` | `sddmthemeinstaller` copies the archive's directories into the SDDM themes directory as root. [source] sddm-kcm/sddmauthhelper.cpp:366-455 |
@@ -365,7 +381,7 @@ Every one of them uses `aurorae.knsrc`, not `window-decorations.knsrc`. That wor
 | Fields that matter | Category (must be the Plasma 6 category), licence (chosen from a list), version string, changelog, "original product" flag (appears as the tag `original-product`), source/homepage links, per-file tags (Plasma version). | [tested] tag names seen in OCS data; [community] same thread |
 | Visibility | A new product showed up in the in-app dialog within the same day in the reported case. | [community] same thread |
 | Moderation | No pre-publication review; products can be reported and removed afterwards; the site carries a disclaimer that content is not audited. | [community] sources in 5.1 |
-| Terms | The publishing terms page exists at pling.com/terms ("Publishing Terms & Conditions") but could not be read by an automated client. | [unverified] |
+| Terms | A "Publishing Terms & Conditions" document is linked from pling.com/terms; its text was not retrieved (the store pages sit behind a JavaScript challenge). | [unverified] |
 | Automation | No official upload API is documented for the KDE Store. A third-party tool, `pling-publisher` (PyPI, version 0.1.32 released 2026-12-26), uploads a file to an existing product with a username and password (`pling publish --username ... --password ... --project-id ... --file ...`). An old KDE task records that the OCS API itself does not support updating content. | [community] https://pypi.org/project/pling-publisher/ ; https://phabricator.kde.org/T10181 |
 | Payout | Pling pays creators per download; irrelevant for Bezel but the reason many store products split into many items. | [docs] https://www.pling.com/faq-pling |
 
@@ -424,7 +440,7 @@ Things worth knowing about the root-only rows:
 | Fedora Kinoite, Bazzite (rpm-ostree / bootc) | read-only | Everything under the home directory | SDDM theme in `/usr/share/sddm/themes`, Plymouth, system fonts, compiled styles | `/etc` is writable and `/usr/local` is a writable, persistent location on Fedora Atomic. An SDDM theme can be placed outside `/usr` and pointed to with `[Theme] ThemeDir=` in `/etc/sddm.conf.d/`. RPMs can be layered with `rpm-ostree install`. [unverified] Atomic filesystem details are from memory and must be tested; the `ThemeDir` key is [source] sddm-kcm/src/themesmodel.cpp:150 |
 | openSUSE Kalpa (transactional-update) | read-only snapshot | home directory | same as above | System changes need `transactional-update` and a reboot. [unverified] |
 | SteamOS 3.8 | read-only, replaced on every OS update | home directory | anything in `/usr` (lost on update even if unlocked) | Plasma 6.4.3: below the recommended minimum. |
-| NixOS | no FHS `/usr` | home directory install works like anywhere else; `kpackagetool6` is present when Plasma is enabled | scripts that write to `/usr/share`; scripts with `#!/bin/bash` and hard-coded paths | The NixOS Plasma module exports `KPACKAGE_DEP_RESOLVERS_PATH` pointing at frameworkintegration's `kpackagehandlers`, so store dependencies are meant to work. [community] NixOS `plasma6.nix` module as quoted in search results. A proper system-wide install is a Nix derivation plus `services.displayManager.sddm.theme`. Use `#!/usr/bin/env bash`. |
+| NixOS | no FHS `/usr` | home directory install works like anywhere else; `kpackagetool6` is present when Plasma is enabled | scripts that write to `/usr/share`; scripts with `#!/bin/bash` and hard-coded paths | The NixOS Plasma module exports `KPACKAGE_DEP_RESOLVERS_PATH` pointing at frameworkintegration's `kpackagehandlers`, so store dependencies are meant to work. [community] NixOS module `nixos/modules/services/desktop-managers/plasma6.nix` (seen in a search excerpt, not read in full). A proper system-wide install is a Nix derivation plus `services.displayManager.sddm.theme`. Use `#!/usr/bin/env bash`. |
 | Flatpak applications (all systems) | n/a | Qt/KDE Flatpaks read the colour scheme from `kdeglobals` through the portal/host config | custom Plasma Styles, Kvantum, cursors in `~/.local/share/icons` unless the Flatpak has filesystem access | Cursor and icon visibility inside Flatpaks is a known weak spot. [unverified] |
 ## 7. Install-method options for Bezel
 
@@ -690,7 +706,7 @@ Using a different licence per file is normal and is exactly what the KDE trees d
 
 - The product form requires choosing a licence from a fixed list, and the choice appears as a tag on the product (`gplv3`, `lgplv3`, `mit-license` and similar were observed). [tested] OCS data for categories 104 and 722
 - Popular global themes declare GPL-3 ("GPLv3", "GPL 3+", "GPL3.0") in their metadata; Catppuccin is MIT; Edna is LGPL-3 per its store tag. [community] archives in 5.5; AUR PKGBUILDs
-- The full publishing terms were not readable by an automated client. [unverified]
+- The full publishing terms were not retrieved. [unverified]
 
 ### 10.5 Recommended licence layout
 
@@ -746,8 +762,84 @@ Do not use the `org.kde.` prefix: it signals a KDE-maintained package. Do not us
 - Not checked: other distributions' repositories, GitHub/GitLab project names, and trademarks. "Bezel" is a common English word and is used by unrelated software; a quick trademark and forge search is advisable before publishing (Open questions).
 ## Recommendations for Bezel
 
-(Being written.)
+### R1. Support window
 
+Minimum Plasma 6.6; develop and take screenshots on 6.8; run CI against 6.6, 6.8 and the development branch; test each Plasma beta (next: 6.9 Beta 1, 2027-01-19). State 6.4 to 6.5 as untested. Trade-off: Debian 13 and SteamOS users are left out until their next release; in exchange the Light/Dark pair can rely on native day/night switching and on the rewritten Aurorae.
+
+### R2. Two layers, one repository
+
+| Layer | Contents | Works without the installer? |
+|---|---|---|
+| A. Standard packages | Two global themes (Bezel Dark, Bezel Light), two colour schemes, Plasma Style, Aurorae decoration, wallpaper package with light and dark images, cursor theme, splash (inside the global themes), optional SDDM theme | Yes. Each is a normal package in a normal path and shows up in System Settings. Selecting "Bezel Dark" applies everything a global theme can apply. |
+| B. Installer (`install.sh`, later also exposed as a `bezel` command) | Copies layer A from the unpacked release (no downloads), offers to apply a variant with `plasma-apply-lookandfeel`, applies the extra settings with `kwriteconfig6`, optionally performs the root step for the login screen, and writes a state file (what was installed, previous values of every changed key) | n/a |
+
+This answers the owner's requirement directly: pick "Bezel Dark" in System Settings and the native part applies itself; the "automated process" for the rest is the installer, and because the extra settings (animation speed, KWin behaviour, fonts) do not differ between light and dark, applying them once at install time keeps later Light/Dark switching fully native, including automatic day/night switching.
+
+Trade-off: settings applied by the installer are invisible to Plasma's theme pages, so uninstall must restore them from the state file, and the README must list them.
+
+### R3. Install commands
+
+1. Primary, at the top of the README: a single command that downloads a bootstrap script from a **tagged release**, which downloads the release archive, verifies its SHA-256, unpacks to a temporary directory and runs the installer in user mode. No `sudo` in the command.
+2. Directly beneath, collapsed: download, verify, read, run (four lines).
+3. `git clone` + `./install.sh` for contributors.
+4. Release archives + `kpackagetool6` for people who refuse scripts.
+
+Installer behaviour to specify before coding: non-interactive by default with safe defaults (install everything user-level, do **not** replace the panel layout unless `--layout` is given, do not touch the login screen unless `--login-screen` is given); `--dark`/`--light` to apply; `--no-apply`; `--uninstall`; `--dry-run` that prints every file and key; idempotent re-run as the update path; refuses on Plasma below the minimum; `#!/usr/bin/env bash`; no writes outside `$XDG_DATA_HOME`, `$XDG_CONFIG_HOME` and its own state directory in user mode.
+
+Trade-off: piping a script to a shell is the least trusted pattern; pinning to a tag, verifying a checksum, keeping the script short and offering the inspect-first path are the mitigations.
+
+### R4. Package design rules that follow from the source code
+
+- No `X-KPackage-Dependencies` in the packages the installer ships. The installer installs all parts itself, and the key would make `kpackagetool6` go online and fail without `frameworkintegration`.
+- Same numeric `Version` in every package, raised on every release.
+- `metadata.json` only (no `metadata.desktop`), with `KPackageStructure`, `KPlugin.Id`, `Name`, `Description`, `Version`, `License` (SPDX), `Authors`, `Website`, and `"X-Plasma-APIVersion": "2"`.
+- Decide deliberately whether Light and Dark share a Plasma Style and a wallpaper package (section 6, deletion behaviour). Sharing is cleaner and smaller; separate copies survive a user deleting one variant in System Settings. A middle path: share, and have the installer's repair/update run restore anything missing.
+- `.tar.gz` archives with exactly one top-level directory named after the id.
+
+### R5. Login screen and boot splash
+
+Treat as an explicit, separate, opt-in step with its own README section. For SDDM: install the theme system-wide and select it through a drop-in in `/etc/sddm.conf.d/`. For Plasma Login Manager (6.6+): install the theme files system-wide and direct the user to "Apply Plasma Settings". On immutable systems, deliver this part as a layered package. Leave Plymouth for a later release: it needs an initramfs rebuild whose tooling differs per distribution, and a failure there is a boot problem.
+
+### R6. Distribution packages (second wave)
+
+Order by the Framework audience: Fedora COPR first (covers Fedora KDE, Kinoite and Bazzite through layering, and is the only clean way to put login-screen assets in `/usr` there), AUR `bezel-kde` and `bezel-kde-git` (Arch, CachyOS), then an OBS project that builds for openSUSE, Debian and Ubuntu from one spec/debian directory, then a Nix flake. All are `noarch`/`arch=(any)` packages that copy into `/usr/share`. Ship the same script in the package as an apply-only command for the per-user settings. Trade-off: each channel is a maintenance obligation; do not start one that will not be kept current.
+
+### R7. KDE Store (last)
+
+Publish once ids and structure are stable. Use the store for discovery and for users who only want the Plasma-native part. To keep it from half-installing: keep the number of dependent products small (a colour scheme can travel inside the global theme package as its `contents/colors` file, per plasma-workspace/shell/packageplugins/lookandfeel/lookandfeel.cpp:30 [source]; the splash is already inside), depend only on Bezel's own products, never on another global theme, never on third-party items, and never delete or re-create a product that is referenced. Build the store variant of `metadata.json` (with the `kns://` list) in CI from the same sources as the installer variant (without it). Tag every file as Plasma 6. Put the repository link and the one-line installer in the product description for the full package.
+
+### R8. Release engineering
+
+Single project version; annotated signed tags; release artefacts with `SHA256SUMS` and a signature; deterministic archives; CI as in section 9.4 including an install/uninstall round-trip into an empty home directory; REUSE compliance; a compatibility table maintained in the README and in a small data file the installer reads.
+
+### R9. Licensing
+
+GPL-3.0-or-later for packages and code, CC-BY-SA-4.0 for stand-alone artwork, CC0-1.0 for trivial configuration, upstream licences kept on anything adapted from Breeze, REUSE layout from the first commit. Make the MIT-versus-GPL decision before any Breeze file is adapted.
+
+### R10. README
+
+Use the skeleton in section 8.2: title, one sentence, one image, one command, the requirements line, then uninstall. Everything else below or collapsed. Include the "What the installer changes" table and the affiliation disclaimer.
+
+### R11. Avoid at launch
+
+Kvantum or any compiled style as a requirement; downloads during install; store dependencies on other people's items; a GUI installer (revisit after the script has proven the flow); a Union style (revisit when Union becomes the default).
 ## Open questions and things to test
 
-(Being written.)
+| # | Question | How to settle it |
+|---|---|---|
+| 1 | Do the 6.8 Get New dialogs hide files that lack the `plasma##majorversion=6` tag, or is category placement alone enough? Only the Plasma Styles knsrc has a tag filter, and it uses a different key (`plasma##version==5`). | Run a Get New dialog with `QT_LOGGING_RULES="kf.newstuff*=true"` and watch the OCS requests and "excluded by filter" messages; upload a test product with and without the tag. |
+| 2 | Why does the dependency `kns://lookandfeel.knsrc/.../2166424` fail for Sweet on several systems (a global theme depending on a global theme)? | Install Sweet in the lab with KNewStuff debug logging. Regardless of the answer, Bezel should not depend on `lookandfeel.knsrc` entries. |
+| 3 | Does `kpackagetool6` run headless in a container (no session bus, no display) for install, list and AppStream generation? | Try it in Fedora 45 and Kubuntu 26.04 containers; fall back to `dbus-run-session` and `QT_QPA_PLATFORM=offscreen` if needed. |
+| 4 | Is `frameworkintegration` (and therefore `knshandler`) installed by default on Fedora KDE 45, Kubuntu 26.04 and Bazzite? | Check the default package sets or the lab images. |
+| 5 | On Fedora Kinoite and Bazzite, are theme files under `/usr/local/share/...` found by Plasma, by the Plasma Login Manager greeter and by SDDM (with `ThemeDir`)? Which login manager does each ship by default in the current release? | Lab test on a Kinoite/Bazzite image; see also 03-plasma-theming-layers.md. |
+| 6 | Confirm the deletion behaviour in 6.8: deleting "Bezel Dark" in System Settings removes the shared Plasma Style and wallpaper from the user's data directory. | Install two test global themes sharing a style; delete one; inspect the directory. Covered by source reading only so far. |
+| 7 | Exact `kwinrc` keys and value format to select an Aurorae theme from a script, and whether `kwin-applywindowdecoration` is safe to call from an installer. | 09-style-colors-decorations.md and the lab. |
+| 8 | What do the KDE Store publishing terms require (licence list, originality, trademark rules, use of third-party brand names such as "Framework")? Is two-factor login enforced, which would block password-based upload tools? | Read the terms and walk through the upload form in a browser with a test account. |
+| 9 | Does `pling-publisher` (or another tool) reliably replace files on an existing product and set the per-file Plasma 6 tag? | Try against a throwaway product. |
+| 10 | Does Discover on each target distribution offer updates for store add-ons by default, and does bug 515053 (deleted themes re-appear) still reproduce on 6.8? | Lab. |
+| 11 | How do `?linkid=N` dependencies behave when a product's files are re-ordered after an update? | Test with a two-file product; safer to give each dependency its own product. |
+| 12 | Which Plasma version do Bazzite, CachyOS, KDE neon and KDE Linux ship today (assumed 6.8.x, not queried), and does openSUSE Leap 16.0's update repository carry something newer than 6.4.2? | Query their package indexes. |
+| 13 | What changes in 6.9 affect Bezel (new Task Switching page, OSD positioning, Adwaita colour option, removed "Blinking" launch feedback)? | Re-check the curated list and the beta on 2027-01-19. |
+| 14 | Name and trademark clearance for "Bezel" outside the KDE Store and AUR, and the wording of the non-affiliation notice. | Forge and trademark database search; 01-framework-brand-and-design.md. |
+| 15 | Can the initramfs step for Plymouth be made safe across dracut, mkinitcpio, initramfs-tools and rpm-ostree? | Prototype later; the KDE helper itself only handles two of them. |
+| 16 | Is a bare pipe-to-shell one-liner acceptable to the owner as the headline command, or should the headline be the two-step verified form? | Owner decision. |

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <g id="decoration-center"><rect x="8" y="8" width="32" height="32" fill="#181818"/></g>
+  <g id="decoration-top"><rect x="8" y="0" width="32" height="8" fill="#181818"/></g>
+  <g id="decoration-bottom"><rect x="8" y="40" width="32" height="8" fill="#181818"/></g>
+  <g id="decoration-left"><rect x="0" y="8" width="8" height="32" fill="#181818"/></g>
+  <g id="decoration-right"><rect x="40" y="8" width="8" height="32" fill="#181818"/></g>
+  <g id="decoration-topleft"><rect x="0" y="0" width="8" height="8" fill="#181818"/></g>
+  <g id="decoration-topright"><rect x="40" y="0" width="8" height="8" fill="#181818"/></g>
+  <g id="decoration-bottomleft"><rect x="0" y="40" width="8" height="8" fill="#181818"/></g>
+  <g id="decoration-bottomright"><rect x="40" y="40" width="8" height="8" fill="#181818"/></g>
+</svg>
