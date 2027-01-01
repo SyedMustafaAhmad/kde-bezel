@@ -1,0 +1,11 @@
+# Editor and desktop files
+*~
+*.swp
+.directory
+.idea/
+.vscode/
+
+# Packaged themes
+*.tar.gz
+*.tar.xz
+*.zip
