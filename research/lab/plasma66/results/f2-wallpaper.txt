@@ -1,0 +1,23 @@
+fresh Breeze profile                                              | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[] style=
+apply dark (nothing else done)                                    | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[] style=f66-dark
+-- refresh candidates, desktop has no Image key
+
+A: desktop.reloadConfig()                                         | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[] style=f66-dark
+B: refreshCurrentShell (restarts plasmashell)                     | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[] style=f66-dark
+apply light (default already from F66Wall)                        | wallpaper=1E3D31(something else: Next or none) panel=0000FF | Image=""  file:[] style=f66-light
+apply dark again                                                  | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[] style=f66-dark
+apply Breeze (default should be Next)                             | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[] style=default
+
+C: writeConfig Image=Next then empty, one script                  | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[19:Image= ] style=default
+
+
+D: the same in two scripts, 2 s apart                             | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[19:Image= ] style=default
+apply dark                                                        | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+
+
+E: wallpaperPlugin color -> image                                 | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+w1.png 1920x1200 127105 colours
+15:[Containments][1][Wallpaper][org.kde.image][General]
+16-Image=
+17-[Containments][2]
+18-activityId=

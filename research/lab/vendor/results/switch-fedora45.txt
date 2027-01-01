@@ -1,0 +1,24 @@
+XDG_CONFIG_DIRS=/lab/homes/fedora45/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+vendor id: org.fedoraproject.fedora.desktop
+### effective: vendor -> test
+< kdeglobals [KDE] LookAndFeelPackage = org.fedoraproject.fedora.desktop (user layer: <absent>)
+< kdeglobals [General] ColorScheme = BreezeLight (user layer: <absent>)
+< kdeglobals [Icons] Theme = breeze (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark (user layer: org.example.vendortest.dark)
+> kdeglobals [General] ColorScheme = VendorTestDark (user layer: <absent>)
+> kdeglobals [Icons] Theme = breeze-dark (user layer: <absent>)
+< plasmarc [Theme] name = breeze-dark (user layer: <absent>)
+> plasmarc [Theme] name = vendortest-dark (user layer: <absent>)
+< ksplashrc [KSplash] Theme = org.kde.breeze.desktop (user layer: <absent>)
+> ksplashrc [KSplash] Theme = org.example.vendortest.dark (user layer: <absent>)
+< panel loc=bottom h=46 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+> panel loc=bottom h=46 floating=true len=fill hiding=none opacity=translucent widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+### effective: vendor -> after returning
+< kdeglobals [KDE] LookAndFeelPackage = org.fedoraproject.fedora.desktop (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.fedoraproject.fedora.desktop (user layer: org.fedoraproject.fedora.desktop)
+### files: vendor -> after returning
+diff -r -x effective.txt 0-vendor/kdeglobals 2-back/kdeglobals
+> LookAndFeelPackage=org.fedoraproject.fedora.desktop
+### effective: after returning -> with --resetLayout
+### files: first login -> reset by --resetLayout (kwinrc, kdedefaults, kdeglobals)
+> LookAndFeelPackage=org.fedoraproject.fedora.desktop

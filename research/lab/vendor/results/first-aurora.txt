@@ -1,0 +1,113 @@
+XDG_CONFIG_DIRS=/lab/homes/aurora/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+panel loc=bottom h=46 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+desktop screen=0 type=org.kde.plasma.folder plugin=org.kde.image Image=/usr/share/backgrounds/default.jxl
+gridUnit=18
+=== ~/.config/kdeglobals
+[General]
+ColorSchemeHash=27363f5706202c1c8261fbda7381ddaab8ad48f3
+[KDE]
+contrast=4
+frameContrast=0.2
+[WM]
+activeBackground=39,44,49
+activeBlend=252,252,252
+activeForeground=252,252,252
+inactiveBackground=32,36,40
+inactiveBlend=161,169,177
+inactiveForeground=161,169,177
+(+ 10 [Colors:*]/[ColorEffects:*] groups)
+=== ~/.config/kwinrc
+[Desktops]
+Id_1=26dfe10e-1005-4cd0-bf06-4bf79de4b3a4
+Number=1
+Rows=1
+[Tiling][26dfe10e-1005-4cd0-bf06-4bf79de4b3a4][d4304e91-0e98-483c-9ce1-42bb46ca0407]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+[Xwayland]
+Scale=1
+=== ~/.config/plasmashellrc
+[PlasmaViews][Panel 2]
+floating=1
+shell=org.kde.plasma.desktop
+[PlasmaViews][Panel 2][Defaults]
+thickness=46
+=== ~/.config/plasma-org.kde.plasma.desktop-appletsrc
+[Containments][1] formfactor=0
+[Containments][1] lastScreen=0
+[Containments][1] location=0
+[Containments][1] plugin=org.kde.plasma.folder
+[Containments][1] wallpaperplugin=org.kde.image
+[Containments][1][Wallpaper][org.kde.image][General] Image=/usr/share/backgrounds/default.jxl
+[Containments][2] formfactor=2
+[Containments][2] lastScreen=0
+[Containments][2] location=4
+[Containments][2] plugin=org.kde.panel
+[Containments][2] wallpaperplugin=org.kde.image
+[Containments][2][Applets][16] plugin=org.kde.plasma.digitalclock
+[Containments][2][Applets][17] plugin=org.kde.plasma.showdesktop
+[Containments][2][Applets][3] plugin=org.kde.plasma.kickoff
+[Containments][2][Applets][3][Configuration][General] icon=distributor-logo-symbolic
+[Containments][2][Applets][4] plugin=org.kde.plasma.pager
+[Containments][2][Applets][5] plugin=org.kde.plasma.icontasks
+[Containments][2][Applets][5][Configuration][General] launchers=applications:io.github.kolunmi.Bazaar.desktop,applications:org.kde.konsole.desktop
+[Containments][2][Applets][6] plugin=org.kde.plasma.marginsseparator
+[Containments][2][Applets][7] formfactor=0
+[Containments][2][Applets][7] lastScreen=0
+[Containments][2][Applets][7] location=0
+[Containments][2][Applets][7] plugin=org.kde.plasma.systemtray
+[Containments][2][Applets][7] wallpaperplugin=org.kde.image
+[Containments][2][Applets][7][Applets][10] plugin=org.kde.plasma.dwellclicker
+[Containments][2][Applets][7][Applets][13] plugin=org.kde.kscreen
+[Containments][2][Applets][7][General] extraItems=org.kde.plasma.battery,org.kde.plasma.keyboardlayout,org.kde.plasma.clipboard,org.kde.plasma.dwellclicker,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.kscreen,org.kde.plasma.notifications,org.kde.plasma.cameraindicator,org.kde.plasma.brightness,org.kde.plasma.mediacontroller
+[Containments][2][General] AppletOrder=3;4;5;6;7;16;17
+=== ~/.config/gtk-3.0/settings.ini
+[Settings]
+gtk-application-prefer-dark-theme=true
+gtk-button-images=true
+gtk-cursor-blink=true
+gtk-cursor-blink-time=1000
+gtk-cursor-theme-name=breeze_cursors
+gtk-cursor-theme-size=24
+gtk-decoration-layout=icon:minimize,maximize,close
+gtk-enable-animations=true
+gtk-font-name=Noto Sans,  10
+gtk-icon-theme-name=breeze-dark
+gtk-menu-images=true
+gtk-modules=colorreload-gtk-module
+gtk-primary-button-warps-slider=true
+gtk-sound-theme-name=ocean
+gtk-theme-name=Breeze
+gtk-toolbar-style=3
+gtk-xft-dpi=98304
+=== kdedefaults
+--- kdedefaults/kcminputrc
+[Mouse]
+cursorTheme=breeze_cursors
+
+--- kdedefaults/kdeglobals
+[General]
+ColorScheme=BreezeDark
+[Icons]
+Theme=breeze-dark
+[KDE]
+widgetStyle=Breeze
+
+--- kdedefaults/ksplashrc
+[KSplash]
+Engine=KSplashQML
+Theme=dev.getaurora.aurora.desktop
+
+--- kdedefaults/kwinrc
+[org.kde.kdecoration2]
+NoPlugin=false
+library=org.kde.breeze
+theme=Breeze
+
+--- kdedefaults/package
+dev.getaurora.aurora.desktop
+
+--- kdedefaults/plasmarc
+[Theme]
+name=default
+

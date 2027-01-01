@@ -1,0 +1,34 @@
+XDG_CONFIG_DIRS=/lab/homes/cachyos/.config/kdedefaults:/etc/xdg:/usr/share/cachyos-kde-settings/xdg
+vendor id: org.cachyos.desktop
+### effective: vendor -> test
+< kdeglobals [KDE] LookAndFeelPackage = org.cachyos.desktop (user layer: <absent>)
+< kdeglobals [General] ColorScheme = BreezeDark (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark (user layer: org.example.vendortest.dark)
+> kdeglobals [General] ColorScheme = VendorTestDark (user layer: <absent>)
+< plasmarc [Theme] name = default (user layer: <absent>)
+< kcminputrc [Mouse] cursorTheme = capitaine-cursors (user layer: <absent>)
+< ksplashrc [KSplash] Theme = None (user layer: None)
+< ksplashrc [KSplash] Engine = none (user layer: none)
+> plasmarc [Theme] name = vendortest-dark (user layer: <absent>)
+> kcminputrc [Mouse] cursorTheme = breeze_cursors (user layer: <absent>)
+> ksplashrc [KSplash] Theme = org.example.vendortest.dark (user layer: <absent>)
+> ksplashrc [KSplash] Engine = KSplashQML (user layer: <absent>)
+< panel loc=bottom h=40 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+> panel loc=bottom h=40 floating=true len=fill hiding=none opacity=translucent widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+### effective: vendor -> after returning
+< kdeglobals [KDE] LookAndFeelPackage = org.cachyos.desktop (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.cachyos.desktop (user layer: org.cachyos.desktop)
+< ksplashrc [KSplash] Theme = None (user layer: None)
+< ksplashrc [KSplash] Engine = none (user layer: none)
+> ksplashrc [KSplash] Theme = org.cachyos.desktop (user layer: <absent>)
+> ksplashrc [KSplash] Engine = KSplashQML (user layer: <absent>)
+### files: vendor -> after returning
+diff -r -x effective.txt 0-vendor/kdeglobals 2-back/kdeglobals
+> LookAndFeelPackage=org.cachyos.desktop
+diff -r -x effective.txt 0-vendor/ksplashrc 2-back/ksplashrc
+< [KSplash]
+< Engine=none
+< Theme=None
+### effective: after returning -> with --resetLayout
+### files: first login -> reset by --resetLayout (kwinrc, kdedefaults, kdeglobals)
+> LookAndFeelPackage=org.cachyos.desktop

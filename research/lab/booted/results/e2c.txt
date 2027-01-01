@@ -1,0 +1,3 @@
+start: panel s "46"
+locked: on+off with 4 parallel runs each, 15 rounds, not clean afterwards: 0
+unlocked: on+off with 4 parallel runs each, 15 rounds, not clean afterwards: 0

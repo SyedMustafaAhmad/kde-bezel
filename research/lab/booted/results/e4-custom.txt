@@ -1,0 +1,145 @@
+new home
+logged in after about 1 s
+s "2"
+s "22"
+activities, desktops, panels:
+s "2 2 2"
+== control: differences caused by one plain logout and login
+differences: 0
+== record
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
+recorded 129 keys, theme org.kde.breezedark.desktop
+
+real	0m0.212s
+user	0m0.170s
+sys	0m0.040s
+== install and use
+apply invoked=1 selectedContents=319

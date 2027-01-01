@@ -1,0 +1,37 @@
+== clean start (Breeze)
+   package=org.kde.breeze.desktop |   thickness=46
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+== test dark
+   package=org.example.booted.dark | AnimationDurationFactor=0.5 ShadowStrength=128 TitleAlignment=AlignLeft thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+== relogin
+logged out after about 0 s
+logged in after about 0 s
+   package=org.example.booted.dark | AnimationDurationFactor=0.5 ShadowStrength=128 TitleAlignment=AlignLeft thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+853.467 [28753 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+853.847 [28753 svc] done id=org.example.booted.dark
+== back to Breeze, relogin (does kded write AnimationDurationFactor back?)
+   package=org.kde.breeze.desktop |   thickness=46
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+logged out after about 0 s
+logged in after about 0 s
+   package=org.kde.breeze.desktop |   thickness=46
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+== lingering off: the user manager ends with the session
+   package=org.example.booted.dark | AnimationDurationFactor=0.5 ShadowStrength=128 TitleAlignment=AlignLeft thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+logged out after about 0 s
+logged in after about 1 s
+   package=org.example.booted.dark | AnimationDurationFactor=0.5 ShadowStrength=128 TitleAlignment=AlignLeft thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+897.102 [29599 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+897.373 [29599 svc] done id=org.example.booted.dark
+SESSION  UID USER SEAT LEADER CLASS   TTY IDLE SINCE
+    c12 1000 lab  -    29534  user    -   no   -
+    c13 1000 lab  -    29538  manager -   no   -
+
+   user manager restarted: UserspaceTimestamp=Fri 2027-01-01 15:38:16 UTC
+== theme change after that login
+   package=org.kde.breeze.desktop |   thickness=46
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success

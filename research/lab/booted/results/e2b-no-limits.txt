@@ -16,3 +16,4 @@ Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follo
      16 bootedtest-follow.service: Failed with result 'start-limit-hit'.
      16 bootedtest-follow.service: Start request repeated too quickly.
 == 3. lost events: change the id at a random moment around the end of a sync run, 60 rounds
+rounds that ended with the wrong extras: 1 of 60

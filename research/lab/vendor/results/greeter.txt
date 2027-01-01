@@ -1,0 +1,55 @@
+== vendor
+package=org.kde.breeze.desktop
+  kdeglobals [KDE] LookAndFeelPackage = <unset>
+  kdeglobals [General] ColorScheme = BreezeLight
+  kdeglobals [Colors:Window] BackgroundNormal = 239,240,241
+  kdeglobals [Colors:View] DecorationFocus = 61,174,233
+  kdeglobals [General] font = <unset>
+  plasmarc [Theme] name = default
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  wallpaper file opened: "/usr/share/wallpapers/F45/contents/images/1920x1200.png" 
+-rw-r--r-- 1 lab lab 36986 Jan  1 15:40 /lab/greeter/vendor.png
+== kcmsync
+package=org.kde.breeze.desktop
+  kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
+  kdeglobals [General] ColorScheme = BreezeLight
+  kdeglobals [Colors:Window] BackgroundNormal = 239,240,241
+  kdeglobals [Colors:View] DecorationFocus = 61,174,233
+  kdeglobals [General] font = <unset>
+  plasmarc [Theme] name = default
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  wallpaper file opened: "/usr/share/wallpapers/F45/contents/images/1920x1200.png" 
+-rw-r--r-- 1 lab lab 36987 Jan  1 15:40 /lab/greeter/kcmsync.png
+== admin
+package=org.example.vendortest.dark
+  kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
+  kdeglobals [General] ColorScheme = VendorTestDark
+  kdeglobals [Colors:Window] BackgroundNormal = 32,35,38
+  kdeglobals [Colors:View] DecorationFocus = 255,0,255
+  kdeglobals [General] font = <unset>
+  plasmarc [Theme] name = vendortest-dark
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  wallpaper file opened: "/lab/homes/greeter-admin/wallpapers/VendorTest/contents/images_dark/1920x1200.png" "/usr/share/wallpapers/F45/contents/images_dark/1920x1200.png" 
+-rw-r--r-- 1 lab lab 36990 Jan  1 15:40 /lab/greeter/admin.png
+== dropin
+package=org.example.vendortest.dark
+  kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
+  kdeglobals [General] ColorScheme = VendorTestDark
+  kdeglobals [Colors:Window] BackgroundNormal = 32,35,38
+  kdeglobals [Colors:View] DecorationFocus = 255,0,255
+  kdeglobals [General] font = <unset>
+  plasmarc [Theme] name = vendortest-dark
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  wallpaper file opened: "/usr/share/wallpapers/F45/contents/images_dark/1920x1200.png" 
+-rw-r--r-- 1 lab lab 34708 Jan  1 15:41 /lab/greeter/dropin.png
+== noimage
+package=org.example.vendortest.dark
+  kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
+  kdeglobals [General] ColorScheme = VendorTestDark
+  kdeglobals [Colors:Window] BackgroundNormal = 32,35,38
+  kdeglobals [Colors:View] DecorationFocus = 255,0,255
+  kdeglobals [General] font = <unset>
+  plasmarc [Theme] name = vendortest-dark
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  wallpaper file opened: "/lab/homes/greeter-noimage/.local/share/wallpapers/VendorTest/contents/images_dark/1920x1200.png" 
+-rw-r--r-- 1 lab lab 34705 Jan  1 15:41 /lab/greeter/noimage.png

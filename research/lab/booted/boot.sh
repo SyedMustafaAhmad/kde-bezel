@@ -4,6 +4,7 @@
 #   boot.sh root CMD...      run CMD as root inside
 #   boot.sh user CMD...      run CMD as user "lab" inside with the environment of the user's systemd manager
 #   boot.sh login | logout   start / end a Plasma session the way a display manager and the Log Out button do
+#   boot.sh newhome          give the user an empty profile (the old one is renamed)
 #   boot.sh stop             shut it down and report what is left
 # BOOT_ROOT = a private, writable copy of the Arch rig; BOOT_SHARE = scratch, visible as /lab; this folder's parent is /repo (ro).
 # Works on a host whose own init is not systemd and whose cgroup layout is v1 or hybrid.
@@ -14,7 +15,7 @@ R=${BOOT_ROOT:-$W/root}; SHARE=${BOOT_SHARE:-$W/share}; PIDF=$W/init.pid
 REPO=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
 CG2=$(awk '$3=="cgroup2"{print $2; exit}' /proc/mounts)
 enter() { nsenter -t "$(cat "$PIDF")" --all --root --wdns=/ "$@"; }
-case ${1:?start|root|user|login|logout|stop} in
+case ${1:?start|root|user|login|logout|newhome|stop} in
 start)
   mkdir -p "$SHARE" "$CG2/bezel-booted"; export R SHARE REPO
   # own cgroup first, then a cgroup namespace: systemd sees only this subtree and cannot touch the host's cgroups
@@ -60,6 +61,10 @@ logout)  # the same D-Bus call as "Log Out" without confirmation
   "$0" user busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logout
   for i in $(seq 1 120); do sleep 0.5; enter /usr/bin/systemctl is-active --quiet fake-login || { echo "logged out after about $((i/2)) s"; exit 0; }; done
   echo "session still there"; exit 1;;
+newhome) # a fresh profile: the old home directory is renamed, not deleted
+  "$0" logout >/dev/null 2>&1 || true; enter /usr/bin/systemctl stop user@1000
+  enter /usr/bin/bash -c 'mv /home/lab "/home/lab-old-$(date +%H%M%S)" && install -d -m 755 -o lab -g lab /home/lab && cp /etc/skel/.bash* /home/lab/ && chown lab:lab /home/lab/.bash*'
+  enter /usr/bin/systemctl start user@1000; echo "new home";;
 stop)
   [ -s "$PIDF" ] || exit 0; p=$(cat "$PIDF")
   if [ -d "/proc/$p" ]; then enter /usr/bin/systemctl poweroff >/dev/null 2>&1 || true; for i in $(seq 1 60); do [ -d "/proc/$p" ] || break; sleep 0.5; done; fi

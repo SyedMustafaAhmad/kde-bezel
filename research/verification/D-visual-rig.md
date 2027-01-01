@@ -2,10 +2,67 @@
 
 Verified against: Plasma 6.8.4 (Frameworks 6.33, Qt 6.12) · Tested: 2027-01-01
 
-Status: IN PROGRESS. Work folder: `research/lab/visual/`. Scratch copy of the rig: `/tmp/claude-0/s/451550809136/scratchpad/visual/lab/root.x86_64`.
+Status: IN PROGRESS. Scripts and pictures: `research/lab/visual/`. Scratch copy of the rig: `/tmp/claude-0/s/451550809136/scratchpad/visual/lab/root.x86_64`.
 
 ## Verdicts
 
-| id | question | answer | evidence |
-|---|---|---|---|
-| D1 | Can kwin_wayland --virtual composite on a kernel without DRM and udmabuf? | YES, route 1 (LD_PRELOAD shim `fake-udmabuf.c`) works, OpenGL ES via llvmpipe, blur included; Spectacle background screenshots take about 1 s. kwin_wayland's cap_sys_nice file capability must be removed first, or the preload is ignored | first.png |
+@@VERDICTS@@
+
+## D1. Compositing without a GPU, DRM or udmabuf
+
+Observed. `research/lab/visual/fake-udmabuf.c` is a 90-line preload library: opening `/dev/udmabuf` returns `/dev/null`, `UDMABUF_CREATE` returns a duplicate of the memfd, `DMA_BUF_IOCTL_SYNC` succeeds. With it:
+
+```
+$ LD_PRELOAD=/lab/bin/fake-udmabuf.so kwin_wayland --virtual --width 2256 --height 1504 ...
+$ qdbus6 org.kde.KWin /KWin supportInformation
+Compositing is active / Compositing Type: OpenGL ES
+OpenGL renderer string: llvmpipe (LLVM 23.1.7, 256 bits)
+```
+
+`plasmashell` and applications draw through llvmpipe and wl_shm with all QML effects; no software Qt Quick backend is needed. Spectacle's background mode returns a full desktop PNG in about a second. A run with one screenshot takes 20 to 25 s, the six-step shell tour 45 s.
+
+Traps, each of which cost a run:
+
+| Trap | Fix |
+|---|---|
+| `kwin_wayland` carries the file capability `cap_sys_nice=ep`; the loader ignores `LD_PRELOAD` for such binaries and KWin still says "Found no render device!" | `setcap -r /usr/bin/kwin_wayland` in the rig copy (again after every kwin package update) |
+| KWin leaves **blur** off on software rendering (`BlurEffect::enabledByDefault()`, kwin/src/plugins/blur/blur.cpp:411-416), so panels look translucent but unblurred and text shines through | `[Plugins] blurEnabled=true` in the lowest config layer (`rigconf/kwinrc`, appended to `XDG_CONFIG_DIRS`), so that a fixture can still turn it off |
+| fade, scale and slide animations are off on software rendering | `ANIM=1` sets `KWIN_EFFECTS_FORCE_ANIMATIONS=1`; not needed for stills |
+| Konsole prints "Could not find ''" | `SHELL=/bin/bash` in the session |
+
+The command:
+
+```
+LAB=... research/lab/visual/shoot.sh --name demo --fixture DIR --size 2256x1504 --scale 1.5 --theme LOOKANDFEEL_ID --scene SCRIPT --out DIR
+```
+
+`--fixture` is a directory copied over an empty home, the theme is applied before the session starts, the scene script sources `lib.sh` (`shot`, `fi_` for mouse and keyboard through KWin's fake-input protocol, `ps_eval` for Plasma scripting, `win_place`, `win_activate`, `app`). `scene-desktop.sh`, `scene-windows.sh` and `scene-tour.sh` (launcher, calendar, context menu, notification, on-screen display, tooltip) are ready to use; `scene-repl.sh` with `do.sh` keeps a session open and runs commands in it one at a time, which is the comfortable way to draw and check a theme.
+
+Verdict: solved by route 1; no virtual machine needed.
+
+## D2. Stock baselines
+
+`scene-windows.sh` with `org.kde.breezedark.desktop` / `org.kde.breeze.desktop` at 2880x1920@2, 2256x1504@1.6 and @1.5, 1920x1200@1.5, 2560x1600@1.5, 3440x1440@1: all render correctly, text and icons sharp at the fractional scales. Kept: `baseline-breeze-dark-2880x1920-scale2.jpg`, `baseline-breeze-light-2256x1504-scale1.5.jpg`, `baseline-breeze-dark-3440x1440-scale1.jpg`.
+
+Seen in them:
+- At 1920x1200@1.5 (1280x800 logical) three ordinary windows already overlap heavily; a taller panel costs real space there.
+- On 3440x1440 the stock panel runs the full width with everything at the two ends.
+- Konsole keeps its dark terminal under Breeze Light (its built-in profile does not follow the scheme), so a light screenshot always contains a dark terminal unless a profile is shipped.
+- The rig has no network, audio, Bluetooth or battery widgets, so the tray shows only the arrow.
+
+## D3. System Settings, Global Theme page
+
+Fixture: two test themes with their own `preview.png` (`mkfix.py`). Pictures: `kcm-global-theme-apply-dialog.jpg`, `kcm-global-theme-dark-mode-at-night.jpg`.
+
+Observed, labels word for word:
+
+1. Page title "Global Theme", toolbar: toggle "Switch to Dark Mode at Night", "Save Current Theme…", "Get New…"; footer "Help", "Defaults". Direct start: `systemsettings kcm_lookandfeel`. Sidebar siblings: Colors, Application Style, Plasma Style, Window Decorations, Icons, Pointers, System Sounds, Splash Screen, Boot Splash Screen.
+2. Third-party themes appear after the three Breeze ones with their own preview and name.
+3. **A single click on a tile opens the dialog at once.** Title "Apply NAME?", text "The following will be applied by this Global Theme:", ticked "Appearance settings", unticked "Desktop and window layout", buttons "Choose what to apply…", "Apply", "Cancel".
+4. "Choose what to apply…" shows "Layout settings: [ ] Desktop layout" and "Appearance settings: [x] Colors [x] Application Style [x] Icons [x] Plasma Style [x] Splash Screen", and the button becomes "Show fewer options…". The layout and splash boxes are offered although the test theme has neither.
+5. After "Apply" the change is live within seconds: colours, panel, icons. The dialog closes and no page-level Apply is needed.
+6. Switching "Switch to Dark Mode at Night" on replaces the grid with "The chosen light Global Theme will be used during the day, and the dark one will be used at night.", a button "Configure Day/Night Cycle…", two tiles "Light" and "Dark" and "[x] Wait until idleness before switching: 5 seconds". Here the page-level "Apply" **is** needed. With the pair registered beforehand both tiles were already the test themes.
+
+Click path for the README: System Settings > Global Theme > click the tile > leave "Appearance settings" ticked and "Desktop and window layout" unticked > Apply.
+
+Verdict: works as the design assumes; registering the pair pre-fills the day/night page.

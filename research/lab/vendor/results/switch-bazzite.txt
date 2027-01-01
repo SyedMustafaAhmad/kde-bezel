@@ -1,0 +1,31 @@
+XDG_CONFIG_DIRS=/lab/homes/bazzite/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+vendor id: com.valve.vapor.desktop
+### effective: vendor -> test
+< kdeglobals [KDE] LookAndFeelPackage = com.valve.vapor.desktop (user layer: <absent>)
+< kdeglobals [General] ColorScheme = Vapor (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark (user layer: org.example.vendortest.dark)
+> kdeglobals [General] ColorScheme = VendorTestDark (user layer: <absent>)
+< plasmarc [Theme] name = Vapor (user layer: <absent>)
+> plasmarc [Theme] name = vendortest-dark (user layer: <absent>)
+< ksplashrc [KSplash] Theme = com.valve.vapor.desktop (user layer: <absent>)
+> ksplashrc [KSplash] Theme = org.example.vendortest.dark (user layer: <absent>)
+< panel loc=bottom h=46 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+> panel loc=bottom h=46 floating=true len=fill hiding=none opacity=translucent widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+### effective: vendor -> after returning
+< kdeglobals [KDE] LookAndFeelPackage = com.valve.vapor.desktop (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = com.valve.vapor.desktop (user layer: com.valve.vapor.desktop)
+< kwinrc [TabBox] LayoutName = <unset> (user layer: <absent>)
+> kwinrc [TabBox] LayoutName = org.kde.breeze.desktop (user layer: <absent>)
+### files: vendor -> after returning
+diff -r -x effective.txt 0-vendor/kdedefaults/kwinrc 2-back/kdedefaults/kwinrc
+> [TabBox]
+> LayoutName=org.kde.breeze.desktop
+> 
+diff -r -x effective.txt 0-vendor/kdeglobals 2-back/kdeglobals
+> LookAndFeelPackage=com.valve.vapor.desktop
+### effective: after returning -> with --resetLayout
+### files: first login -> reset by --resetLayout (kwinrc, kdedefaults, kdeglobals)
+> [TabBox]
+> LayoutName=org.kde.breeze.desktop
+> 
+> LookAndFeelPackage=com.valve.vapor.desktop

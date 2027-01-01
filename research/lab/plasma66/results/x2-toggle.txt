@@ -1,0 +1,2 @@
+"applications.menu"  not found in  QList("/etc/xdg/menus")
+Bezel dark applied, pair NOT registered                   | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark

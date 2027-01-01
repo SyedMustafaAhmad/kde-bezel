@@ -82,3 +82,25 @@ schedule changed to: day                                  | LookAndFeelPackage=o
         inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
         inotify:       2 kdedefaults/package MODIFY
         inotify:       2 kdeglobals MOVED_TO
+manual: -a dark WITHOUT --keep-auto                       | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+schedule night then day after automatic mode was dropped  | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+
+===== run 2C: default idle behaviour (AutomaticLookAndFeelOnIdle unset = true, 5 s)
+AutomaticLookAndFeel=true --notify (day: expect light at once)| LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       5 kdeglobals MOVED_TO
+schedule changed to: night, after 12 s                    | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+
+knighttimerc:
+[General] Source=Times  [Times] SunriseStart=09:34:00 SunsetStart=12:34:00 TransitionDuration=60 
+kded6 log (auto-switcher lines):

@@ -1,0 +1,19 @@
+XDG_CONFIG_DIRS=/lab/homes/arch/.config/kdedefaults:/etc/xdg
+vendor id: org.kde.breeze.desktop
+### effective: vendor -> test
+< kdeglobals [KDE] LookAndFeelPackage = <unset> (user layer: <absent>)
+< kdeglobals [General] ColorScheme = BreezeLight (user layer: <absent>)
+< kdeglobals [Icons] Theme = breeze (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark (user layer: org.example.vendortest.dark)
+> kdeglobals [General] ColorScheme = VendorTestDark (user layer: <absent>)
+> kdeglobals [Icons] Theme = breeze-dark (user layer: <absent>)
+< plasmarc [Theme] name = default (user layer: <absent>)
+> plasmarc [Theme] name = vendortest-dark (user layer: <absent>)
+< ksplashrc [KSplash] Theme = org.kde.breeze.desktop (user layer: <absent>)
+> ksplashrc [KSplash] Theme = org.example.vendortest.dark (user layer: <absent>)
+### effective: vendor -> after returning
+### files: vendor -> after returning
+### effective: after returning -> with --resetLayout
+< panel loc=bottom h=46 floating=false len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+> panel loc=bottom h=46 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+### files: first login -> reset by --resetLayout (kwinrc, kdedefaults, kdeglobals)

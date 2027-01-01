@@ -1,0 +1,32 @@
+XDG_CONFIG_DIRS=/lab/homes/opensuse/.config/kdedefaults:/etc/xdg
+vendor id: org.openSUSE.desktop
+### effective: vendor -> test
+< kdeglobals [KDE] LookAndFeelPackage = org.openSUSE.desktop (user layer: <absent>)
+< kdeglobals [General] ColorScheme = BreezeClassic (user layer: <absent>)
+< kdeglobals [Icons] Theme = breeze (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark (user layer: org.example.vendortest.dark)
+> kdeglobals [General] ColorScheme = VendorTestDark (user layer: <absent>)
+> kdeglobals [Icons] Theme = breeze-dark (user layer: <absent>)
+< plasmarc [Theme] name = openSUSE (user layer: <absent>)
+> plasmarc [Theme] name = vendortest-dark (user layer: <absent>)
+< ksplashrc [KSplash] Theme = org.openSUSE.desktop (user layer: <absent>)
+> ksplashrc [KSplash] Theme = org.example.vendortest.dark (user layer: <absent>)
+< kwinrc [org.kde.kdecoration2] library = <unset> (user layer: <absent>)
+< kwinrc [org.kde.kdecoration2] theme = <unset> (user layer: <absent>)
+> kwinrc [org.kde.kdecoration2] library = org.kde.breeze (user layer: <absent>)
+> kwinrc [org.kde.kdecoration2] theme = Breeze (user layer: <absent>)
+### effective: vendor -> after returning
+< kdeglobals [KDE] LookAndFeelPackage = org.openSUSE.desktop (user layer: <absent>)
+> kdeglobals [KDE] LookAndFeelPackage = org.openSUSE.desktop (user layer: org.openSUSE.desktop)
+< kwinrc [org.kde.kdecoration2] library = <unset> (user layer: <absent>)
+< kwinrc [org.kde.kdecoration2] theme = <unset> (user layer: <absent>)
+> kwinrc [org.kde.kdecoration2] library = org.kde.breeze (user layer: <absent>)
+> kwinrc [org.kde.kdecoration2] theme = Breeze (user layer: <absent>)
+### files: vendor -> after returning
+Only in 2-back/kdedefaults: kwinrc
+diff -r -x effective.txt 0-vendor/kdeglobals 2-back/kdeglobals
+> LookAndFeelPackage=org.openSUSE.desktop
+### effective: after returning -> with --resetLayout
+< desktop screen=0 type=org.kde.plasma.folder plugin=org.kde.image Image=<unset>
+### files: first login -> reset by --resetLayout (kwinrc, kdedefaults, kdeglobals)
+> LookAndFeelPackage=org.openSUSE.desktop
