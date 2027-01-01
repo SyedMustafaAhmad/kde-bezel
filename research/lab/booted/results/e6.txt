@@ -1,0 +1,68 @@
+== original (stock panel plus a second one)
+[PlasmaViews][Panel 2]
+floating=0
+
+[PlasmaViews][Panel 2][Defaults]
+thickness=46
+
+[Updates]
+2 bottom 46 true adaptive fill none left
+18 top 0 true adaptive fill none left
+
+== restyle: floating true, height 40, opacity translucent, lengthMode fit
+
+[PlasmaViews][Panel 2]
+floating=0
+
+[PlasmaViews][Panel 2][Defaults]
+thickness=46
+
+[Updates]
+2 bottom 40 true translucent fit none left
+18 top 40 true translucent fit none left
+
+== restore through the API from: 2,46,true,adaptive,fill;18,0,true,adaptive,fill
+
+
+2 bottom 46 true adaptive fill none left
+18 top 0 true adaptive fill none left
+
+-- diff of plasmashellrc against the original:
+identical
+== the same, then delete the keys that were absent with kwriteconfig6 while plasmashell runs
+identical
+
+
+-- after plasmashell wrote the file again:
+identical
+-- after a restart of plasmashell:
+0a1,8
+> [PlasmaViews][Panel 18]
+> floating=1
+> panelLengthMode=0
+> panelOpacity=0
+> 
+> [PlasmaViews][Panel 18][Defaults]
+> thickness=0
+> 
+2c10,12
+< floating=0
+---
+> floating=1
+> panelLengthMode=0
+> panelOpacity=0
+2 bottom 46 true adaptive fill none left
+18 top 0 true adaptive fill none left
+
+== whole layout: stop the shell, save, replace the layout, restore
+-- does a plain restart change the files?
+identical
+
+-- while replaced:
+2 bottom 46 true adaptive fill none center
+20 left 90 true adaptive fill none center
+
+Job for plasma-plasmashell.service failed because start of the service was attempted too often.
+See "systemctl --user status plasma-plasmashell.service" and "journalctl --user -xeu plasma-plasmashell.service" for details.
+To force a start use "systemctl --user reset-failed plasma-plasmashell.service"
+followed by "systemctl --user start plasma-plasmashell.service" again.

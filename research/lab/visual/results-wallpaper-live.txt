@@ -52,3 +52,16 @@ b1-breeze-toggled: pixel(60,60)=srgb(60,58,102)  theme=org.kde.breeze.desktop
    plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
 b2-breeze-restarted: pixel(60,60)=srgb(60,58,102)  theme=org.kde.breeze.desktop
    plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+# guarded refresh (scene-wallpaper-refresh.sh, route B)
+c1-applied: pixel(60,60)=srgb(58,39,75)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+c2-plugin-twice-in-one-script: pixel(60,60)=srgb(58,39,75)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+c3-guarded-refresh: pixel(60,60)=srgb(40,0,60)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+c4-breezedark-guarded-refresh: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+c5-user-picks-a-picture: pixel(60,60)=srgb(40,0,60)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=file:///lab/homes/wr/.local/share/wallpapers/VisTestWall  groups: 1
+c6-refresh-leaves-it-alone: pixel(60,60)=srgb(40,0,60)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=file:///lab/homes/wr/.local/share/wallpapers/VisTestWall  groups: 1

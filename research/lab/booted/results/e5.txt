@@ -1,0 +1,56 @@
+== Breeze active
+  package=org.kde.breeze.desktop LnF= Auto= style=default scheme=BreezeLight anim=
+  default wallpaper: file:///usr/share/wallpapers/Next/contents/images/5120x2880.png
+== light active
+  package=org.example.booted.light LnF=org.example.booted.light Auto= style=bootedtest-light scheme=BootedTestLight anim=AnimationDurationFactor=0.5
+  default wallpaper: file:///home/lab/.local/share/wallpapers/BootedTest/contents/images/1920x1200.png
+== dark active
+  package=org.example.booted.dark LnF=org.example.booted.dark Auto= style=bootedtest-dark scheme=BootedTestDark anim=AnimationDurationFactor=0.5
+  default wallpaper: file:///home/lab/.local/share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
+  present plasma/look-and-feel/org.example.booted.dark
+  present plasma/look-and-feel/org.example.booted.light
+  present color-schemes/BootedTestDark.colors
+  present color-schemes/BootedTestLight.colors
+  present plasma/desktoptheme/bootedtest-dark
+  present plasma/desktoptheme/bootedtest-light
+  present wallpapers/BootedTest
+== watch the look-and-feel directory too
+== System Settings: delete the LIGHT variant permanently
+removeRow invoked=1 returned=1
+  present plasma/look-and-feel/org.example.booted.dark
+  GONE    plasma/look-and-feel/org.example.booted.light
+  present color-schemes/BootedTestDark.colors
+  GONE    color-schemes/BootedTestLight.colors
+  present plasma/desktoptheme/bootedtest-dark
+  GONE    plasma/desktoptheme/bootedtest-light
+  present wallpapers/BootedTest
+  package=org.example.booted.dark LnF=org.example.booted.dark Auto= style=bootedtest-dark scheme=BootedTestDark anim=AnimationDurationFactor=0.5
+  default wallpaper: file:///home/lab/.local/share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
+  activations of the follower by the removal: 1
+== dark applied again after the removal
+  package=org.example.booted.dark LnF=org.example.booted.dark Auto= style=bootedtest-dark scheme=BootedTestDark anim=AnimationDurationFactor=0.5
+  default wallpaper: file:///home/lab/.local/share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
+== Dark Mode switch off (its theme is gone)
+qml: before: darkMode=true currentTheme='Booted Test Dark' otherTheme='Breeze'
+  package=org.example.booted.dark LnF=org.example.booted.dark Auto= style=bootedtest-dark scheme=BootedTestDark anim=AnimationDurationFactor=0.5
+  default wallpaper: file:///home/lab/.local/share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
+Unable to find the theme named org.example.booted.light
+  exit 1
+== automatic schedule, day (its theme is gone)
+  package=org.kde.breeze.desktop LnF=org.example.booted.light Auto=AutomaticLookAndFeel=true style=default scheme=BreezeLight anim=
+  default wallpaper: file:///usr/share/wallpapers/Next/contents/images/5120x2880.png
+b 22 Jan  1 16:28 /home/lab/.config/kdedefaults/package
+== schedule moves to night
+  package=org.example.booted.dark LnF=org.example.booted.dark Auto=AutomaticLookAndFeel=true style=bootedtest-dark scheme=BootedTestDark anim=AnimationDurationFactor=0.5
+  default wallpaper: file:///home/lab/.local/share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
+== and back to day, left like this for the login test
+  package=org.kde.breeze.desktop LnF=org.example.booted.light Auto=AutomaticLookAndFeel=true style=default scheme=BreezeLight anim=
+  default wallpaper: file:///usr/share/wallpapers/Next/contents/images/5120x2880.png
+== log out and in with automatic on, day, and the light theme gone
+logged out after about 0 s
+logged in after about 0 s
+  package=[org.kde.breeze.desktop] LnF=LookAndFeelPackage=org.example.booted.light style=default scheme=BreezeLight anim=
+917.169 [45112 svc] panel 2: restored 46
+917.186 [45112 svc] done id=org.kde.breeze.desktop
+927.512 [45266 svc] start id=org.kde.breeze.desktop XDG_CONFIG_DIRS=/home
+927.551 [45266 svc] done id=org.kde.breeze.desktop
