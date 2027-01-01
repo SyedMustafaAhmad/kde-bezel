@@ -16,7 +16,7 @@ step() { # label settle-seconds cmd...   -> runs cmd, waits, prints inotify even
   lk "$l"
   tail -n +$((n0 + 1)) "$I" | sed "s#$XDG_CONFIG_HOME/##" | grep -E '^(kdedefaults/package|kdeglobals|kdedefaults/kdeglobals) ' | sort | uniq -c | sed 's/^/        inotify: /'
 }
-hm() { date -d "$1" +%-H,%-M,0; }   # KConfig stores a QTime as h,m,s
+hm() { date -d "$1" +%H:%M:00; }   # KConfig stores a QTime as QTime::toString(), i.e. hh:mm:ss (kconfiggroup.cpp:382-383, 1065-1067)
 day()   { nt Times SunriseStart "$(hm '-3 hours')"; nt Times SunsetStart "$(hm '+3 hours')"; }   # morning passed, evening ahead
 night() { nt Times SunriseStart "$(hm '-6 hours')"; nt Times SunsetStart "$(hm '-3 hours')"; }   # evening passed
 
@@ -58,4 +58,4 @@ echo; echo "===== run 2C: default idle behaviour (AutomaticLookAndFeelOnIdle uns
 kk AutomaticLookAndFeelOnIdle --delete --notify ''
 step "AutomaticLookAndFeel=true --notify (day: expect light at once)" 8 kk AutomaticLookAndFeel --type bool --notify true
 night; step "schedule changed to: night, after 12 s" 12 true
-echo; echo "kded6 log (auto-switcher lines):"; grep -i -E 'lookandfeel|global theme|transition' /lab/sessions/v2-x23/kded6.log | tail -25
+echo; echo "knighttimerc:"; cat "$XDG_CONFIG_HOME/knighttimerc" | tr "\n" " "; echo; echo "kded6 log (auto-switcher lines):"; grep -i -E "lookandfeel|global theme|transition" /lab/sessions/v2-x23/kded6.log | tail -60

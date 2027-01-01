@@ -1,0 +1,22 @@
+Bezel dark applied, pair NOT registered                   | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+    before: darkMode=false currentTheme='Bezel V2 Dark' otherTheme='Breeze Dark'
+  switch ON:
+    before: darkMode=false currentTheme='Bezel V2 Dark' otherTheme='Breeze Dark'
+after switching the toggle ON                             | LookAndFeelPackage=org.kde.breezedark.desktop DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.kde.breezedark.desktop | kdedefaults ColorScheme=BreezeDark
+  switch OFF:
+    before: darkMode=true currentTheme='Breeze Dark' otherTheme='Breeze'
+after switching the toggle OFF                            | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.kde.breeze.desktop | kdedefaults ColorScheme=BreezeLight
+== register the pair, apply dark
+Bezel dark applied, pair registered                       | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+    before: darkMode=true currentTheme='Bezel V2 Dark' otherTheme='Bezel V2 Light'
+  switch OFF:
+    before: darkMode=true currentTheme='Bezel V2 Dark' otherTheme='Bezel V2 Light'
+after switching the toggle OFF                            | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+  switch ON:
+    before: darkMode=false currentTheme='Bezel V2 Light' otherTheme='Bezel V2 Dark'
+after switching the toggle ON                             | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+== the toggle and automatic mode
+AutomaticLookAndFeel=true                                 | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+  switch OFF:
+    before: darkMode=true currentTheme='Bezel V2 Dark' otherTheme='Bezel V2 Light'
+after switching the toggle OFF in automatic mode          | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
