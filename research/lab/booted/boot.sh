@@ -59,7 +59,7 @@ login)   # what a display manager does: a PAM/logind session of class "user" who
   for i in $(seq 1 120); do sleep 0.5; "$0" user busctl --user status org.kde.plasmashell >/dev/null 2>&1 && [ "$("$0" user systemctl --user is-active plasma-workspace-wayland.target)" = active ] && { echo "logged in after about $((i/2)) s"; exit 0; }; done
   # Logging out while plasma-workspace-wayland.target is still starting leaves graphical-session.target up and breaks the next login.
   echo "session did not finish starting"; exit 1;;
-logout)  # the same D-Bus call as "Log Out" without confirmation
+logout)  # (not within the first seconds of a session: the request is then lost) the same D-Bus call as "Log Out" without confirmation
   "$0" user busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logout
   for i in $(seq 1 120); do sleep 0.5; [ "$(enter /usr/bin/systemctl show -P LoadState fake-login)" = not-found ] && [ "$("$0" user systemctl --user is-active graphical-session.target)" = inactive ] && { sleep 1; echo "logged out after about $((i/2)) s"; exit 0; }; done
   echo "session still there"; exit 1;;
