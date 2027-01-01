@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Runs the whole life of Bezel inside a running Plasma session (see tests/README.md) and checks every step.
-#   session-test.sh REPO_DIR fresh|custom|vendor
+#   session-test.sh REPO_DIR fresh|custom|vendor|auto
 # "custom" starts from a desktop with its own icons, style, colours, accent, wallpaper, panel and pair of themes.
 REPO=$1 KIND=${2:-fresh}; B=$HOME/.local/bin/bezel; C=$HOME/.config; fails=0
 ok() { echo "  ok    $1"; }; bad() { echo "  FAIL  $1"; fails=$((fails + 1)); }
@@ -31,10 +31,21 @@ if [ "$KIND" = vendor ]; then    # a distribution that presets an animation spee
     printf '[Greeter][Wallpaper][org.kde.image][General]\nImage=/usr/share/backgrounds/vendor.png\n' > "$HOME/vendor/kscreenlockerrc"
     export XDG_CONFIG_DIRS=$XDG_CONFIG_DIRS:$HOME/vendor
 fi
-sleep 2; dump > /tmp/before
+[ "$KIND" = auto ] && { kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel --type bool --notify true; sleep 7; }   # night schedule on
+sleep 2; dump > /tmp/before; start=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default org.kde.breeze.desktop)
 
 echo "install"; sh "$REPO/install.sh" --no-open > /tmp/log 2>&1 || bad "installer failed: $(cat /tmp/log)"; cat /tmp/log | sed 's/^/        /'
-check "active theme unchanged" "$(grep -c . /tmp/before >/dev/null; kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default org.kde.breeze.desktop)" org.kde.breeze.desktop
+[ "$KIND" = auto ] && sleep 7
+check "active theme unchanged" "$start" "$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default org.kde.breeze.desktop)"
+if [ "$KIND" = auto ]; then
+    echo "choose both in the two boxes of System Settings"
+    for v in Light:light Dark:dark; do kwriteconfig6 --file kdeglobals --group KDE --key Default${v%:*}LookAndFeel --notify bezel.${v#*:}; done; sleep 9; "$B" sync
+    case "$(k kdeglobals KDE LookAndFeelPackage)" in bezel.*) ok "the schedule applied Bezel" ;; *) bad "the schedule did not apply Bezel" ;; esac
+    check "extras" 0.75 "$(k kdeglobals KDE AnimationDurationFactor)"; check "schedule still on" true "$(k kdeglobals KDE AutomaticLookAndFeel)"
+    "$B" uninstall | sed 's/^/        /'; sleep 8; dump > /tmp/after
+    if diff /tmp/before /tmp/after > /tmp/diff; then ok "every setting is back"; else bad "settings differ:"; sed 's/^/        /' /tmp/diff; fi
+    echo "$KIND: $fails failure(s)"; exit $fails
+fi
 check "dark mode switch leads to Bezel" bezel.dark "$(k kdeglobals KDE DefaultDarkLookAndFeel)"
 n=$(plasma-apply-lookandfeel --list 2>/dev/null | grep -c '^bezel'); check "both themes listed" 2 "$n"
 

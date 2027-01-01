@@ -10,7 +10,7 @@
         "Id": "Bezel",
         "License": "CC-BY-SA-4.0",
         "Name": "Bezel",
-        "Version": "0.9.0",
+        "Version": "0.9.1",
         "Website": "https://github.com/SyedMustafaAhmad/kde-bezel"
     },
     "X-KDE-PlasmaImageWallpaper-AccentColor": {

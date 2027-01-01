@@ -68,7 +68,7 @@ whose version did not rise.
    | `breeze/kdecoration/*.kcfg`, `kwin/src/*.kcfg` | extras keys |
 
 2. **Run the tests on it.** Build a rig for the new version (`research/lab/rig`, `research/lab/visual`; swap the packages)
-   and run `tests/session-test.sh` for `fresh` and `custom`. A failing line names the key that stopped working.
+   and run `tests/session-test.sh` for `fresh`, `custom`, `vendor` and `auto`. A failing line names the key that stopped working.
 3. **Look at it.** `tests/scene.sh` in the visual rig, both variants, 100 to 200 %.
 4. **Fix in `build/` or `bin/bezel`,** rebuild, retest on the oldest supported version too.
 5. **Write it down.** Update the version table below, `MIN` in `bin/bezel` if the floor moves, `CHANGELOG.md`, and add
@@ -81,7 +81,7 @@ version**, expect the binary suffixes (`kwriteconfig6`, `plasma-apply-*`) and th
 
 | Bezel | Plasma tested | Date |
 |---|---|---|
-| 0.9 | 6.6.7, 6.8.4 | 2027-01-01 |
+| 0.9.1 | 6.6.7, 6.8.4 | 2027-01-01 |
 
 ## Traps that cost time
 
@@ -97,6 +97,8 @@ version**, expect the binary suffixes (`kwriteconfig6`, `plasma-apply-*`) and th
 - Overridden backgrounds need a twin under `solid/`, and `plasmarc` needs `[AdaptiveTransparency] enabled=true`.
 - The Qt D-Bus tool has three names across distributions. Use `busctl`.
 - systemd stops a unit after five quick starts unless `StartLimitIntervalSec=0`.
+- Variables in `bin/bezel` are global (POSIX sh has no `local`). A helper that reused a loop counter once broke `sync`.
+- A busy Plasma shell can take seconds to answer. Limit every wait, and look again at the end of `sync`.
 
 ## House rules
 

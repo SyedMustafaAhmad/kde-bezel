@@ -15,7 +15,8 @@
    curl -fsSL https://raw.githubusercontent.com/SyedMustafaAhmad/kde-bezel/main/install.sh | sh
    ```
 
-2. System Settings opens on **Global Theme**. Click **Bezel Dark** or **Bezel Light**, then **Apply**.
+2. System Settings opens on **Global Theme**. Click **Bezel Dark** or **Bezel Light**, leave the
+   boxes as they are, then **Apply**. (Night schedule on? Choose Bezel in both the Light and the Dark box.)
 
 That is all. Colours, panel look, wallpaper, splash screen, terminal, editor and animation speed follow your choice.
 To undo everything: `~/.local/bin/bezel uninstall`
@@ -114,7 +115,7 @@ Add `--dark` or `--light` to switch right away, `--accent=sage` to start with an
 
 ## Status
 
-Version 0.9, a first public version. The full install, switch and uninstall cycle is tested automatically on
+Version 0.9.1, an early public version. The full install, switch and uninstall cycle is tested automatically on
 Plasma 6.6.7 and 6.8.4. It has been checked in rendered sessions, not yet on every Framework model:
 [reports are welcome](https://github.com/SyedMustafaAhmad/kde-bezel/issues), ideally with the output of `bezel doctor`.
 

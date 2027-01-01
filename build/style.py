@@ -209,7 +209,7 @@ def tasks():
     for where, edge in (("", "bottom"), ("north-", "top"), ("west-", "left"), ("east-", "right")):
         for name, (tint, bar) in states.items():
             slab(s, where + name, r, tint, bar, edge)
-    s.hints("normal", "margin", 4)
+            s.hints(where + name, "margin", 4)
     for d, pts in (("top", "0,6 10,6 5,1"), ("bottom", "0,1 10,1 5,6"), ("left", "6,0 6,10 1,5"), ("right", "1,0 1,10 6,5")):
         y = s.cell(12)
         dx, dy = (8, y)

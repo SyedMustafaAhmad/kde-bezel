@@ -10,7 +10,7 @@
         "Id": "bezel-light",
         "License": "GPL-3.0-or-later",
         "Name": "Bezel Light",
-        "Version": "0.9.0",
+        "Version": "0.9.1",
         "Website": "https://github.com/SyedMustafaAhmad/kde-bezel"
     },
     "X-Plasma-API": "5.0"
