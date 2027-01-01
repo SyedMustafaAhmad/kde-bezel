@@ -6,6 +6,7 @@
 </p>
 <h1 align="center">Bezel</h1>
 <p align="center">A KDE Plasma theme designed for Framework computers.<br>Graphite or silver, and one coloured bezel you can swap.</p>
+<p align="center"><a href="https://syedmustafaahmad.github.io/kde-bezel/">See it on the website</a> · <a href="https://github.com/SyedMustafaAhmad/kde-bezel/releases/latest">Download as a zip</a></p>
 
 ## Install
 
@@ -20,6 +21,9 @@
 
 That is all. Colours, panel look, wallpaper, splash screen, terminal, editor and animation speed follow your choice.
 To undo everything: `~/.local/bin/bezel uninstall`
+
+Prefer a download? Get the zip from the [latest release](https://github.com/SyedMustafaAhmad/kde-bezel/releases/latest),
+unpack it, open a terminal in that folder and run `sh install.sh`.
 
 Needs KDE Plasma 6.6 or newer. No curl? Use `wget -qO- URL | sh` with the same address.
 

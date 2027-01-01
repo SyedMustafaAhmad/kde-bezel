@@ -50,6 +50,10 @@ Then run the session test on the oldest and newest supported Plasma (`tests/READ
 calling a visual change done: the tests cannot see. Raise `VERSION` for every release; Plasma's updater ignores a theme
 whose version did not rise.
 
+A release on GitHub carries a zip named `bezel-VERSION.zip`: one folder with `install.sh`, `bin/bezel`, `dist/`, `LICENSE`,
+`LICENSES/`, `CHANGELOG.md`, `VERSION` and a short `README.txt`. Install from the unpacked zip once before publishing. The
+website is served from `docs/` on `main`.
+
 ## Bringing Bezel to a new Plasma version (6.9, 7.0, ...)
 
 1. **Read what changed.** Announcements on kde.org, then diff these files between the last supported and the new branch of
