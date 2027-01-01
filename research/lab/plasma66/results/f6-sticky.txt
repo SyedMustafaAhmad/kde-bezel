@@ -1,0 +1,6 @@
+dark applied, default refreshed in the same process               | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[20:Image= ] style=f66-dark
+plasmashell restarted                                             | wallpaper=800080(F66Wall dark) panel=FF0000 | Image=""  file:[20:Image= ] style=f66-dark
+light, live                                                       | wallpaper=FFFF00(F66Wall light) panel=0000FF | Image=""  file:[20:Image= ] style=f66-light
+Global Themes now also name [Wallpaper] Image=F66User; light, refreshed| wallpaper=00C000(F66User) panel=0000FF | Image=""  file:[20:Image= ] style=f66-light
+org.kubuntu.desktop, refreshed                                    | wallpaper=162D50(something else: Next or none) panel=1B2229 | Image=""  file:[20:Image= ] style=kubuntu
+dark, refreshed                                                   | wallpaper=800080(F66Wall dark) panel=FF0000 | Image=""  file:[20:Image= ] style=f66-dark

@@ -1,0 +1,6 @@
+== style only: start Breeze, switch to test dark, then light
+ask 0: file:///usr/share/wallpapers/Next/|ask 1: file:///usr/share/wallpapers/Next/|ask 4: file:///usr/share/wallpapers/Next/
+== style only: start test dark, switch to Breeze, then test light
+ask 0: ~/.local/share/wallpapers/F66Wall/|ask 1: file:///usr/share/wallpapers/Next/|ask 4: ~/.local/share/wallpapers/F66Wall/
+== Global Theme names F66User: start Breeze, dark, light
+ask 0: file:///usr/share/wallpapers/Next/|ask 1: ~/.local/share/wallpapers/F66User/|ask 4: ~/.local/share/wallpapers/F66User/

@@ -1,0 +1,24 @@
+## fedora45
+after picking Breeze Dark: active_id=org.kde.breezedark.desktop vendor_id=org.fedoraproject.fedora.desktop
+same call without the session's XDG_CONFIG_DIRS (ssh, cron): vendor_id=org.kde.breeze.desktop
+installed: org.kde.breezetwilight.desktop org.kde.breeze.desktop org.kde.breezedark.desktop org.fedoraproject.fedoradark.desktop org.fedoraproject.fedoralight.desktop org.fedoraproject.fedora.desktop 
+## bazzite
+after picking Breeze Dark: active_id=org.kde.breezedark.desktop vendor_id=com.valve.vapor.desktop
+same call without the session's XDG_CONFIG_DIRS (ssh, cron): vendor_id=com.valve.vapor.desktop
+installed: org.kde.breezetwilight.desktop org.kde.breeze.desktop org.kde.breezedark.desktop org.kde.air org.kde.oxygenlight org.kde.oxygen org.fedoraproject.fedoradark.desktop com.valve.vgui.desktop org.fedoraproject.fedoralight.desktop com.valve.vapor.desktop org.fedoraproject.fedora.desktop 
+## cachyos
+after picking Breeze Dark: active_id=org.kde.breezedark.desktop vendor_id=org.cachyos.desktop
+same call without the session's XDG_CONFIG_DIRS (ssh, cron): vendor_id=org.kde.breeze.desktop
+installed: org.kde.breezetwilight.desktop org.kde.breeze.desktop org.kde.breezedark.desktop org.cachyos.desktop 
+## opensuse
+after picking Breeze Dark: active_id=org.kde.breezedark.desktop vendor_id=org.openSUSE.desktop
+same call without the session's XDG_CONFIG_DIRS (ssh, cron): vendor_id=org.openSUSE.desktop
+installed: org.kde.breezetwilight.desktop org.kde.breeze.desktop org.kde.breezedark.desktop org.openSUSE.desktop 
+## debian
+after picking Breeze Dark: active_id=org.kde.breezedark.desktop vendor_id=org.debian.desktop
+same call without the session's XDG_CONFIG_DIRS (ssh, cron): vendor_id=org.kde.breeze.desktop
+installed: org.kde.breezetwilight.desktop org.kde.breeze.desktop org.kde.breezedark.desktop org.debian.desktop 
+## arch
+after picking Breeze Dark: active_id=org.kde.breezedark.desktop vendor_id=org.kde.breeze.desktop
+same call without the session's XDG_CONFIG_DIRS (ssh, cron): vendor_id=org.kde.breeze.desktop
+installed: org.kde.breezetwilight.desktop org.kde.breeze.desktop org.kde.breezedark.desktop 

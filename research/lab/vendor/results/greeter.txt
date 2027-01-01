@@ -81,3 +81,13 @@ package=org.kde.breeze.desktop
   centre pixel of the wallpaper on screen: srgb(86,119,183)
   wallpaper file opened: "/usr/share/wallpapers/Next/contents/images/5120x2880.png" 
 == cachyos (vendor defaults)
+package=org.kde.breeze.desktop
+  kdeglobals [KDE] LookAndFeelPackage = <unset>
+  kdeglobals [General] ColorScheme = BreezeLight
+  kdeglobals [Colors:Window] BackgroundNormal = 239,240,241
+  kdeglobals [Colors:View] DecorationFocus = 61,174,233
+  kdeglobals [General] font = <unset>
+  plasmarc [Theme] name = default
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(86,119,183)
+  wallpaper file opened: "/usr/share/wallpapers/Next/contents/images/5120x2880.png" 
