@@ -44,6 +44,10 @@ panels_off() {
     for p in "$ST"/extras/panel-*; do
         [ -s "$p" ] || continue
         pi=${p##*-} h=$(sed -n 2p "$p")
+        if ! busctl --user status org.kde.plasmashell >/dev/null 2>&1; then           # no shell running: edit its file instead
+            [ "$(bz_read plasmashellrc thickness PlasmaViews "Panel $pi" Defaults)" = 60 ] && bz_write plasmashellrc thickness "$h" PlasmaViews "Panel $pi" Defaults && log "panel $pi: file set to $h"
+            : > "$p"; continue
+        fi
         r=$(js "var p = panelById($pi); if (!p) print('gone'); else if (p.height != 60) print('kept ' + p.height); else { p.height = $h; print('restored ' + p.height) }")
         log "panel $pi: $r"; : > "$p"
     done

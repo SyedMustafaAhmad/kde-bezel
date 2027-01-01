@@ -40,7 +40,10 @@ undo)
     colours='^kdeglobals	(Colors:|ColorEffects:|WM	|General	ColorScheme|KDE	(frameC|c)ontrast)'
     if grep -q "^kdeglobals${T}General${T}ColorScheme${T}" "$DIR/now"; then   # a colour scheme chosen later: keep it with all its colours
         grep -E "$colours" "$DIR/now" >> "$DIR/later"; grep -v -E "$colours" "$DIR/keys" > "$DIR/src"; src=$DIR/src; fi
-    plasma-apply-lookandfeel -a "$prev" --keep-auto >/dev/null 2>&1                       # 1. rebuild the defaults layer
+    # 1. rebuild the defaults layer. Without a display the tool aborts, so fall back to Qt's offscreen platform; verify the result
+    [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] || export QT_QPA_PLATFORM=offscreen
+    plasma-apply-lookandfeel -a "$prev" --keep-auto >/dev/null 2>&1
+    [ "$(cat "$C/kdedefaults/package")" = "$prev" ] || { echo "could not apply $prev, nothing else changed"; exit 1; }
     [ -n "${NOKEYS:-}" ] && exit 0
     { cut -f1-3 "$DIR/keys" "$DIR/later"; list; } | sort -u | while IFS=$T read -r f g k; do   # 2. the user's own layer
         line=$(grep -F "$f$T$g$T$k$T" "$DIR/later" || grep -F "$f$T$g$T$k$T" "$src")

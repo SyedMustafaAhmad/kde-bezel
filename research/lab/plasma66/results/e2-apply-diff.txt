@@ -1,0 +1,33 @@
+# keys in ~/.config after: test theme applied, then Breeze with --resetLayout (Plasma 6.6.7); '<' 6.8.4, '>' 6.6.7; dates and palette lines removed
+## 01-installed--02-applied
+< +ColorSchemeHash=cdad8aae07a05e0201c0fbbc13f6fe36166fd3bd
+> +GUIEffects=none
+> +KDE\contrast=4
+> +KWinPalette\frame=#181818
+< +[General]
+< +[WM]
+> +[qt]
+< +activeFont=Noto Sans,11,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
+< +fixed=Hack,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+< +font=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+> +font="Noto Sans,10,-1,0,400,0,0,0,0,0,0,0,0,0,0,1"
+> +gtk-alternative-button-order = 1
+< +menuFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+< +smallestReadableFont=Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+< +toolBarFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+## 00-fresh--05-breeze-reset
+< +ColorSchemeHash=9980f09638f2f885144ced7c6086ae56addf7c8c
+> +GUIEffects=none
+> +KDE\contrast=4
+> +KWinPalette\frame=#eff0f1
+< +[General]
+< +[WM]
+> +[qt]
+< +activeFont=Noto Sans,11,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
+< +fixed=Hack,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+< +font=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+> +font="Noto Sans,10,-1,0,400,0,0,0,0,0,0,0,0,0,0,1"
+> +gtk-alternative-button-order = 1
+< +menuFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+< +smallestReadableFont=Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+< +toolBarFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1

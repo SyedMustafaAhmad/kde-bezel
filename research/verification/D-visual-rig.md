@@ -112,3 +112,40 @@ for (const d of desktops()) { if (d.wallpaperPlugin != "org.kde.image") continue
 **Lock screen.** `kscreenlocker_greet --testing` showed the theme's default wallpaper in both variants without any setting of its own. Its clock is always white with a faint shadow: on the light test wallpaper it was hard to read.
 
 Verdict: design point 3 fails for live switching as written; use route B with per-variant link packages, and keep the `plasmarc` entry only as a second fallback. Design point 4 is solved by the script above.
+
+## D4. A minimal Plasma Style, then file by file
+
+Generator: `stylegen.py` (nine-patch frames written from parameters; radius 12, outline 2, outline colour `ColorScheme-Highlight`, fill opacity 0.85, `solid/` twins at 1.0). Wallpaper: hard diagonal stripes (`stripes.py`), which make missing blur and a misplaced blur mask obvious. Scenes: `scene-style.sh` (surfaces and panel states), `scene-rank.sh` (small controls). Scales 1.5, 1.6, 2.
+
+### The four backgrounds
+
+Observed with only `widgets/panel-background`, `dialogs/background`, `widgets/background`, `widgets/tooltip` and their `solid/` twins:
+
+| Surface | Result |
+|---|---|
+| panel floating / docked | own shape; docked keeps only the outline on the screen side, corners square |
+| panel opacity adaptive / translucent | translucent file, blurred behind |
+| panel opacity opaque | `solid/` file, no wallpaper tint |
+| launcher, calendar, tray popup, notification, KRunner, on-screen display | all from `dialogs/background`; consistent at once |
+| tooltip | own shape |
+| desktop widgets | own shape but **never blurred**: the stripes shine through at 0.85. Give `widgets/background` a much higher opacity than the dialogs |
+| desktop context menu | **unchanged**: it is drawn by the Breeze application style, 5 px corners, no outline of ours |
+| blur effect off | panel readable but the wallpaper pattern runs through it; 0.85 is about the lowest usable opacity without blur |
+
+Where Breeze still shows with four files: every highlight and selection (4 px corners), the task buttons (square tiles with a top line), tab underline, text fields, buttons, sliders, switches, scroll bars, checkboxes, menus.
+
+**Outline evenness** (pixels read out with `outline.py`; picture `style-outline-corners-zoom-8x.png`):
+
+| Scale | 2 px outline on screen | Judgement |
+|---|---|---|
+| 1.5 | exactly 3 full pixels on all four sides | perfect |
+| 1.6 | 2 full pixels + 1 nearly full + 1 faint on the inner side; same on all sides | soft inner edge, not noticeable at normal distance |
+| 2 | exactly 4 full pixels | perfect |
+
+A 1 px outline would be 1.5 or 1.6 pixels wide and therefore always blurred [inferred]; 2 px is the right width for 1.5.
+
+**Blur mask**: aligned with the 12 px corners when the `mask-*` pieces have the same radius. The blur region is made of whole pixels, so a faint staircase of at most one pixel can be seen outside the curve at 8x magnification, and at 1.6 a one-pixel fringe along the bottom edge. Not visible at 1x.
+
+**Colour classes.** `ColorScheme-Highlight` is the scheme's *Selection background*; `ColorScheme-ButtonFocus` is *DecorationFocus* of the button set. Breeze mixes them: view items, tabs, tasks, check marks and the busy ring use ButtonFocus, buttons, sliders and switches use Highlight. In the test scheme only DecorationFocus was changed and the shell came out half magenta, half blue. **The colour scheme must give Selection background and the Decoration colours the same accent, or the shell looks broken even with stock Breeze files.**
+
+**Margins trap.** Without `PREFIX-hint-*-margin` elements the content margin equals the corner size. The first `widgets/tasks` test had 8 px corners and hints only on `normal-`; the task icons shrank from 32 to about 22 logical pixels. Every prefix (also `south-`, `north-`, `west-`, `east-`) needs its hints.

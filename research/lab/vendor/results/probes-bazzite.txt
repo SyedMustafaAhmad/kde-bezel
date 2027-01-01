@@ -6,6 +6,7 @@ panels -> vendor
 accent -> untouched
 animation -> untouched (system layer: @@absent@@)
 icons -> untouched
+naive test (key present in the user file): animation=@@absent@@ icons=@@absent@@ cursor=@@absent@@
 splash user layer: @@absent@@/@@absent@@
 ## user changed: wallpaper, panel thickness, accent, animation speed, icons
 active=com.valve.vapor.desktop vendor=com.valve.vapor.desktop laf_dir=/usr/share/plasma/look-and-feel/com.valve.vapor.desktop
@@ -15,5 +16,6 @@ panels -> USER
   vendor: bottom|none|center|fill|adaptive|true|46|org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop
 accent -> USER
 animation -> USER (system layer: @@absent@@)
-icons -> untouched
+icons -> USER
+naive test (key present in the user file): animation=0.5 icons=HighContrast cursor=@@absent@@
 splash user layer: @@absent@@/@@absent@@

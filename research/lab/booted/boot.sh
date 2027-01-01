@@ -60,7 +60,7 @@ login)   # what a display manager does: a PAM/logind session of class "user" who
   echo "no plasmashell on the bus"; exit 1;;
 logout)  # the same D-Bus call as "Log Out" without confirmation
   "$0" user busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logout
-  for i in $(seq 1 120); do sleep 0.5; [ "$(enter /usr/bin/systemctl show -P LoadState fake-login)" = not-found ] && { echo "logged out after about $((i/2)) s"; exit 0; }; done
+  for i in $(seq 1 120); do sleep 0.5; [ "$(enter /usr/bin/systemctl show -P LoadState fake-login)" = not-found ] && { sleep 3; echo "logged out after about $((i/2)) s"; exit 0; }; done    # the 3 s: a login within a second of the logout fails (startplasma exit 4)
   echo "session still there"; exit 1;;
 newhome) # a fresh profile: the old home directory is renamed, not deleted
   "$0" logout >/dev/null 2>&1 || true; enter /usr/bin/systemctl stop user@1000

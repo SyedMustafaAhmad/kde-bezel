@@ -35,7 +35,6 @@ Successfully applied the color scheme BreezeDark to your current Plasma session
   user  [Colors:View] BackgroundNormal=20,22,24
   user  [WM] activeBackground=39,44,49
   user  [KDE] LookAndFeelPackage  (absent)
-
 ===== 1b. profile with a custom accent (as the Colours page stores it), then the theme is applied
 "applications.menu"  not found in  QList("/etc/xdg/menus")
 [exit 0]
@@ -98,7 +97,6 @@ The requested theme "BezelV2Dark" is already set as the theme for the current Pl
   user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
   kdedefaults [General] ColorScheme=BezelV2Dark
   kdedefaults/package=org.example.bezelv2.dark
-
 ===== 1c. same profile, but the installer clears the accent BEFORE applying
 "applications.menu"  not found in  QList("/etc/xdg/menus")
 [exit 0]
@@ -120,7 +118,6 @@ The requested theme "BezelV2Dark" is already set as the theme for the current Pl
   user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
   kdedefaults [General] ColorScheme=BezelV2Dark
   kdedefaults/package=org.example.bezelv2.dark
-
 ===== 1d. AccentColor present but transparent / empty
 --- AccentColor=0,0,0,0 then theme
   user  [General] ColorScheme  (absent)
@@ -158,7 +155,6 @@ The requested theme "BezelV2Dark" is already set as the theme for the current Pl
   user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
   kdedefaults [General] ColorScheme=BezelV2Dark
   kdedefaults/package=org.example.bezelv2.dark
-
 ===== 1e. accent-from-wallpaper profile (accentColorFromWallpaper=true, AccentColor = last wallpaper colour)
 "applications.menu"  not found in  QList("/etc/xdg/menus")
 [exit 0]
@@ -199,7 +195,6 @@ The requested theme "BezelV2Dark" is already set as the theme for the current Pl
   user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
   kdedefaults [General] ColorScheme=BezelV2Dark
   kdedefaults/package=org.example.bezelv2.dark
-
 ===== 1f. undo: put the recorded accent back and re-tint
 Invalid accent color 34,139,34
 [exit 255] (rgb triple as argument)

@@ -1,0 +1,7 @@
+Image='' -> vendor
+Image='/usr/share/wallpapers/cachyos-wallpapers/north.png' -> USER
+Image='file:///usr/share/wallpapers/CachyOS-North/' -> USER
+Image='file:///usr/share/wallpapers/CachyOS-North#dark' -> USER
+Image='file:///usr/share/wallpapers/Next/' -> USER
+Image='/home/me/cat.jpg' -> USER
+plugin org.kde.color -> USER

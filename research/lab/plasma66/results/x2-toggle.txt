@@ -1,2 +1,2 @@
-"applications.menu"  not found in  QList("/etc/xdg/menus")
-Bezel dark applied, pair NOT registered                   | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+DarkModeControl (the Dark Mode switch of the Brightness and Color applet) does not exist in powerdevil 6.6.7:
+  qml6 /repo/v2/toggle.qml -- read  ->  ReferenceError: DarkModeControl is not defined

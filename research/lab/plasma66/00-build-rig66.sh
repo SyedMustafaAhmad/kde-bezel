@@ -31,7 +31,7 @@ AS_ROOT="/usr/bin/env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin DEB
 "$RIG" --root $AS_ROOT /bin/bash -c 'set -e; apt-get update; apt-get -y dist-upgrade; id lab >/dev/null 2>&1 || useradd -m -u 1000 -s /bin/bash lab'
 PKGS="plasma-workspace plasma-desktop kwin-wayland kwin-style-breeze kde-style-breeze breeze-icon-theme breeze-gtk-theme breeze-cursor-theme
       kpackagetool6 libkf6config-bin kde-config-gtk-style powerdevil kscreen qdbus-qt6 qml-qt6 dbus dbus-user-session dbus-bin
-      python3 python3-gi systemsettings inotify-tools imagemagick strace fonts-noto-core libgl1-mesa-dri procps"
+      python3 python3-gi systemsettings inotify-tools imagemagick strace xvfb konsole fonts-noto-core libgl1-mesa-dri procps"
 "$RIG" --root $AS_ROOT /bin/bash -c "set -e; apt-get install -y ${EXTRA_PKGS:-} $(echo $PKGS)"
 chown 1000:1000 "$LAB66/share"
 "$RIG" /bin/bash -c 'dpkg-query -W -f "\${Package} \${Version}\n" plasma-workspace plasma-desktop kwin-wayland libkf6configcore6 libqt6core6t64'

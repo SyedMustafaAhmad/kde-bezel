@@ -1,4 +1,3 @@
-SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
 XDG_CONFIG_DIRS=/lab/homes/fedora45-untouched/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
 panel loc=bottom h=46 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
 desktop screen=0 type=org.kde.plasma.folder plugin=org.kde.image Image=<unset>

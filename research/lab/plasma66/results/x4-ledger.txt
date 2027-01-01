@@ -18,7 +18,6 @@ without --default: Nowhere / Empty             ''                     ''
 --type bool on a missing key, --default S                             ''
 kdeglobals [KDE] AnimationDurationFactor via --file kwinrc '@@absent@@'           ' (with --include-globals)'
   empty XDG_CONFIG_DIRS= (falls back to /etc/xdg): '@@absent@@'
-
 ===== 4b. kwriteconfig6 --delete as the undo for a key that was absent in the user file
   write BorderSize=Large (kdedefaults has Normal): exit 0
     user file: 9:BorderSize=Large
@@ -37,7 +36,6 @@ kdeglobals [KDE] AnimationDurationFactor via --file kwinrc '@@absent@@'         
   the same write with the lower layers hidden: exit 0; user file has the line: 1
   -- a tombstone is invisible to the user-layer probe
     Gone[$d] read as: '@@absent@@'
-
 ===== 4c. immutable keys
   key [$i] in a lower layer, write: exit 2; user file lines: 0
   key [$i] in a lower layer, --delete: exit 2; user file lines: 0
@@ -49,7 +47,6 @@ kdeglobals [KDE] AnimationDurationFactor via --file kwinrc '@@absent@@'         
     effective value after that 'bypass' write: 'lockedvalue'
   whole file [$i] in a lower layer, write: exit 2; user file exists: no
   read-only user file (0444), write: exit 2; value: K=1
-
 ===== 4d. the candidate functions (/repo/v2/ledger.sh), run under dash
   OnlyUser      : present 'fromuser'
   Empty         : present ''
@@ -65,9 +62,7 @@ kdeglobals [KDE] AnimationDurationFactor via --file kwinrc '@@absent@@'         
   bz_restore BorderSize (absent) rc=0
   bz_restore floating (present '1') rc=0
   restored: BorderSize='Normal' (from kdedefaults) floating='1'; BorderSize lines in the user file: 0
-
 ===== 4e. does bz_write/bz_restore notify?
 string ":1.6" string ":1.6" 
     signal time=1798817487.363792 sender=:1.7 -> destination=(null destination) serial=2 path=/kwinrc; interface=org.kde.kconfig.notify; member=ConfigChanged string "org.kde.kdecoration2" 
     signal time=1798817487.372348 sender=:1.8 -> destination=(null destination) serial=2 path=/kwinrc; interface=org.kde.kconfig.notify; member=ConfigChanged string "org.kde.kdecoration2" 
-

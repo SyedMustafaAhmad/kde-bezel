@@ -7,7 +7,6 @@
   plasma-apply-colorscheme BezelV2LoudWM       Header/Inactive BG=255,0,255    Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=0,255,0      WM activeBackground=39,44,49
   plasma-apply-colorscheme BezelV2LoudTint0    Header/Inactive BG=255,0,255    Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=32,36,40     WM activeBackground=39,44,49
   plasma-apply-lookandfeel -a …loud          Header/Inactive BG=255,0,255    Header BG=41,44,48     Window BG=32,35,38     WM inactiveBackground=32,36,40     WM activeBackground=39,44,49
-
 ===== 5b. the installed .colors file is changed in place
   applied: DecorationFocus=255,120,0  ColorSchemeHash=…  sha1(file)=556c076d2ef3…
   file edited, nothing run: DecorationFocus=255,120,0  ColorSchemeHash=…  sha1(file)=a4c537585190…
@@ -18,7 +17,6 @@ The requested theme "BezelV2Dark" is already set as the theme for the current Pl
   [exit 0]
   after plasma-apply-colorscheme /full/path: DecorationFocus=255,120,0  ColorSchemeHash=…  sha1(file)=a4c537585190…
   after plasma-apply-lookandfeel -a ID --keep-auto: DecorationFocus=0,200,0  ColorSchemeHash=…  sha1(file)=a4c537585190…
-
 ===== 5c. update of the whole theme: what one re-apply refreshes
 -- diff after only replacing files (expected: none)
 -- diff after plasma-apply-lookandfeel -a ID --keep-auto

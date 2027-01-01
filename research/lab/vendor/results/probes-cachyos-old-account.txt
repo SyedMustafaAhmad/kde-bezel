@@ -1,0 +1,23 @@
+XDG_CONFIG_DIRS=/lab/homes/pr-cachyos-old/.config/kdedefaults:/etc/xdg:/usr/share/cachyos-kde-settings/xdg
+## untouched
+active=org.cachyos.desktop vendor=org.cachyos.desktop laf_dir=/usr/share/plasma/look-and-feel/org.cachyos.desktop
+wallpaper desktop=40 plugin=org.kde.image image='' -> vendor
+panels -> USER
+  now:    bottom|none|center|fill|adaptive|true|30|org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop
+  vendor: bottom|none|center|fill|adaptive|true|40|org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop
+accent -> untouched
+animation -> untouched (system layer: 0.25)
+icons -> untouched
+naive test (key present in the user file): animation=0.25 icons=breeze-dark cursor=capitaine-cursors
+splash user layer: @@absent@@/@@absent@@
+## user changed: wallpaper, panel thickness, accent, animation speed, icons
+active=org.cachyos.desktop vendor=org.cachyos.desktop laf_dir=/usr/share/plasma/look-and-feel/org.cachyos.desktop
+wallpaper desktop=/usr/share/wallpapers/Next plugin=org.kde.image image='file:///usr/share/wallpapers/Next/' -> USER
+panels -> USER
+  now:    bottom|none|center|fill|adaptive|true|60|org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop
+  vendor: bottom|none|center|fill|adaptive|true|40|org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop
+accent -> USER
+animation -> USER (system layer: 0.25)
+icons -> USER
+naive test (key present in the user file): animation=0.5 icons=HighContrast cursor=capitaine-cursors
+splash user layer: @@absent@@/@@absent@@
