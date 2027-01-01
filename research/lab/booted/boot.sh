@@ -8,18 +8,19 @@
 #   boot.sh stop             shut it down and report what is left
 # BOOT_ROOT = a private, writable copy of the Arch rig; BOOT_SHARE = scratch, visible as /lab; this folder's parent is /repo (ro).
 # Works on a host whose own init is not systemd and whose cgroup layout is v1 or hybrid.
-# The script deletes nothing. After "stop" an empty cgroup directory "bezel-booted" stays in the host's cgroup2 tree (rmdir it).
+# The script deletes nothing. After "stop" an empty cgroup directory $BOOT_NAME stays in the host's cgroup2 tree (rmdir it).
 set -euo pipefail
 W=${BOOT_WORK:-/tmp/claude-0/s/451550809136/scratchpad/booted}
 R=${BOOT_ROOT:-$W/root}; SHARE=${BOOT_SHARE:-$W/share}; PIDF=$W/init.pid
 REPO=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+NAME=${BOOT_NAME:-bezel-booted}     # cgroup name; give every parallel instance its own BOOT_NAME, BOOT_WORK, BOOT_ROOT
 CG2=$(awk '$3=="cgroup2"{print $2; exit}' /proc/mounts)
 enter() { nsenter -t "$(cat "$PIDF")" --all --root --wdns=/ "$@"; }
 case ${1:?start|root|user|login|logout|newhome|stop} in
 start)
-  mkdir -p "$SHARE" "$CG2/bezel-booted"; export R SHARE REPO
+  mkdir -p "$SHARE" "$CG2/$NAME"; export R SHARE REPO
   # own cgroup first, then a cgroup namespace: systemd sees only this subtree and cannot touch the host's cgroups
-  setsid bash -c 'echo $$ > "$0/bezel-booted/cgroup.procs"; exec nice -n 5 unshare --mount --pid --uts --ipc --cgroup --net --fork --kill-child -- /bin/bash -c "$1"' "$CG2" '
+  setsid bash -c 'echo $$ > "$0/cgroup.procs"; exec nice -n 5 unshare --mount --pid --uts --ipc --cgroup --net --fork --kill-child -- /bin/bash -c "$1"' "$CG2/$NAME" '
     set -e
     mount --make-rprivate /
     mount --bind "$R" "$R"; cd "$R"
@@ -39,8 +40,8 @@ start)
   ' > "$W/boot.log" 2>&1 < /dev/null &
   for i in $(seq 1 100); do
     sleep 0.3
-    up=$(pgrep -f '^unshare --mount --pid --uts --ipc --cgroup --net' | head -1) || continue
-    p=$(pgrep -P "$up" | head -1) || continue
+    up=; for q in $(cat "$CG2/$NAME/cgroup.procs"); do [ "$(cat /proc/$q/comm 2>/dev/null)" = unshare ] && up=$q; done    # only OUR cgroup: several rigs may run
+    [ -n "$up" ] && p=$(pgrep -P "$up" | head -1) && [ -n "$p" ] || continue
     echo "$p" > "$PIDF"
     s=$(enter /usr/bin/systemctl is-system-running 2>/dev/null) || true
     case $s in running|degraded) echo "booted: $s (init pid $p)"; exit 0;; esac
@@ -59,7 +60,7 @@ login)   # what a display manager does: a PAM/logind session of class "user" who
   echo "no plasmashell on the bus"; exit 1;;
 logout)  # the same D-Bus call as "Log Out" without confirmation
   "$0" user busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logout
-  for i in $(seq 1 120); do sleep 0.5; enter /usr/bin/systemctl is-active --quiet fake-login || { echo "logged out after about $((i/2)) s"; exit 0; }; done
+  for i in $(seq 1 120); do sleep 0.5; [ "$(enter /usr/bin/systemctl show -P LoadState fake-login)" = not-found ] && { echo "logged out after about $((i/2)) s"; exit 0; }; done
   echo "session still there"; exit 1;;
 newhome) # a fresh profile: the old home directory is renamed, not deleted
   "$0" logout >/dev/null 2>&1 || true; enter /usr/bin/systemctl stop user@1000
@@ -70,5 +71,5 @@ stop)
   if [ -d "/proc/$p" ]; then enter /usr/bin/systemctl poweroff >/dev/null 2>&1 || true; for i in $(seq 1 60); do [ -d "/proc/$p" ] || break; sleep 0.5; done; fi
   if [ -d "/proc/$p" ]; then kill -9 "$p"; sleep 0.5; fi
   : > "$PIDF"
-  echo "stopped; processes left in the cgroup: $(cat "$CG2"/bezel-booted/cgroup.procs | wc -l); mounts left: $(grep -c "$R" /proc/mounts || true)";;
+  echo "stopped; processes left in the cgroup: $(cat "$CG2/$NAME/cgroup.procs" | wc -l); mounts left: $(grep -c "$R" /proc/mounts || true)";;
 esac

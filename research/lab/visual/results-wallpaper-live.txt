@@ -1,0 +1,54 @@
+# route A (plasmarc only)
+a0-start: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a1-dark-applied: pixel(60,60)=srgb(58,39,75)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a2-dark-plugin-toggled: pixel(60,60)=srgb(58,39,75)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a3-light-applied: pixel(60,60)=srgb(60,58,102)  theme=org.example.vistest.light
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a4-light-plugin-toggled: pixel(60,60)=srgb(60,58,102)  theme=org.example.vistest.light
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a5-dark-image-rewritten: pixel(60,60)=srgb(58,39,75)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a6-breezedark-applied: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a7-breezedark-toggled: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a8-breezedark-restarted: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a9-dark-restarted: pixel(60,60)=srgb(40,0,60)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+b0-light-applied: pixel(60,60)=srgb(255,250,180)  theme=org.example.vistest.light
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+b1-breeze-toggled: pixel(60,60)=srgb(60,58,102)  theme=org.kde.breeze.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+b2-breeze-restarted: pixel(60,60)=srgb(60,58,102)  theme=org.kde.breeze.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+# route B ([Wallpaper] Image in the Global Theme)
+a0-start: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a1-dark-applied: pixel(60,60)=srgb(58,39,75)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a2-dark-plugin-toggled: pixel(60,60)=srgb(40,0,60)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a3-light-applied: pixel(60,60)=srgb(255,250,180)  theme=org.example.vistest.light
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a4-light-plugin-toggled: pixel(60,60)=srgb(255,250,180)  theme=org.example.vistest.light
+   plugin=      3 wallpaperplugin=org.kde.image  stored:  groups: 0
+a5-dark-image-rewritten: pixel(60,60)=srgb(40,0,60)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a6-breezedark-applied: pixel(60,60)=srgb(40,0,60)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a7-breezedark-toggled: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a8-breezedark-restarted: pixel(60,60)=srgb(58,39,75)  theme=org.kde.breezedark.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+a9-dark-restarted: pixel(60,60)=srgb(40,0,60)  theme=org.example.vistest.dark
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+b0-light-applied: pixel(60,60)=srgb(255,250,180)  theme=org.example.vistest.light
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+b1-breeze-toggled: pixel(60,60)=srgb(60,58,102)  theme=org.kde.breeze.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1
+b2-breeze-restarted: pixel(60,60)=srgb(60,58,102)  theme=org.kde.breeze.desktop
+   plugin=      3 wallpaperplugin=org.kde.image  stored: Image=  groups: 1

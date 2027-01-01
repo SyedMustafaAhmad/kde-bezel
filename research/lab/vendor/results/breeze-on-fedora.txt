@@ -1,0 +1,7 @@
+XDG_CONFIG_DIRS=/lab/homes/br/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+start: package=org.fedoraproject.fedora.desktop effective LookAndFeelPackage=org.fedoraproject.fedora.desktop user layer: none
+after breeze: package=org.kde.breeze.desktop effective LookAndFeelPackage=org.kde.breeze.desktop user layer: 139:LookAndFeelPackage=org.kde.breeze.desktop
+after breezedark: package=org.kde.breezedark.desktop effective LookAndFeelPackage=org.kde.breezedark.desktop user layer: 139:LookAndFeelPackage=org.kde.breezedark.desktop
+after breeze again: package=org.kde.breeze.desktop effective LookAndFeelPackage=org.kde.breeze.desktop user layer: 139:LookAndFeelPackage=org.kde.breeze.desktop
+XDG_CONFIG_DIRS=/lab/homes/br/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+second login: package=org.kde.breeze.desktop effective LookAndFeelPackage=org.kde.breeze.desktop PlasmaStyle=default user layer: 139:LookAndFeelPackage=org.kde.breeze.desktop

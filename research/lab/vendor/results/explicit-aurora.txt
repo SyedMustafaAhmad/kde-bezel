@@ -1,0 +1,27 @@
+XDG_CONFIG_DIRS=/lab/homes/ew-aurora/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+1 vendor:
+19:Image=/usr/share/backgrounds/default.jxl
+  centre pixel: srgb(70,63,146)
+2 test theme applied:
+19:Image=/usr/share/backgrounds/default.jxl
+  centre pixel: srgb(70,63,146)
+3 new activity created while the test theme is active:
+19:Image=/usr/share/backgrounds/default.jxl
+  activity 7026 Image=/usr/share/backgrounds/default.jxl
+  activity 62c8 Image=<unset>
+4 Image set to an empty string through the shell:
+19:Image=
+142:Image=
+  centre pixel: srgb(70,63,146)
+5 layout of the test theme (it has none: Breeze's is used):
+  no Image key in appletsrc
+38:icon=distributor-logo-symbolic
+49:launchers=applications:io.github.kolunmi.Bazaar.desktop,applications:org.kde.konsole.desktop
+  centre pixel: srgb(70,63,146)
+6 back to the vendor theme, appearance only:
+  no Image key in appletsrc
+  centre pixel: srgb(70,63,146)
+7 vendor theme with its layout:
+20:Image=/usr/share/backgrounds/default.jxl
+41:icon=distributor-logo-symbolic
+52:launchers=applications:io.github.kolunmi.Bazaar.desktop,applications:org.kde.konsole.desktop

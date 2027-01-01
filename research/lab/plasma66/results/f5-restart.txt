@@ -8,3 +8,4 @@
 15:49:07 ksvg-elements 21956;15:49:01 plasma_theme_f66-dark.kcache 16875624;
   same date, new content, restart 3                          NEW    on screen=33D840 file=33D840
 15:49:25 ksvg-elements 21956;15:49:20 plasma_theme_f66-dark.kcache 16875624;
+  same date, new content, clean quit then start              NEW    on screen=44CB40 file=44CB40

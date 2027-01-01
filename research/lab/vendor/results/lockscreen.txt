@@ -1,0 +1,10 @@
+## gr-vendor
+XDG_CONFIG_DIRS=/lab/homes/lk-gr-vendor/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+test theme active: effective Image='file:///usr/share/wallpapers/Fedora/' user layer='<absent>'
+   opened: "/usr/share/wallpapers/F45/contents/images_dark/1920x1200.png" 
+user layer set to an empty string: effective Image='' user layer=''
+   opened: "/lab/homes/lk-gr-vendor/.local/share/wallpapers/VendorTest/contents/images_dark/1920x1200.png" "/usr/share/wallpapers/F45/contents/images_dark/1920x1200.png" 
+user layer set to the test wallpaper: effective Image='file:///lab/homes/lk-gr-vendor/.local/share/wallpapers/VendorTest' user layer='file:///lab/homes/lk-gr-vendor/.local/share/wallpapers/VendorTest'
+   opened: "/lab/homes/lk-gr-vendor/.local/share/wallpapers/VendorTest/contents/images_dark/1920x1200.png" "/usr/share/wallpapers/F45/contents/images_dark/1920x1200.png" 
+undo: user layer='<absent>' effective='file:///usr/share/wallpapers/Fedora/'
+## debian

@@ -580,7 +580,7 @@ bezel uninstall           put everything back and remove Bezel
 Options: --dry-run (show, change nothing), --quiet
 X
 }
-lock() { exec 9>"$STATE/lock"; if have flock; then flock -w 60 9 || die "Another bezel command is still running."; fi; }
+lock() { exec 9<"$HOME/.local"; if have flock; then flock -w 60 9 || die "Another bezel command is still running."; fi; }
 
 cmd=${1:-help}; [ $# -gt 0 ] && shift
 n=$#

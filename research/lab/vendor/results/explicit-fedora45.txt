@@ -1,0 +1,26 @@
+XDG_CONFIG_DIRS=/lab/homes/ew-fedora45/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+1 vendor:
+  no Image key in appletsrc
+  centre pixel: srgb(255,255,255)
+2 test theme applied:
+  no Image key in appletsrc
+  centre pixel: srgb(255,255,255)
+3 new activity created while the test theme is active:
+  no Image key in appletsrc
+  activity aa21 Image=<unset>
+  activity cf90 Image=<unset>
+4 Image set to an empty string through the shell:
+19:Image=
+142:Image=
+  centre pixel: srgb(70,63,146)
+5 layout of the test theme (it has none: Breeze's is used):
+  no Image key in appletsrc
+48:launchers=applications:systemsettings.desktop,applications:org.kde.discover.desktop
+  centre pixel: srgb(70,63,146)
+6 back to the vendor theme, appearance only:
+  no Image key in appletsrc
+  centre pixel: srgb(70,63,146)
+7 vendor theme with its layout:
+  no Image key in appletsrc
+38:icon=start-here
+49:launchers=applications:systemsettings.desktop,applications:org.kde.discover.desktop

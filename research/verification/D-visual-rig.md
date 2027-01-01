@@ -66,3 +66,49 @@ Observed, labels word for word:
 Click path for the README: System Settings > Global Theme > click the tile > leave "Appearance settings" ticked and "Desktop and window layout" unticked > Apply.
 
 Verdict: works as the design assumes; registering the pair pre-fills the day/night page.
+
+## D5. Default wallpaper: which route, and how to refresh it live
+
+Fixtures: `mkfix.py`; script: `scene-wallpaper-live.sh`; results: `results-wallpaper-live.txt`. The two test variants have clearly different wallpapers (dark purple `40,0,60`, light yellow `255,250,180`), so one pixel tells which one is on screen. The desktop's `Image` was never set.
+
+**Route A: wallpaper named only in the Plasma Style's `plasmarc`** (the design under test)
+
+| Situation | Screen shows |
+|---|---|
+| fresh session, test theme already active (dark / light) | the test wallpaper, correct variant |
+| session started on Breeze Dark, test theme applied live | Breeze's wallpaper |
+| ... then wallpaper plugin switched away and back | still Breeze's |
+| ... then `Image` rewritten as empty | still Breeze's |
+| ... then `plasmashell` restarted | the test wallpaper |
+
+Cause [source]: `ThemePrivate::processWallpaperSettings()` (libplasma/src/plasma/private/theme_p.cpp:298-302) returns early once a non-default name has been read, so a running process keeps the first Plasma Style wallpaper it ever saw. It can only be refreshed by restarting plasmashell.
+
+**Route B: each Global Theme names a wallpaper in `[Wallpaper] Image`**
+
+| Situation | Screen shows |
+|---|---|
+| test theme applied live, nothing else | old wallpaper |
+| ... then plugin switched away and back (two `evaluateScript` calls) | the test wallpaper, `Image` still absent from the config |
+| ... or `Image` set to a dummy value and back to empty (one call is enough) | the test wallpaper, config now has an empty `Image=` line |
+| light/dark switch between the two variants afterwards | follows by itself within 5 s, no action needed (both packages have `images/` and `images_dark/`) |
+| Breeze applied, nothing else | the test wallpaper stays |
+| ... then the same refresh | Breeze's wallpaper is back |
+
+Both assignments of `wallpaperPlugin` in **one** script do nothing: the setter is only executed when the script object is destroyed (plasma-workspace/shell/scripting/containment.cpp:50-63, 93-96), so the second value wins and equals the current one.
+
+The refresh used:
+
+```js
+// only for desktops whose Image is unset; does not store a picture
+for (const d of desktops()) { if (d.wallpaperPlugin != "org.kde.image") continue;
+  d.currentConfigGroup = ["Wallpaper","org.kde.image","General"];
+  if (d.readConfig("Image", "") == "") { d.writeConfig("Image", "file:///x"); d.writeConfig("Image", ""); } }
+```
+
+(The `readConfig` guard was added for the write-up and not run; the two `writeConfig` lines were.) A screenshot taken straight after showed the new wallpaper, no blank frame was caught. The plugin switch shows a plain colour for about 0.3 s.
+
+**Shared art without the deletion hazard.** Each variant names its own package (`VisTestWallDark`, `VisTestWallLight`) whose files are symbolic links into a third package that no theme names. Plasma follows both kinds of link (link to the `contents` directory, or one link per file). Deleting "VisTest Light" in System Settings while "VisTest Dark" was active removed its Global Theme, colour scheme, Plasma Style and its link package; the shared art and the dark variant stayed intact (tested with per-file links). The delete dialog reads "Delete Permanently / Do you really want to permanently delete this theme?" with "Delete Permanently" and "Cancel"; it does not mention the extra removals. The bin button of the active theme is greyed out.
+
+**Lock screen.** `kscreenlocker_greet --testing` showed the theme's default wallpaper in both variants without any setting of its own. Its clock is always white with a faint shadow: on the light test wallpaper it was hard to read.
+
+Verdict: design point 3 fails for live switching as written; use route B with per-variant link packages, and keep the `plasmarc` entry only as a second fallback. Design point 4 is solved by the script above.

@@ -3,3 +3,136 @@
 new home
 logged in after about 1 s
 Failed to start transient service unit: Unit fake-login.service was already loaded or has a fragment file.
+Failed to start transient service unit: Unit fake-login.service was already loaded or has a fragment file.
+cp: missing destination file operand after '/lab/e4b-fresh-154734/base/share/'
+Try 'cp --help' for more information.
+recorded 123 keys, theme org.kde.breeze.desktop
+/home/user/kde-bezel/research/lab/booted/boot.sh: line 17: 11528 Aborted                 nsenter -t "$(cat "$PIDF")" --all --root --wdns=/ "$@"
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+== after the undo, same session
+ONLY BEFORE config/baloofilerc
+ONLY BEFORE config/dconf/user
+ONLY BEFORE config/gtk-3.0/settings.ini
+ONLY BEFORE config/kaccessrc
+ONLY BEFORE config/kconf_updaterc
+ONLY BEFORE config/kdedefaults/kcminputrc
+ONLY BEFORE config/kdedefaults/kdeglobals
+ONLY BEFORE config/kdedefaults/ksplashrc
+ONLY BEFORE config/kdedefaults/kwinrc
+ONLY BEFORE config/kdedefaults/package
+ONLY BEFORE config/kdedefaults/plasmarc
+ONLY BEFORE config/kdeglobals
+ONLY BEFORE config/kglobalshortcutsrc
+ONLY BEFORE config/ksmserverrc
+ONLY BEFORE config/ktimezonedrc
+ONLY BEFORE config/kwinoutputconfig.json
+ONLY BEFORE config/kwinrc
+ONLY BEFORE config/libaccounts-glib/accounts.db
+ONLY BEFORE config/libaccounts-glib/accounts.db-shm
+ONLY BEFORE config/libaccounts-glib/accounts.db-wal
+ONLY BEFORE config/plasma-localerc
+ONLY BEFORE config/plasma-org.kde.plasma.desktop-appletsrc
+ONLY BEFORE config/plasmashellrc
+ONLY BEFORE config/powermanagementprofilesrc
+ONLY BEFORE config/session/kwin_saved at previous logout_
+ONLY BEFORE config/user-dirs.dirs
+ONLY BEFORE config/user-dirs.locale
+ONLY BEFORE config/xsettingsd/xsettingsd.conf
+differences: 28
+   (of these 0 are the installed files)
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+== after one more login
+ONLY BEFORE config/baloofilerc
+ONLY BEFORE config/dconf/user
+ONLY BEFORE config/gtk-3.0/settings.ini
+ONLY BEFORE config/kaccessrc
+ONLY BEFORE config/kconf_updaterc
+ONLY BEFORE config/kdedefaults/kcminputrc
+ONLY BEFORE config/kdedefaults/kdeglobals
+ONLY BEFORE config/kdedefaults/ksplashrc
+ONLY BEFORE config/kdedefaults/kwinrc
+ONLY BEFORE config/kdedefaults/package
+ONLY BEFORE config/kdedefaults/plasmarc
+ONLY BEFORE config/kdeglobals
+ONLY BEFORE config/kglobalshortcutsrc
+ONLY BEFORE config/ksmserverrc
+ONLY BEFORE config/ktimezonedrc
+ONLY BEFORE config/kwinoutputconfig.json
+ONLY BEFORE config/kwinrc
+ONLY BEFORE config/libaccounts-glib/accounts.db
+ONLY BEFORE config/libaccounts-glib/accounts.db-shm
+ONLY BEFORE config/libaccounts-glib/accounts.db-wal
+ONLY BEFORE config/plasma-localerc
+ONLY BEFORE config/plasma-org.kde.plasma.desktop-appletsrc
+ONLY BEFORE config/plasmashellrc
+ONLY BEFORE config/powermanagementprofilesrc
+ONLY BEFORE config/session/kwin_saved at previous logout_
+ONLY BEFORE config/user-dirs.dirs
+ONLY BEFORE config/user-dirs.locale
+ONLY BEFORE config/xsettingsd/xsettingsd.conf
+differences: 28
+
+######## later-tweaks
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+-- later changes by the user: cursor Adwaita, font size 12, panel 20 height 50, wallpaper colour
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+== after the undo, same session
+differences: 0
+   (of these 0 are the installed files)
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+== after one more login
+differences: 0
+
+######## later-scheme
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+-- later change by the user: colour scheme BreezeDark
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+== after the undo, same session
+differences: 0
+   (of these 0 are the installed files)
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+nsenter: stat of /proc/12609/ns/user failed: No such file or directory
+== after one more login
+differences: 0

@@ -1,11 +1,30 @@
 # Bezel: implementation plan
 
-Status: draft for review · Written 2027-01-01 · Target: KDE Plasma 6.6 to 6.8 (developed on 6.8.4)
+Status: **built**, version 0.9.0, 2027-01-01. Target: KDE Plasma 6.6 (long-term support) and the current release.
 
-This plan is built on the research files `01` to `10` in this folder and on the second-pass checks in `verification/`.
-Where this plan and a research file disagree, this plan is the later word; known corrections are listed in `README.md` under "Corrections".
+This is the design as it was planned. The next section lists where the built theme differs and why; where the two disagree,
+**the "As built" section and the code are right**. How to maintain it: `../CLAUDE.md`.
 
-Nothing here has been built yet. No colours, artwork or code exist. This document says what to build, in what order, and why.
+## As built: what changed from the plan below
+
+The plan was reviewed from three angles (`verification/review-*.md`) and tested on real Plasma sessions. That changed:
+
+| Plan said | Built | Why |
+|---|---|---|
+| One shared Plasma Style `bezel`, wallpaper named in the Global Theme | `bezel-dark` and `bezel-light`; the wallpaper is named in the style's `plasmarc` and, on running desktops and the lock screen, explicitly by `bezel` | Deleting one theme in System Settings deletes what its `defaults` names, which would break the other. A running shell also caches the theme name, so a default alone shows up only after login |
+| PNG wallpapers in many sizes | 8 compositions as SVG, rendered by Plasma at screen size | Sharp at every resolution, small, and the accent can be swapped in place |
+| Accents through Plasma's accent setting | Pre-built colour files per accent, copied in | Plasma stores one accent for both variants; no single orange is readable on white and on graphite |
+| Installer applies the theme and asks questions | It asks nothing, changes nothing visible and opens the Global Theme page; picking the theme triggers the rest | A piped script cannot ask; and "install, then pick it" is what the owner described |
+| Extras applied on every switch | Applied once when Bezel is picked, only where the user has set nothing; never re-asserted | Otherwise each dusk and dawn would overwrite later choices |
+| Uninstall restores theme, wallpaper, accent | It restores every key Plasma deletes when a theme is applied, hand-edited colours included | Plasma removes the user's own icon, cursor, style and colour choices on every apply |
+| Embedded copy of the colours in each theme | Not shipped | Two copies can drift, and login uses the installed file anyway |
+| Four Plasma Style backgrounds | Those plus task buttons, list highlight and popup headers | The review found the original too close to plain Breeze |
+| Panel look on existing panels | Only the launcher icon, and only if it is a stock icon | Floating and opacity are already the defaults; resizing other people's panels is not "safe" |
+| `contents/defaults` sets the splash of the dark theme in both | Each theme has its own splash | Light and dark start-up screens differ |
+
+Decisions taken for the owner, to be changed if wanted: ids `bezel.dark` and `bezel.light` (permanent once people use
+them); GPL-3.0-or-later for code and theme files, CC-BY-SA-4.0 for the artwork; seven accents; panel opt-in; no fonts; no
+login screen theme. Open: a look at real Framework panels; distribution packages; the KDE Store.
 
 ---
 

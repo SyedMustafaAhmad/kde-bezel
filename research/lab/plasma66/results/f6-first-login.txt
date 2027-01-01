@@ -1,0 +1,138 @@
+== environment of plasmashell
+PATH=/usr/local/sbin:/usr/local/bin:/usr/bin
+XDG_CONFIG_DIRS=/lab/homes/kub1/.config/kdedefaults:/etc/xdg:/usr/share/kubuntu-default-settings/kf5-settings
+XDG_CURRENT_DESKTOP=KDE
+== files in ~/.config after the first login
+./Trolltech.conf
+./dconf/user
+./gtk-3.0/colors.css
+./gtk-3.0/gtk.css
+./gtk-3.0/settings.ini
+./gtk-4.0/settings.ini
+./gtkrc
+./gtkrc-2.0
+./kactivitymanagerd-statsrc
+./kactivitymanagerdrc
+./kconf_updaterc
+./kded5rc
+./kdedefaults/kcminputrc
+./kdedefaults/kdeglobals
+./kdedefaults/ksplashrc
+./kdedefaults/kwinrc
+./kdedefaults/package
+./kdedefaults/plasmarc
+./kdeglobals
+./kglobalshortcutsrc
+./ktimezonedrc
+./kwinoutputconfig.json
+./kwinrc
+./plasma-localerc
+./plasma-org.kde.plasma.desktop-appletsrc
+./plasmashellrc
+./powermanagementprofilesrc
+./user-dirs.dirs
+./user-dirs.locale
+./xsettingsd/xsettingsd.conf
+== ~/.config/kdeglobals
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=56,56,56
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+Enable=
+IntensityAmount=0.1
+IntensityEffect=2
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=112,111,110
+ColorAmount=0.025
+ColorEffect=2
+ContrastAmount=0.1
+ContrastEffect=2
+Enable=false
+IntensityAmount=0
+IntensityEffect=0
+[Colors:Button]
+[Colors:Complementary]
+[Colors:Header]
+[Colors:Header][Inactive]
+[Colors:Selection]
+[Colors:Tooltip]
+[Colors:View]
+[Colors:Window]
+[General]
+ColorSchemeHash=9f63c7711a13123582e720791ea0f8c0172977d2
+[WM]
+activeBackground=227,229,231
+activeBlend=227,229,231
+activeForeground=35,38,41
+inactiveBackground=239,240,241
+inactiveBlend=239,240,241
+inactiveForeground=112,125,138
+== ~/.config/kwinrc
+[Desktops]
+Id_1=a414bb15-ae73-45c0-bac0-a6f082a453cc
+Number=1
+Rows=1
+[Tiling][a414bb15-ae73-45c0-bac0-a6f082a453cc][1422b27c-3a03-406c-be98-fc0a4d1c7b21]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+[Xwayland]
+Scale=1
+== ~/.config/plasmashellrc
+[PlasmaViews][Panel 2]
+floating=0
+panelVisibility=0
+[PlasmaViews][Panel 2][Defaults]
+thickness=54
+[Updates]
+== kdedefaults
+-- kcminputrc
+[Mouse]
+cursorTheme=breeze_cursors
+
+-- kdeglobals
+[General]
+ColorScheme=BreezeLight
+[Icons]
+Theme=breeze
+[KDE]
+widgetStyle=Breeze
+
+-- ksplashrc
+[KSplash]
+Engine=KSplashQML
+Theme=org.kubuntu.desktop
+
+-- kwinrc
+[org.kde.kdecoration2]
+NoPlugin=false
+library=org.kde.breeze
+theme=Breeze
+
+-- package
+org.kubuntu.desktop
+
+-- plasmarc
+[Theme]
+name=kubuntu
+
+== effective values
+LookAndFeelPackage=org.kubuntu.desktop  user layer: (absent)
+DefaultLightLookAndFeel=org.kubuntulight.desktop  user layer: (absent)
+DefaultDarkLookAndFeel=org.kubuntudark.desktop  user layer: (absent)
+AutomaticLookAndFeel=false  user layer: (absent)
+== desktop
+Image="file:///usr/share/wallpapers/Kubuntu#day-night" 
+17-
+18:[Containments][1][Wallpaper][org.kde.image][General]
+19-DynamicMode=1
+20-Image=file:///usr/share/wallpapers/Kubuntu#day-night
+21-
+22-[Containments][2]
+23-activityId=
+24-formfactor=2
+location=bottom height=54 floating=false lengthMode=fill hiding=none opacity=adaptive [kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop]
+kub1.png 1920x1200 4809 colours

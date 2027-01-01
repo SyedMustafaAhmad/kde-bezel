@@ -1,0 +1,13 @@
+first login                                                       | wallpaper=9FABC6(something else: Next or none) panel=393D41 | Image="file:///usr/share/wallpapers/Kubuntu#day-night"  file:[20:Image=file:///usr/share/wallpapers/Kubuntu#day-night ] style=kubuntu
+   user: LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent)  effective: org.kubuntu.desktop org.kubuntulight.desktop org.kubuntudark.desktop  package=org.kubuntu.desktop
+test theme dark applied, pair registered                          | wallpaper=9FABC6(something else: Next or none) panel=FF0000 | Image="file:///usr/share/wallpapers/Kubuntu#day-night"  file:[20:Image=file:///usr/share/wallpapers/Kubuntu#day-night ] style=f66-dark
+   user: LookAndFeelPackage=org.example.f66.dark DefaultLightLookAndFeel=org.example.f66.light DefaultDarkLookAndFeel=org.example.f66.dark  effective: org.example.f66.dark org.example.f66.light org.example.f66.dark  package=org.example.f66.dark
+Image cleared by script (explicit Kubuntu value removed)          | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[20:Image= ] style=f66-dark
+kub-f66dark.png 1920x1200 130542 colours
+test theme light                                                  | wallpaper=1E3D31(something else: Next or none) panel=0000FF | Image=""  file:[20:Image= ] style=f66-light
+-- uninstall: pair keys deleted with lower layers hidden, Kubuntu theme re-applied, wallpaper value put back
+org.kubuntu.desktop applied                                       | wallpaper=292256(something else: Next or none) panel=272D3D | Image=""  file:[20:Image= ] style=kubuntu
+   user: LookAndFeelPackage=org.kubuntu.desktop DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent)  effective: org.kubuntu.desktop org.kubuntulight.desktop org.kubuntudark.desktop  package=org.kubuntu.desktop
+Image restored                                                    | wallpaper=9FABC6(something else: Next or none) panel=393D41 | Image="file:///usr/share/wallpapers/Kubuntu#day-night"  file:[20:Image=file:///usr/share/wallpapers/Kubuntu#day-night ] style=kubuntu
+plain Breeze on Kubuntu                                           | wallpaper=9FABC6(something else: Next or none) panel=E9EAED | Image="file:///usr/share/wallpapers/Kubuntu#day-night"  file:[20:Image=file:///usr/share/wallpapers/Kubuntu#day-night ] style=default
+   user: LookAndFeelPackage=org.kde.breeze.desktop DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent)  effective: org.kde.breeze.desktop org.kubuntulight.desktop org.kubuntudark.desktop  package=org.kde.breeze.desktop
