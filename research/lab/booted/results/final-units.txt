@@ -1,0 +1,28 @@
+Created symlink '/home/lab/.config/systemd/user/plasma-workspace.target.wants/bootedtest-follow.service' → '/home/lab/.config/systemd/user/bootedtest-follow.service'.
+apply invoked=1 selectedContents=319
+logged out after about 0 s
+logged in after about 1 s
+apply invoked=1 selectedContents=1343
+007.692 [536 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/
+007.776 [536 svc] anim: wrote 0.5
+007.802 [536 svc] shadow: wrote 128
+007.842 [536 svc] align: wrote AlignLeft
+008.017 [536 svc] panel 2: height 46 -> 60
+008.035 [536 svc] done id=org.example.booted.dark
+008.080 [594 chk] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/
+008.185 [594 chk] done id=org.example.booted.dark
+014.447 [713 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/
+015.464 [713 svc] done id=org.example.booted.dark
+015.520 [882 chk] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/
+015.883 [882 chk] done id=org.example.booted.dark
+021.787 [994 svc] start id=org.kde.breeze.desktop XDG_CONFIG_DIRS=/home/l
+021.863 [994 svc] anim: removed
+021.891 [994 svc] shadow: removed
+021.917 [994 svc] align: removed
+022.007 [994 svc] panel 2: restored 46
+022.027 [994 svc] done id=org.kde.breeze.desktop
+022.073 [1050 chk] start id=org.kde.breeze.desktop XDG_CONFIG_DIRS=/home/
+022.091 [1050 chk] done id=org.kde.breeze.desktop
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success  Id=bootedtest-recheck.service ActiveState=inactive Result=success
+-rw------- 1 lab lab 0 Jan  1 17:03 /home/lab/.config/breezerc
+sockets.target: Wants dependency dropin /etc/systemd/user/sockets.target.wants/p11-kit-server.socket is not a symlink, ignoring.

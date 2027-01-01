@@ -1,3 +1,5 @@
+NOTE: superseded by e4b.txt. The session did not come up after the relogin in this run (rig fault, see the report), so its results do not count.
+
 
 ######## later-tweaks
 new home

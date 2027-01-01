@@ -20,3 +20,64 @@ schedule -> night                              activations=1  command=0.02s  pac
 schedule -> day                                activations=1  command=0.06s  package-written->extras-done=252 ms  id=org.example.booted.light
 == D. the user changes one extra while the theme is active
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
+apply light                                    activations=1  command=0.17s  package-written->extras-done=216 ms  id=org.example.booted.light
+   user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignRight thickness=60
+apply Breeze                                   activations=1  command=0.20s  package-written->extras-done=216 ms  id=org.kde.breeze.desktop
+   user file: Anim= Shadow= Align=TitleAlignment=AlignRight thickness=46
+apply dark                                     activations=1  command=0.21s  package-written->extras-done=401 ms  id=org.example.booted.dark
+   user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignRight thickness=60
+-- the user resets the animation speed to the default (System Settings deletes the key)
+apply light                                    activations=1  command=0.20s  package-written->extras-done=152 ms  id=org.example.booted.light
+   user file: Anim= Shadow=ShadowStrength=128 Align=TitleAlignment=AlignRight thickness=60
+apply Breeze                                   activations=1  command=0.18s  package-written->extras-done=175 ms  id=org.kde.breeze.desktop
+   user file: Anim= Shadow= Align=TitleAlignment=AlignRight thickness=46
+== log
+871.203 [110999 svc] anim: wrote 0.5
+871.229 [110999 svc] shadow: wrote 128
+871.249 [110999 svc] align: wrote AlignLeft
+871.383 [110999 svc] panel 2: height 46 -> 60
+871.399 [110999 svc] done id=org.example.booted.dark
+875.378 [111073 svc] done id=org.example.booted.dark
+878.678 [111142 svc] done id=org.example.booted.light
+881.783 [111211 svc] anim: removed
+881.807 [111211 svc] shadow: removed
+881.827 [111211 svc] align: removed
+881.875 [111211 svc] panel 2: restored 46
+881.890 [111211 svc] done id=org.kde.breeze.desktop
+884.972 [111297 svc] anim: wrote 0.5
+884.995 [111297 svc] shadow: wrote 128
+885.019 [111297 svc] align: wrote AlignLeft
+885.086 [111297 svc] panel 2: height 46 -> 60
+885.105 [111297 svc] done id=org.example.booted.dark
+888.474 [111408 svc] done id=org.example.booted.light
+892.771 [111497 svc] done id=org.example.booted.dark
+897.250 [111579 svc] done id=org.example.booted.light
+905.239 [111648 svc] done id=org.example.booted.dark
+913.375 [111714 svc] done id=org.example.booted.light
+921.408 [111776 svc] done id=org.example.booted.dark
+924.553 [111834 svc] align: user value 'AlignRight' kept
+924.659 [111834 svc] done id=org.example.booted.light
+927.735 [111906 svc] anim: removed
+927.757 [111906 svc] shadow: removed
+927.831 [111906 svc] panel 2: restored 46
+927.859 [111906 svc] done id=org.kde.breeze.desktop
+930.971 [111985 svc] anim: wrote 0.5
+930.995 [111985 svc] shadow: wrote 128
+931.239 [111985 svc] panel 2: height 46 -> 60
+931.264 [111985 svc] done id=org.example.booted.dark
+934.191 [112070 svc] anim: user reset it to the default, kept
+934.283 [112070 svc] done id=org.example.booted.light
+937.415 [112139 svc] shadow: removed
+937.489 [112139 svc] panel 2: restored 46
+937.506 [112139 svc] done id=org.kde.breeze.desktop
+== loops: activations during 15 idle seconds
+0
+== unit state
+Id=bootedtest-follow.path
+ActiveState=active
+Result=success
+
+Id=bootedtest-follow.service
+ActiveState=inactive
+Result=success
+NRestarts=0

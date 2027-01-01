@@ -1,3 +1,7 @@
 start: panel s "46"
 locked: on+off with 4 parallel runs each, 15 rounds, not clean afterwards: 0
 unlocked: on+off with 4 parallel runs each, 15 rounds, not clean afterwards: 0
+
+Lines copied from the sync log of the unlocked rounds (nobody had changed these settings; the final-state check above does not notice the damage):
+716.121 [22405 c2] shadow: changed by the user since, left alone
+716.871 [22954 c2] anim: changed by the user since, left alone
