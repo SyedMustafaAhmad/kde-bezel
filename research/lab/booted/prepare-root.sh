@@ -21,3 +21,4 @@ if [ -x "$R/usr/bin/gcc" ]; then
   chroot "$R" /bin/bash -c 'gcc -shared -fPIC -O2 -o /usr/local/lib/fake-udmabuf.so /usr/local/src/fake-udmabuf.c -ldl; setcap -r /usr/bin/kwin_wayland || true'
   printf '[Service]\nEnvironment=LD_PRELOAD=/usr/local/lib/fake-udmabuf.so\n' > "$D/20-shim.conf"
 fi
+printf '[Daemon]\nAutolock=false\nLockOnResume=false\n' > "$R/etc/xdg/kscreenlockerrc"   # otherwise the session locks after five idle minutes

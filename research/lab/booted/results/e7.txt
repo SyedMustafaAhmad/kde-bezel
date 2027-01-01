@@ -1,0 +1,46 @@
+== 1. systemsettings kcm_lookandfeel, not running before
+b 1014170 Jan  1 16:59 /lab/e7/settings-first.png
+== 2. while it is open on another page
+b 1011527 Jan  1 16:59 /lab/e7/settings-colors.png
+second call returned 0
+b 1014170 Jan  1 16:59 /lab/e7/settings-second.png
+processes: 1
+== 3. notification with busctl alone
+u 1
+b 1367279 Jan  1 16:59 /lab/e7/notification.png
+== 4. action button: who waits for the click?
+notify-send is /usr/bin/notify-send
+/repo/booted/e7.sh: line 9: type: kdialog: not found
+gdbus is /usr/bin/gdbus
+  wait [SERVICE] OBJECT INTERFACE  Wait for a signal
+.Introspect                         method    -             s            -
+.GetMachineId                       method    -             s            -
+.Ping                               method    -             -            -
+.Get                                method    ss            v            -
+.GetAll                             method    s             a{sv}        -
+.Set                                method    ssv           -            -
+.CloseNotification                  method    u             -            -
+.GetCapabilities                    method    -             as           -
+.GetServerInformation               method    -             ssss         -
+.Inhibit                            method    ssa{sv}       u            -
+.Notify                             method    susssasa{sv}i u            -
+.UnInhibit                          method    u             -            -
+.InvokeAction                       method    us            -            -
+.RegisterWatcher                    method    -             -            -
+.UnRegisterWatcher                  method    -             -            -
+Received requested maximum number of signals, exiting.
+us 2 "open"
+busctl wait exit 0
+== 5. failing sync
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=failed Result=exit-code
+UNIT                        LOAD   ACTIVE SUB    DESCRIPTION
+bootedtest-follow.service   loaded failed failed Test follower: match the extras to the active Global Theme
+xdg-document-portal.service loaded failed failed flatpak document portal service
+
+b 1345209 Jan  1 16:59 /lab/e7/service-failed-nothing-visible.png
+-- repaired, next theme change:
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+1
+-- with OnFailure= sending a notification:
+Result=success ExecMainStatus=0
+b 1337736 Jan  1 17:00 /lab/e7/failure-notification.png

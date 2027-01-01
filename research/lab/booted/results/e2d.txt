@@ -1,0 +1,3 @@
+plain path + oneshot: wrong extras after 3 of 110 rounds
+with OnSuccess=recheck service: wrong extras after 0 of 110 rounds
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success  Id=bootedtest-recheck.service ActiveState=inactive Result=success

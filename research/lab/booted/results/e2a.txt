@@ -1,100 +1,22 @@
 align anim panel-2 shadow 
 == A. command line
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply dark (already active)                    activations=1  command=0.00s  package-written->extras-done=179 ms  id=org.example.booted.dark
+apply dark (already active)                    activations=1  command=0.16s  package-written->extras-done=114 ms  id=org.example.booted.dark
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply light                                    activations=1  command=0.00s  package-written->extras-done=184 ms  id=org.example.booted.light
+apply light                                    activations=1  command=0.22s  package-written->extras-done=167 ms  id=org.example.booted.light
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply Breeze                                   activations=1  command=0.00s  package-written->extras-done=200 ms  id=org.kde.breeze.desktop
+apply Breeze                                   activations=1  command=0.15s  package-written->extras-done=194 ms  id=org.kde.breeze.desktop
    user file: Anim= Shadow= Align= thickness=46
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply dark --keep-auto                         activations=1  command=0.00s  package-written->extras-done=213 ms  id=org.example.booted.dark
+apply dark --keep-auto                         activations=1  command=0.18s  package-written->extras-done=222 ms  id=org.example.booted.dark
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
 == B. Dark Mode switch of the Brightness and Color applet (pair registered)
-/repo/booted/e2a.sh: line 10: bc: command not found
-switch off                                     activations=1  command=0.00s  package-written->extras-done=151 ms  id=org.example.booted.light
+switch off                                     activations=1  command=0.43s  package-written->extras-done=256 ms  id=org.example.booted.light
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
-/repo/booted/e2a.sh: line 10: bc: command not found
-switch on                                      activations=1  command=0.00s  package-written->extras-done=217 ms  id=org.example.booted.dark
+switch on                                      activations=1  command=0.43s  package-written->extras-done=141 ms  id=org.example.booted.dark
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
 == C. automatic day/night (kded6 + knighttimed)
-/repo/booted/e2a.sh: line 10: bc: command not found
-AutomaticLookAndFeel=true (day)                activations=1  command=0.00s  package-written->extras-done=176 ms  id=org.example.booted.light
+AutomaticLookAndFeel=true (day)                activations=1  command=0.01s  package-written->extras-done=195 ms  id=org.example.booted.light
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
-/repo/booted/e2a.sh: line 10: bc: command not found
-schedule -> night                              activations=1  command=0.00s  package-written->extras-done=127 ms  id=org.example.booted.dark
-/repo/booted/e2a.sh: line 10: bc: command not found
-schedule -> day                                activations=1  command=0.00s  package-written->extras-done=114 ms  id=org.example.booted.light
+schedule -> night                              activations=1  command=0.02s  package-written->extras-done=170 ms  id=org.example.booted.dark
+schedule -> day                                activations=1  command=0.06s  package-written->extras-done=252 ms  id=org.example.booted.light
 == D. the user changes one extra while the theme is active
    user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignLeft thickness=60
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply light                                    activations=1  command=0.00s  package-written->extras-done=147 ms  id=org.example.booted.light
-   user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignRight thickness=60
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply Breeze                                   activations=1  command=0.00s  package-written->extras-done=179 ms  id=org.kde.breeze.desktop
-   user file: Anim= Shadow= Align=TitleAlignment=AlignRight thickness=46
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply dark                                     activations=1  command=0.00s  package-written->extras-done=163 ms  id=org.example.booted.dark
-   user file: Anim=AnimationDurationFactor=0.5 Shadow=ShadowStrength=128 Align=TitleAlignment=AlignRight thickness=60
--- the user resets the animation speed to the default (System Settings deletes the key)
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply light                                    activations=1  command=0.00s  package-written->extras-done=197 ms  id=org.example.booted.light
-   user file: Anim= Shadow=ShadowStrength=128 Align=TitleAlignment=AlignRight thickness=60
-/repo/booted/e2a.sh: line 10: bc: command not found
-apply Breeze                                   activations=1  command=0.00s  package-written->extras-done=163 ms  id=org.kde.breeze.desktop
-   user file: Anim= Shadow= Align=TitleAlignment=AlignRight thickness=46
-== log
-291.386 [878 svc] anim: wrote 0.5
-291.413 [878 svc] shadow: wrote 128
-291.433 [878 svc] align: wrote AlignLeft
-291.452 [878 svc] panel 2: height 46 -> 60
-291.466 [878 svc] done id=org.example.booted.dark
-312.603 [961 svc] done id=org.example.booted.dark
-315.891 [1029 svc] done id=org.example.booted.light
-319.057 [1095 svc] anim: removed
-319.084 [1095 svc] shadow: removed
-319.105 [1095 svc] align: removed
-319.117 [1095 svc] panel 2: restored 46
-319.131 [1095 svc] id changed while working
-319.142 [1095 svc] done id=org.kde.breeze.desktop
-322.357 [1194 svc] anim: wrote 0.5
-322.407 [1194 svc] shadow: wrote 128
-322.442 [1194 svc] align: wrote AlignLeft
-322.464 [1194 svc] panel 2: height 46 -> 60
-322.483 [1194 svc] done id=org.example.booted.dark
-325.818 [1306 svc] done id=org.example.booted.light
-330.408 [1390 svc] done id=org.example.booted.dark
-334.824 [1470 svc] done id=org.example.booted.light
-342.838 [1538 svc] done id=org.example.booted.dark
-350.878 [1602 svc] done id=org.example.booted.light
-358.958 [1661 svc] done id=org.example.booted.dark
-362.224 [1715 svc] align: user value 'AlignRight' kept
-362.262 [1715 svc] done id=org.example.booted.light
-365.439 [1784 svc] anim: removed
-365.468 [1784 svc] shadow: removed
-365.487 [1784 svc] panel 2: restored 46
-365.511 [1784 svc] id changed while working
-365.525 [1784 svc] done id=org.kde.breeze.desktop
-368.692 [1874 svc] anim: wrote 0.5
-368.713 [1874 svc] shadow: wrote 128
-368.742 [1874 svc] panel 2: height 46 -> 60
-368.757 [1874 svc] done id=org.example.booted.dark
-371.924 [1956 svc] anim: user reset it to the default, kept
-371.997 [1956 svc] done id=org.example.booted.light
-375.159 [2024 svc] shadow: removed
-375.174 [2024 svc] panel 2: restored 46
-375.192 [2024 svc] id changed while working
-375.203 [2024 svc] done id=org.kde.breeze.desktop
-== loops: activations during 15 idle seconds
-0
-== unit state
-Id=bootedtest-follow.path
-ActiveState=active
-Result=success
-
-Id=bootedtest-follow.service
-ActiveState=inactive
-Result=success
-NRestarts=0
