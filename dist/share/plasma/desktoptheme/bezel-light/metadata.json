@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Bezel contributors"
+            }
+        ],
+        "Category": "",
+        "Description": "Framed panels and popups that follow the colour scheme. Unofficial; designed for Framework computers, not affiliated with Framework.",
+        "Id": "bezel-light",
+        "License": "GPL-3.0-or-later",
+        "Name": "Bezel Light",
+        "Version": "0.9.0",
+        "Website": "https://github.com/SyedMustafaAhmad/kde-bezel"
+    },
+    "X-Plasma-API": "5.0"
+}

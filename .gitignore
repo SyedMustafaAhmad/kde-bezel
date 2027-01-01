@@ -4,7 +4,7 @@
 .directory
 .idea/
 .vscode/
-
+__pycache__/
 # Packaged themes
 *.tar.gz
 *.tar.xz

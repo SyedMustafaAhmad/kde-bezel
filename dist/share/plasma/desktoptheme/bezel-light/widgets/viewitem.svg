@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="320" height="268" viewBox="0 0 320 268">
+<defs>
+<style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#888888;}.ColorScheme-Background{color:#888888;}.ColorScheme-Highlight{color:#888888;}.ColorScheme-HighlightedText{color:#888888;}.ColorScheme-Frame{color:#888888;}.ColorScheme-PositiveText{color:#888888;}.ColorScheme-NeutralText{color:#888888;}.ColorScheme-NegativeText{color:#888888;}.ColorScheme-ButtonFocus{color:#888888;}.ColorScheme-ButtonHover{color:#888888;}.ColorScheme-HeaderBackground{color:#888888;}.ColorScheme-ViewBackground{color:#888888;}.ColorScheme-TooltipBackground{color:#888888;}.ColorScheme-TooltipText{color:#888888;}</style>
+</defs>
+<g id="normal-topleft"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M8 15A7 7 0 0 1 15 8V15Z"/></g>
+<g id="normal-top"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M17 8h32v7h-32z"/></g>
+<g id="normal-topright"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M51 8A7 7 0 0 1 58 15H51Z"/></g>
+<g id="normal-left"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M8 17h7v32h-7z"/></g>
+<g id="normal-center"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M17 17h32v32h-32z"/></g>
+<g id="normal-right"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M51 17h7v32h-7z"/></g>
+<g id="normal-bottomleft"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M15 58A7 7 0 0 1 8 51H15Z"/></g>
+<g id="normal-bottom"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M17 51h32v7h-32z"/></g>
+<g id="normal-bottomright"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0" d="M58 51A7 7 0 0 1 51 58V51Z"/></g>
+<g id="hover-topleft"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M8 77A7 7 0 0 1 15 70V77Z"/></g>
+<g id="hover-top"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M17 70h32v7h-32z"/></g>
+<g id="hover-topright"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M51 70A7 7 0 0 1 58 77H51Z"/></g>
+<g id="hover-left"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M8 79h7v32h-7z"/></g>
+<g id="hover-center"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M17 79h32v32h-32z"/></g>
+<g id="hover-right"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M51 79h7v32h-7z"/></g>
+<g id="hover-bottomleft"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M15 120A7 7 0 0 1 8 113H15Z"/></g>
+<g id="hover-bottom"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M17 113h32v7h-32z"/></g>
+<g id="hover-bottomright"><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.09" d="M58 113A7 7 0 0 1 51 120V113Z"/></g>
+<g id="selected-topleft"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M8 139A7 7 0 0 1 15 132V139Z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M8 139A7 7 0 0 1 15 132V134A5 5 0 0 0 10 139Z"/></g>
+<g id="selected-top"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M17 132h32v7h-32z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M17 132h32v2h-32z"/></g>
+<g id="selected-topright"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M51 132A7 7 0 0 1 58 139H51Z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M51 132A7 7 0 0 1 58 139H56A5 5 0 0 0 51 134Z"/></g>
+<g id="selected-left"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M8 141h7v32h-7z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M8 141h2v32h-2z"/></g>
+<g id="selected-center"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M17 141h32v32h-32z"/></g>
+<g id="selected-right"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M51 141h7v32h-7z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M56 141h2v32h-2z"/></g>
+<g id="selected-bottomleft"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M15 182A7 7 0 0 1 8 175H15Z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M15 182A7 7 0 0 1 8 175H10A5 5 0 0 0 15 180Z"/></g>
+<g id="selected-bottom"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M17 175h32v7h-32z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M17 180h32v2h-32z"/></g>
+<g id="selected-bottomright"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.24" d="M58 175A7 7 0 0 1 51 182V175Z"/><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.95" d="M58 175A7 7 0 0 1 51 182V180A5 5 0 0 0 56 175Z"/></g>
+<g id="selected+hover-topleft"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M8 201A7 7 0 0 1 15 194V201Z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M8 201A7 7 0 0 1 15 194V196A5 5 0 0 0 10 201Z"/></g>
+<g id="selected+hover-top"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M17 194h32v7h-32z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M17 194h32v2h-32z"/></g>
+<g id="selected+hover-topright"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M51 194A7 7 0 0 1 58 201H51Z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M51 194A7 7 0 0 1 58 201H56A5 5 0 0 0 51 196Z"/></g>
+<g id="selected+hover-left"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M8 203h7v32h-7z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M8 203h2v32h-2z"/></g>
+<g id="selected+hover-center"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M17 203h32v32h-32z"/></g>
+<g id="selected+hover-right"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M51 203h7v32h-7z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M56 203h2v32h-2z"/></g>
+<g id="selected+hover-bottomleft"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M15 244A7 7 0 0 1 8 237H15Z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M15 244A7 7 0 0 1 8 237H10A5 5 0 0 0 15 242Z"/></g>
+<g id="selected+hover-bottom"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M17 237h32v7h-32z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M17 242h32v2h-32z"/></g>
+<g id="selected+hover-bottomright"><path class="ColorScheme-Highlight" fill="currentColor" fill-opacity="0.34" d="M58 237A7 7 0 0 1 51 244V237Z"/><path class="ColorScheme-Highlight" fill="currentColor" d="M58 237A7 7 0 0 1 51 244V242A5 5 0 0 0 56 237Z"/></g>
+<rect id="hint-stretch-borders" x="8" y="256" width="4" height="4" fill="#f0f"/>
+</svg>

@@ -1,0 +1,608 @@
+#!/bin/sh
+# SPDX-FileCopyrightText: Bezel contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# bezel - installs the Bezel theme, adds what a Plasma Global Theme cannot carry, and undoes all of it.
+#
+# Rules this script keeps:
+#   * It never runs as root and writes only inside your home directory.
+#   * It never overwrites a setting you made yourself.
+#   * Every setting it writes is recorded first. Undo restores the old value, and only where the value
+#     is still the one Bezel wrote.
+#   * It deletes only files it installed (listed in $STATE/files) and folders with fixed Bezel names.
+# Background: research/PLAN.md and research/verification/ in the repository.
+set -u
+
+case ${HOME:-} in /?*) ;; *) echo "bezel: HOME is not set" >&2; exit 1 ;; esac
+DATA=${XDG_DATA_HOME:-$HOME/.local/share}
+CONF=${XDG_CONFIG_HOME:-$HOME/.config}
+STATE=${XDG_STATE_HOME:-$HOME/.local/state}/bezel
+for p in "$DATA" "$CONF" "$STATE"; do case $p in /?*/?*) ;; *) echo "bezel: unusable directory: $p" >&2; exit 1 ;; esac; done
+BIN=$HOME/.local/bin
+DARK=bezel.dark
+LIGHT=bezel.light
+BREEZE=org.kde.breeze.desktop
+MIN=6.6
+REPO=SyedMustafaAhmad/kde-bezel
+ABSENT='@@bezel-absent@@'
+TAB=$(printf '\t')
+DRY=0 QUIET=0
+KEPT=
+
+say() { [ "$QUIET" = 1 ] || printf '%s\n' "$*"; }
+warn() { printf 'bezel: %s\n' "$*" >&2; }
+die() { warn "$*"; exit 1; }
+have() { command -v "$1" >/dev/null 2>&1; }
+kept() { case $KEPT in *"$1"*) ;; *) KEPT="$KEPT${KEPT:+, }$1" ;; esac; }
+b64() { printf '%s' "$1" | base64 | tr -d '\n'; }
+unb64() { printf '%s' "$1" | base64 -d; }
+
+# --- Plasma's configuration -------------------------------------------------------------------------------
+# A setting can come from your own file, from the active theme (~/.config/kdedefaults) or from the
+# distribution (/etc/xdg). Hiding the lower layers is the only reliable way to see and remove your own value.
+
+args() { # FILE KEY GROUP...  -> sets A to the quoted arguments
+    A="--file '$1' --key '$2'"; shift 2
+    for g do A="$A --group '$g'"; done
+}
+own() { # value in the user's own file; status 1 if there is none
+    args "$@"
+    v=$(eval "XDG_CONFIG_DIRS=/nonexistent kreadconfig6 $A --default '$ABSENT'") || return 1
+    [ "$v" != "$ABSENT" ] || return 1
+    printf '%s' "$v"
+}
+effective() { args "$@"; eval "kreadconfig6 $A"; }
+put() { # VALUE FILE KEY GROUP...
+    val=$1; shift; args "$@"
+    [ "$DRY" = 1 ] && { say "would set $*: $val"; return 0; }
+    eval "kwriteconfig6 $A --notify -- \"\$val\"" || { warn "$1 $2 is locked by the administrator; skipped"; return 1; }
+}
+drop() { # FILE KEY GROUP...
+    args "$@"
+    [ "$DRY" = 1 ] && { say "would clear $*"; return 0; }
+    eval "XDG_CONFIG_DIRS=/nonexistent kwriteconfig6 $A --delete --notify ''"
+}
+
+# --- The ledger: what was there before ----------------------------------------------------------------------
+# One line per setting: scope, file, key, groups (comma separated), present|absent, old value, new value.
+
+LEDGER=$STATE/ledger
+entry() { # FILE KEY GROUPS -> the ledger line
+    [ -f "$LEDGER" ] && awk -F "$TAB" -v f="$1" -v k="$2" -v g="$3" '$2==f && $3==k && $4==g {print; exit}' "$LEDGER"
+}
+forget() {
+    [ -f "$LEDGER" ] || return 0
+    awk -F "$TAB" -v f="$1" -v k="$2" -v g="$3" '!($2==f && $3==k && $4==g)' "$LEDGER" > "$LEDGER.new" && mv "$LEDGER.new" "$LEDGER"
+}
+field() { printf '%s' "$line" | cut -f"$1"; }
+# set_key SCOPE MODE VALUE FILE KEY GROUP[,GROUP]
+#   MODE polite: only if nobody has set it. MODE take: record and replace.
+set_key() {
+    sc=$1 mode=$2 new=$3 f=$4 k=$5 gs=$6
+    IFS=,; set -- $gs; unset IFS
+    line=$(entry "$f" "$k" "$gs")
+    if [ -n "$line" ]; then
+        last=$(unb64 "$(field 7)")
+        cur=$(own "$f" "$k" "$@") || cur=$last
+        [ "$cur" = "$last" ] || return 1              # changed by the user since: theirs now
+        [ "$new" = "$last" ] && return 0
+        st=$(field 5); old=$(field 6)
+    else
+        if old=$(own "$f" "$k" "$@"); then st=present; else st=absent old=; fi
+        [ "$mode" = polite ] && [ -n "$(effective "$f" "$k" "$@")" ] && return 1
+        old=$(b64 "$old")
+    fi
+    put "$new" "$f" "$k" "$@" || return 1
+    [ "$DRY" = 1 ] && return 0
+    forget "$f" "$k" "$gs"
+    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$sc" "$f" "$k" "$gs" "$st" "$old" "$(b64 "$new")" >> "$LEDGER"
+}
+undo() { # SCOPE
+    [ -f "$LEDGER" ] || return 0
+    cp "$LEDGER" "$LEDGER.undo"
+    while IFS= read -r line; do
+        [ "$(field 1)" = "$1" ] || continue
+        undo_one
+    done < "$LEDGER.undo"
+    rm -f "$LEDGER.undo"
+}
+undo_one() { # uses $line
+    f=$(field 2) k=$(field 3) gs=$(field 4) st=$(field 5)
+    old=$(unb64 "$(field 6)") new=$(unb64 "$(field 7)")
+    IFS=,; set -- $gs; unset IFS
+    cur=$(own "$f" "$k" "$@") || cur=$ABSENT
+    if [ "$cur" = "$new" ]; then
+        if [ "$st" = present ]; then put "$old" "$f" "$k" "$@"; else drop "$f" "$k" "$@"; fi
+    fi
+    [ "$DRY" = 1 ] || forget "$f" "$k" "$gs"
+}
+
+# --- Talking to the running desktop ---------------------------------------------------------------------------
+# busctl ships with systemd everywhere; the Qt tool has a different name on every distribution.
+
+signal() { [ "$DRY" = 0 ] && have busctl && busctl --user emit "$@" >/dev/null 2>&1; }
+shell_up() { [ "$DRY" = 0 ] && have busctl && busctl --user status org.kde.plasmashell >/dev/null 2>&1; }
+shell_js() { busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$1" 2>/dev/null; }
+reload() {
+    signal /KWin org.kde.KWin reloadConfig                                    # title bars and Breeze widgets
+    signal /KGlobalSettings org.kde.KGlobalSettings notifyChange ii 3 0       # animation speed in Qt applications
+}
+notice() {
+    have busctl && busctl --user call org.freedesktop.Notifications /org/freedesktop/Notifications \
+        org.freedesktop.Notifications Notify 'susssasa{sv}i' Bezel 0 bezel-launcher "$1" "$2" 0 0 9000 >/dev/null 2>&1
+}
+active() { kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default "$BREEZE"; }
+automatic() { [ "$(effective kdeglobals AutomaticLookAndFeel KDE)" = true ]; }
+is_bezel() { [ "$1" = "$DARK" ] || [ "$1" = "$LIGHT" ]; }
+installed() { [ -f "$DATA/plasma/look-and-feel/$1/metadata.json" ]; }
+theme_exists() {
+    installed "$1" && return 0
+    IFS=:; for d in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do
+        [ -f "$d/plasma/look-and-feel/$1/metadata.json" ] && { unset IFS; return 0; }
+    done; unset IFS; return 1
+}
+
+# Applying any Global Theme removes your own choice for these. `baseline` keeps them for the way back.
+covered() {
+    cat <<'X'
+kdeglobals widgetStyle KDE
+kdeglobals ColorScheme General
+kdeglobals ColorSchemeHash General
+kdeglobals Theme Icons
+kdeglobals AccentColor General
+kdeglobals accentColorFromWallpaper General
+plasmarc name Theme
+kcminputrc cursorTheme Mouse
+kwinrc library org.kde.kdecoration2
+kwinrc theme org.kde.kdecoration2
+kwinrc NoPlugin org.kde.kdecoration2
+ksplashrc Theme KSplash
+ksplashrc Engine KSplash
+kdeglobals contrast KDE
+kdeglobals frameContrast KDE
+X
+}
+save_covered() { # FILE
+    covered | while read -r f k g; do
+        if v=$(own "$f" "$k" "$g"); then printf '%s\t%s\t%s\t%s\n' "$f" "$k" "$g" "$(b64 "$v")"; fi
+    done > "$1"
+}
+load_covered() { while IFS=$TAB read -r f k g v; do put "$(unb64 "$v")" "$f" "$k" "$g"; done < "$1"; }
+
+baseline() { # remember the desktop as it is while Bezel is not active
+    [ "$DRY" = 1 ] && return 0
+    rm -rf "${STATE:?}/baseline.new"; mkdir -p "$STATE/baseline.new"
+    active > "$STATE/baseline.new/theme"
+    save_covered "$STATE/baseline.new/own"
+    [ -d "$CONF/kdedefaults" ] && cp -R "$CONF/kdedefaults" "$STATE/baseline.new/kdedefaults"
+    [ -f "$CONF/kdeglobals" ] && awk '/^\[/{on = ($0 ~ /^\[(Colors:|ColorEffects:|WM\])/)} on' "$CONF/kdeglobals" > "$STATE/baseline.new/colours"
+    rm -rf "${STATE:?}/baseline"; mv "$STATE/baseline.new" "$STATE/baseline"
+}
+apply() { # ID: switch the Global Theme and keep the day/night schedule
+    [ "$DRY" = 1 ] && { say "would apply $1"; return 0; }
+    plasma-apply-lookandfeel -a "$1" --keep-auto >/dev/null 2>&1 || { warn "Plasma could not apply $1"; return 1; }
+}
+refresh() { # re-read Bezel's files while it is active, without losing icon or cursor choices made on top of it
+    is_bezel "$(active)" || return 0
+    [ "$DRY" = 1 ] && { say "would re-apply $(active)"; return 0; }
+    save_covered "$STATE/refresh.all"
+    grep -v -E "^kdeglobals$TAB(ColorScheme|ColorSchemeHash|AccentColor|accentColorFromWallpaper)$TAB" "$STATE/refresh.all" > "$STATE/refresh"
+    plasma-apply-desktoptheme default >/dev/null 2>&1                        # a style of the same name is not re-read
+    apply "$(active)"
+    load_covered "$STATE/refresh"; rm -f "$STATE/refresh" "$STATE/refresh.all"
+}
+
+# --- Panels ---------------------------------------------------------------------------------------------------
+
+APPLETS=$CONF/plasma-org.kde.plasma.desktop-appletsrc
+saved() { ls -1 "$STATE/panels" 2>/dev/null; }
+snapshot() { # keep the panel files; five generations
+    [ "$DRY" = 1 ] && return 0
+    [ -f "$APPLETS" ] || return 0
+    mkdir -p "$STATE/panels"
+    newest=$(saved | tail -n 1)
+    [ -n "$newest" ] && cmp -s "$APPLETS" "$STATE/panels/$newest/appletsrc" && [ "${1:-}" != force ] && return 0
+    now=$(date +%Y%m%d-%H%M%S)
+    mkdir -p "$STATE/panels/$now"; cp "$APPLETS" "$STATE/panels/$now/appletsrc"
+    [ -f "$CONF/plasmashellrc" ] && cp "$CONF/plasmashellrc" "$STATE/panels/$now/plasmashellrc"
+    inuse=$(cat "$STATE/layout" 2>/dev/null)
+    saved | head -n -5 | while read -r o; do [ -n "$o" ] && [ "$o" != "$inuse" ] && rm -rf "${STATE:?}/panels/${o:?}"; done
+    return 0
+}
+# The one place where whole settings files are put back: Plasma keeps panels in memory and must be stopped for it.
+restore_panels() { # SAVED
+    [ -f "$STATE/panels/$1/appletsrc" ] || return 1
+    unit=plasma-plasmashell.service managed=0
+    if systemctl --user is-active -q "$unit" 2>/dev/null; then managed=1; systemctl --user stop "$unit"
+    else busctl --user call org.kde.plasmashell /MainApplication org.qtproject.Qt.QCoreApplication quit >/dev/null 2>&1; fi
+    i=0; while shell_up && [ $i -lt 50 ]; do sleep 0.2; i=$((i + 1)); done
+    cp "$STATE/panels/$1/appletsrc" "$APPLETS"
+    [ -f "$STATE/panels/$1/plasmashellrc" ] && cp "$STATE/panels/$1/plasmashellrc" "$CONF/plasmashellrc"
+    if [ $managed = 1 ]; then systemctl --user start "$unit"; else (setsid plasmashell >/dev/null 2>&1 9>&- &); fi
+}
+cmd_layout() {
+    case ${1:-} in
+    on)
+        shell_up || die "Panels can only be changed inside a running Plasma session."
+        [ -f "$STATE/layout" ] && { say "Bezel's panel is already in place."; return 0; }
+        snapshot force
+        before=$(saved | tail -n 1)
+        out=$(shell_js "$(cat "$DATA/bezel/panel.js")
+            var pins = [];
+            panels().forEach(function (p) { p.widgets().forEach(function (w) {
+                if (!pins.length && (w.type === 'org.kde.plasma.icontasks' || w.type === 'org.kde.plasma.taskmanager')) {
+                    w.currentConfigGroup = ['General'];
+                    var l = w.readConfig('launchers', '');
+                    pins = (Array.isArray(l) ? l : String(l).split(',')).filter(function (x) { return x; });
+                }
+            }); });
+            panels().forEach(function (p) { p.remove(); });
+            bezelPanel(pins); print('panel-ok');")
+        case $out in *panel-ok*) ;; *) die "Plasma refused the new panel. Are the widgets locked?" ;; esac
+        printf '%s\n' "$before" > "$STATE/layout"
+        say "Bezel's panel is in place. To get your old panels back: bezel layout off" ;;
+    off)
+        want=${2:-$(cat "$STATE/layout" 2>/dev/null)}
+        [ -n "$want" ] || { say "Bezel's panel is not in use. Saved panels:"; saved; return 0; }
+        [ -f "$STATE/panels/$want/appletsrc" ] || die "There is no saved panel set called $want."
+        snapshot force
+        restore_panels "$want"; rm -f "$STATE/layout"
+        say "Your panels are back." ;;
+    *)  say "usage: bezel layout on | off [SAVED]      Saved panels:"; saved ;;
+    esac
+}
+
+# --- Wallpaper and launcher button ------------------------------------------------------------------------------
+# A desktop nobody chose a picture for follows the theme by itself, but only looks once. Switching the wallpaper
+# type back and forth makes it look again. Pictures from your own files, slideshows and the like are left alone.
+# What is changed is recorded in $STATE/shell by the script that Plasma runs.
+
+SHELL_JS='
+var st = function (g) { return ConfigFile(STATE, g); };
+var nudge = function (d) { d.wallpaperPlugin = "org.kde.color"; d.wallpaperPlugin = "org.kde.image"; };
+var image = function (d) { d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"]; return String(d.readConfig("Image", "") || ""); };
+var launchers = function (f) { panels().forEach(function (p) { p.widgets().forEach(function (w) {
+    if (["org.kde.plasma.kickoff", "org.kde.plasma.kicker", "org.kde.plasma.kickerdash"].indexOf(w.type) >= 0) {
+        w.currentConfigGroup = ["General"]; f(w, String(w.readConfig("icon", "") || "")); } }); }); };
+if (MODE === "enter") {
+    desktops().forEach(function (d) {
+        if (d.wallpaperPlugin !== "org.kde.image") { print("kept-wallpaper "); return; }
+        var i = image(d), vendor = /^(file:\/\/)?\/(usr|nix|run\/current-system)\//.test(i);
+        if (i && !vendor && !FULL) { print("kept-wallpaper "); return; }
+        if (i) { st("desktop-" + d.id).writeEntry("Image", i); image(d); d.writeConfig("Image", ""); }
+        nudge(d);
+    });
+    launchers(function (w, icon) {
+        if (icon === "bezel-launcher") { return; }
+        if (icon && !FULL && !/^(start-here|distributor-logo|fedora|kubuntu|cachyos|archlinux|bazzite|aurora|org\.kde\.plasma)/.test(icon)) { print("kept-launcher "); return; }
+        st("launcher-" + w.id).writeEntry("icon", icon || "start-here-kde-symbolic");
+        w.currentConfigGroup = ["General"]; w.writeConfig("icon", "bezel-launcher"); w.reloadConfig();
+    });
+} else if (MODE === "leave") {
+    desktops().forEach(function (d) {
+        if (d.wallpaperPlugin !== "org.kde.image" || image(d)) { return; }
+        var old = st("desktop-" + d.id).readEntry("Image");
+        if (old) { image(d); d.writeConfig("Image", String(old)); }
+        nudge(d);
+    });
+    launchers(function (w, icon) {
+        if (icon === "bezel-launcher") { w.writeConfig("icon", String(st("launcher-" + w.id).readEntry("icon") || "start-here-kde-symbolic")); w.reloadConfig(); }
+    });
+} else {
+    desktops().forEach(function (d) { if (d.wallpaperPlugin === "org.kde.image" && !image(d)) { nudge(d); } });
+}
+print("shell-ok");'
+shell_part() { # enter|leave|nudge [full]
+    shell_up || return 0
+    full=false; [ "${2:-}" = full ] && full=true
+    out=$(shell_js "var STATE = '$STATE/shell', MODE = '$1', FULL = $full; $SHELL_JS")
+    case $out in *kept-wallpaper*) kept "your wallpaper" ;; esac
+    case $out in *kept-launcher*) kept "your launcher icon" ;; esac
+    [ "$1" = leave ] && rm -f "$STATE/shell"
+    return 0
+}
+
+# --- Extras: what a Global Theme cannot carry ---------------------------------------------------------------------
+
+variant_part() { # the one setting that differs between dark and light
+    n=Light; [ "$(active)" = "$DARK" ] && n=Dark
+    [ "${1:-}" = first ] || [ -n "$(entry konsolerc DefaultProfile 'Desktop Entry')" ] || return 0
+    set_key extra polite "Bezel $n.profile" konsolerc DefaultProfile 'Desktop Entry' || kept "your Konsole profile"
+}
+extras_on() { # [full]
+    [ -f "$STATE/no-extras" ] && return 0
+    set_key extra polite 0.75 kdeglobals AnimationDurationFactor KDE || kept "your animation speed"
+    set_key extra polite true breezerc OutlineCloseButton Common || :
+    variant_part first
+    if [ -n "$(entry konsolerc DefaultProfile 'Desktop Entry')" ]; then      # live switching, Konsole 26.08 and newer
+        set_key extra polite 'Bezel Light' konsolerc LightThemeProfile LightDarkTheme
+        set_key extra polite 'Bezel Dark' konsolerc DarkThemeProfile LightDarkTheme
+        set_key extra polite true konsolerc SyncProfileWithSystemTheme LightDarkTheme
+    fi
+    shell_part enter "${1:-}"
+    own kdeglobals AccentColor General >/dev/null && kept "your accent colour"
+    reload
+}
+extras_off() { undo extra; shell_part leave; reload; }
+
+pair() { # without this, Plasma's dark mode switch and its night schedule would jump to Breeze
+    installed $LIGHT && set_key pair take $LIGHT kdeglobals DefaultLightLookAndFeel KDE
+    installed $DARK && set_key pair take $DARK kdeglobals DefaultDarkLookAndFeel KDE
+    return 0
+}
+unpair_missing() { # a variant was deleted in System Settings: give its half of the pair back
+    for p in $LIGHT:DefaultLightLookAndFeel $DARK:DefaultDarkLookAndFeel; do
+        installed "${p%%:*}" || { line=$(entry kdeglobals "${p#*:}" KDE); [ -n "$line" ] && undo_one; }
+    done
+}
+
+# --- sync: bring the extras in line with whatever theme is active. Safe to run at any time. --------------------------
+
+cmd_sync() {
+    case ${XDG_CURRENT_DESKTOP:-KDE} in *KDE*) ;; *) return 0 ;; esac
+    [ -d "$STATE" ] || return 0
+    if ! installed $DARK && ! installed $LIGHT; then
+        cmd_uninstall; notice "Bezel was removed" "Both themes were deleted, so Bezel put your settings back."; return 0
+    fi
+    unpair_missing
+    n=0
+    while [ $n -lt 5 ]; do
+        id=$(active); was=$(cat "$STATE/active" 2>/dev/null)
+        if is_bezel "$id"; then
+            if is_bezel "$was"; then variant_part
+            else
+                extras_on
+                [ "${FOLLOW:-0}" = 1 ] && notice "Bezel is on" "${KEPT:+Kept $KEPT. }Everything is undone when you pick another theme."
+            fi
+        elif is_bezel "$was"; then
+            l=$(effective kdeglobals DefaultLightLookAndFeel KDE) d=$(effective kdeglobals DefaultDarkLookAndFeel KDE)
+            if { [ "$id" = "$l" ] && is_bezel "$d"; } || { [ "$id" = "$d" ] && is_bezel "$l"; }; then return 0; fi   # a mixed day/night pair
+            extras_off; baseline
+        else baseline; fi
+        printf '%s\n' "$id" > "$STATE/active"
+        snapshot
+        [ "$(active)" = "$id" ] && break
+        n=$((n + 1))
+    done
+}
+
+follow_on() {
+    mkdir -p "$CONF/autostart" "$CONF/systemd/user"
+    cat > "$CONF/autostart/bezel.desktop" <<X
+[Desktop Entry]
+Type=Application
+Name=Bezel
+Comment=Keeps Bezel's extra settings in step with the selected Global Theme
+Exec="$BIN/bezel" sync --quiet
+Icon=bezel-launcher
+OnlyShowIn=KDE;
+X
+    cat > "$CONF/systemd/user/bezel.path" <<X
+[Unit]
+Description=Notices when a Global Theme is selected or removed
+
+[Path]
+PathChanged=$CONF/kdedefaults/package
+PathChanged=$DATA/plasma/look-and-feel
+TriggerLimitIntervalSec=0
+
+[Install]
+WantedBy=default.target
+X
+    cat > "$CONF/systemd/user/bezel.service" <<X
+[Unit]
+Description=Brings Bezel's extra settings in line with the selected Global Theme
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+Environment=FOLLOW=1
+ExecStart="$BIN/bezel" sync --quiet
+X
+    if systemctl --user daemon-reload 2>/dev/null; then systemctl --user enable -q --now bezel.path 2>/dev/null
+    else say "No systemd user session here: Bezel will catch up with theme changes at each login instead of at once."; fi
+    rm -f "$STATE/no-follow"
+}
+follow_off() {
+    systemctl --user disable -q --now bezel.path 2>/dev/null
+    rm -f "$CONF/autostart/bezel.desktop" "$CONF/systemd/user/bezel.path" "$CONF/systemd/user/bezel.service"
+    systemctl --user daemon-reload 2>/dev/null
+}
+
+# --- Commands ---------------------------------------------------------------------------------------------------------
+
+need_plasma() {
+    if [ -e /run/.containerenv ] || [ -n "${TOOLBOX_PATH:-}${DISTROBOX_ENTER_PATH:-}" ]; then
+        die "This terminal is inside a container. Run the command in a normal terminal of your desktop."
+    fi
+    for t in kreadconfig6 kwriteconfig6 plasma-apply-lookandfeel; do have $t || die "KDE Plasma $MIN or newer is needed ($t was not found)."; done
+    v=$(QT_QPA_PLATFORM=offscreen plasmashell --version 2>/dev/null | awk '{print $NF}')
+    [ -z "$v" ] || [ "$(printf '%s\n%s\n' "$MIN" "$v" | sort -V | head -n 1)" = "$MIN" ] || die "KDE Plasma $MIN or newer is needed; this is $v. Nothing was changed."
+}
+copy_in() { # SOURCE_DIR: replace files one by one, themes last, so Plasma never lists half a theme
+    (cd "$1" && find . -type f | sed 's|^\./||' | awk '{print ($0 ~ /look-and-feel/) "\t" $0}' | sort | cut -f2-) | while IFS= read -r f; do
+        mkdir -p "$DATA/$(dirname "$f")" && cp "$1/$f" "$DATA/$f.bezel-new" && mv "$DATA/$f.bezel-new" "$DATA/$f" || exit 1
+        printf '%s\n' "$f"
+    done
+}
+cmd_install() {
+    need_plasma
+    root=$(cd "$(dirname "$0")/.." && pwd); dist=$root/dist
+    [ -d "$dist/share" ] || die "Run install.sh from the Bezel download, or use: bezel update"
+    then=; follow=1; page=1; want=
+    for a do case $a in
+        --dark) then=$DARK ;; --light) then=$LIGHT ;; --no-follow) follow=0 ;; --no-open) page=0 ;;
+        --accent=*) want=${a#--accent=} ;; *) die "unknown option: $a" ;; esac; done
+    update=0; [ -f "$STATE/files" ] && update=1
+    mkdir -p "$STATE" "$BIN"; lock
+    is_bezel "$(active)" || { baseline; active > "$STATE/active"; }
+    snapshot
+    copy_in "$dist/share" > "$STATE/files.new" || die "Copying the files failed."
+    rm -rf "${DATA:?}/bezel/accents.d"; cp -R "$dist/accents" "$DATA/bezel/accents.d"
+    # files of an older version that are no longer part of Bezel
+    [ -f "$STATE/files" ] && grep -vxF -f "$STATE/files.new" "$STATE/files" | while IFS= read -r f; do rm -f "${DATA:?}/${f:?}"; done
+    mv "$STATE/files.new" "$STATE/files"
+    [ "$root/bin/bezel" = "$BIN/bezel" ] || { cp "$root/bin/bezel" "$BIN/.bezel-new" && chmod 755 "$BIN/.bezel-new" && mv "$BIN/.bezel-new" "$BIN/bezel"; }
+    if [ $follow = 1 ]; then [ -f "$STATE/no-follow" ] || follow_on; else : > "$STATE/no-follow"; fi
+    accent=${want:-$(cat "$STATE/accent" 2>/dev/null)}
+    [ -n "$accent" ] && paint "$accent"
+    auto=0; automatic && auto=1
+    pair
+    if [ -n "$then" ] && [ $auto = 0 ]; then apply "$then"; elif [ $update = 1 ]; then refresh; fi
+    cmd_sync
+    me="bezel"; have bezel || me="$BIN/bezel"
+    say ""
+    if is_bezel "$(active)"; then say "Bezel $(cat "$DATA/bezel/VERSION") is installed and active.${KEPT:+ Kept $KEPT.}"
+    else
+        say "Bezel $(cat "$DATA/bezel/VERSION") is installed. Your desktop has not changed yet."
+        say "Now pick it:      System Settings > Colors & Themes > Global Theme > Bezel Dark or Bezel Light"
+        [ $page = 1 ] && [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ] && have systemsettings && (setsid systemsettings kcm_lookandfeel >/dev/null 2>&1 9>&- &)
+    fi
+    say "Bezel's panel:    $me layout on"
+    say "Undo everything:  $me uninstall"
+}
+cmd_apply() {
+    installed "$1" || die "Bezel is not installed."
+    pair; automatic && say "Your day/night schedule is on, so Plasma may switch again at the next change."
+    apply "$1" && cmd_sync && say "Done.${KEPT:+ Kept $KEPT. To replace those too: bezel full}"
+}
+cmd_full() {
+    is_bezel "$(active)" || die "Pick Bezel Dark or Bezel Light first."
+    drop_accent; refresh; KEPT=; extras_on full
+    say "Done. This is Bezel exactly as designed. Your own choices come back when you pick another theme or uninstall."
+}
+drop_accent() { # recorded in the baseline
+    for k in accentColorFromWallpaper AccentColor; do own kdeglobals $k General >/dev/null && drop kdeglobals $k General; done
+    return 0
+}
+paint() { # COLOUR: put the files of that bezel colour in place
+    new=$(grep "^$1 " "$DATA/bezel/accents") || die "Unknown colour. Choose one of: $(cut -d' ' -f1 "$DATA/bezel/accents" | tr '\n' ' ')"
+    now=$(cat "$DATA/bezel/accent" 2>/dev/null || echo orange)
+    [ "$(cat "$DATA/bezel/accent" 2>/dev/null)" = "$1" ] && [ "${update:-0}" = 0 ] && return 0
+    [ "${update:-0}" = 1 ] && now=orange                                      # fresh files are orange
+    set -- "$1" $(grep "^$now " "$DATA/bezel/accents") $new
+    [ -d "$DATA/bezel/accents.d/$1" ] && copy_in "$DATA/bezel/accents.d/$1" >/dev/null || die "The files for $1 are missing (fix: bezel update)."
+    find "$DATA/wallpapers/Bezel/contents" -name '*.svg' -exec sed -i "s/$3/@1@/g;s/$4/@2@/g;s/$5/@3@/g;s/@1@/$7/g;s/@2@/$8/g;s/@3@/$9/g" {} +
+    printf '%s\n' "$1" > "$DATA/bezel/accent"; printf '%s\n' "$1" > "$STATE/accent"
+}
+cmd_accent() {
+    [ -n "${1:-}" ] || { say "Colours: $(cut -d' ' -f1 "$DATA/bezel/accents" | tr '\n' ' ')"; say "Now: $(cat "$DATA/bezel/accent" 2>/dev/null || echo orange)"; return 0; }
+    [ "$DRY" = 1 ] && { say "would change the bezel to $1"; return 0; }
+    paint "$1"; is_bezel "$(active)" && drop_accent; refresh; shell_part nudge
+    signal /KIconLoader org.kde.KIconLoader iconChanged i 0
+    say "The bezel is now $1."
+}
+cmd_extras() {
+    case ${1:-} in
+    on) rm -f "$STATE/no-extras"; is_bezel "$(active)" && extras_on; say "Extras are on.${KEPT:+ Kept $KEPT.}" ;;
+    off) extras_off; : > "$STATE/no-extras"; say "Extras are off; the theme itself stays." ;;
+    *) say "usage: bezel extras on | off" ;; esac
+}
+cmd_follow() {
+    case ${1:-} in
+    on) follow_on; say "Bezel follows the theme you pick in System Settings." ;;
+    off) follow_off; : > "$STATE/no-follow"; say "Bezel no longer reacts to theme changes. After picking a theme, run: bezel sync" ;;
+    *) say "usage: bezel follow on | off" ;; esac
+}
+cmd_status() {
+    say "Bezel          $(cat "$DATA/bezel/VERSION" 2>/dev/null || echo 'not installed')"
+    say "Plasma         $(QT_QPA_PLATFORM=offscreen plasmashell --version 2>/dev/null | awk '{print $NF}')"
+    say "Active theme   $(active)"
+    say "Night switch   $(automatic && echo on || echo off) (light: $(effective kdeglobals DefaultLightLookAndFeel KDE), dark: $(effective kdeglobals DefaultDarkLookAndFeel KDE))"
+    say "Bezel colour   $(cat "$DATA/bezel/accent" 2>/dev/null || echo orange)"
+    say "Bezel panel    $([ -f "$STATE/layout" ] && echo on || echo off)"
+    say "Follows theme  $(systemctl --user is-active -q bezel.path 2>/dev/null && echo yes || echo 'at login only')"
+    [ -s "$LEDGER" ] || return 0
+    say ""; say "Settings Bezel has written:"
+    while IFS= read -r line; do say "  $(field 2) [$(field 4)] $(field 3) = $(unb64 "$(field 7)")"; done < "$LEDGER"
+}
+cmd_doctor() {
+    [ -f "$STATE/files" ] || die "Bezel is not installed for this user."
+    bad=0; cmd_status; say ""
+    miss=$(while IFS= read -r f; do [ -f "$DATA/$f" ] || printf '  %s\n' "$f"; done < "$STATE/files")
+    [ -z "$miss" ] || { bad=1; say "Missing files (fix: bezel update):"; say "$miss"; }
+    own kdeglobals AccentColor General >/dev/null && say "You have a custom accent colour, so Bezel's colour does not show. To use Bezel's: bezel accent orange"
+    [ "$(effective kdeglobals DefaultDarkLookAndFeel KDE)" = $DARK ] || { bad=1; say "Plasma's dark mode switch does not lead to Bezel Dark (fix: bezel update)"; }
+    [ $bad = 0 ] && say "Everything is in order."
+    return $bad
+}
+cmd_update() {
+    t=$(mktemp) || exit 1
+    u=https://raw.githubusercontent.com/$REPO/main/install.sh
+    if have curl; then curl -fsSL "$u" -o "$t"; else wget -qO "$t" "$u"; fi || die "The download failed."
+    sh "$t" --no-open; r=$?; rm -f "$t"; return $r
+}
+cmd_uninstall() {
+    [ -d "$STATE" ] || die "Bezel is not installed for this user."
+    [ "$DRY" = 1 ] || follow_off
+    id=$(active); session=0; shell_up && session=1
+    [ $session = 1 ] || [ -n "${QT_QPA_PLATFORM:-}" ] || export QT_QPA_PLATFORM=offscreen
+    is_bezel "$(cat "$STATE/active" 2>/dev/null)" && extras_off
+    undo pair
+    if is_bezel "$id" && [ "$DRY" = 0 ]; then
+        prev=$(cat "$STATE/baseline/theme" 2>/dev/null); theme_exists "${prev:-none}" || prev=$BREEZE
+        apply "$prev"
+        # the theme layer is Plasma's own generated copy; put back exactly what it held
+        [ -d "$STATE/baseline/kdedefaults" ] && cp -R "$STATE/baseline/kdedefaults/." "$CONF/kdedefaults/"
+        drop_accent
+        for k in contrast frameContrast; do drop kdeglobals $k KDE; done      # written by Plasma along with a colour scheme
+        if [ -s "$STATE/baseline/colours" ]; then                             # colours edited by hand
+            awk '/^\[/{g=substr($0,2,length($0)-2); gsub(/\]\[/,",",g); next} /=/{i=index($0,"="); print g "\t" substr($0,1,i-1) "\t" substr($0,i+1)}' "$STATE/baseline/colours" > "$STATE/colours"
+            while IFS=$TAB read -r g k v; do
+                IFS=,; set -- $g; unset IFS
+                [ "$(own kdeglobals "$k" "$@")" = "$v" ] || { args kdeglobals "$k" "$@"; eval "kwriteconfig6 $A -- \"\$v\""; }
+            done < "$STATE/colours"
+        fi
+        [ -f "$STATE/baseline/own" ] && load_covered "$STATE/baseline/own"
+        signal /KGlobalSettings org.kde.KGlobalSettings notifyChange ii 0 0
+        reload
+        shell_part nudge
+    fi
+    [ "$DRY" = 1 ] && { say "would delete $(wc -l < "$STATE/files") files, and put your panels back if Bezel replaced them"; return 0; }
+    [ -f "$STATE/layout" ] && [ $session = 1 ] && restore_panels "$(cat "$STATE/layout")" && say "Your panels are back."
+    [ -f "$STATE/files" ] && while IFS= read -r f; do [ -n "$f" ] && rm -f "${DATA:?}/$f"; done < "$STATE/files"
+    rm -rf "${DATA:?}/plasma/look-and-feel/bezel.dark" "${DATA:?}/plasma/look-and-feel/bezel.light" \
+        "${DATA:?}/plasma/desktoptheme/bezel-dark" "${DATA:?}/plasma/desktoptheme/bezel-light" \
+        "${DATA:?}/wallpapers/Bezel" "${DATA:?}/bezel" "$HOME/.local/state/bezel"
+    case $STATE in "$HOME/.local/state/bezel") ;; *) rm -rf "${XDG_STATE_HOME:?}/bezel" ;; esac
+    rm -f "$HOME/.local/bin/bezel" "${XDG_CACHE_HOME:-$HOME/.cache}"/plasma_theme_bezel-*.kcache
+    say "Bezel is gone and your earlier look is back."
+}
+cmd_help() {
+    cat <<'X'
+bezel dark | light        switch to that variant (same as picking it in System Settings)
+bezel accent [COLOUR]     swap the bezel: orange lavender sage pink gray green red
+bezel layout on | off     use Bezel's panel; off brings your own panels back
+bezel full                also replace your own wallpaper, launcher icon and accent
+bezel extras on | off     what a theme cannot carry: animation speed, close button, Konsole colours
+bezel follow on | off     react when a theme is picked in System Settings (on by default)
+bezel status | doctor     what is active, what was changed, what is wrong
+bezel update              install the newest version
+bezel uninstall           put everything back and remove Bezel
+
+Options: --dry-run (show, change nothing), --quiet
+X
+}
+lock() { exec 9>"$STATE/lock"; if have flock; then flock -w 60 9 || die "Another bezel command is still running."; fi; }
+
+cmd=${1:-help}; [ $# -gt 0 ] && shift
+n=$#
+while [ $n -gt 0 ]; do
+    case $1 in --dry-run) DRY=1 ;; --quiet) QUIET=1 ;; *) set -- "$@" "$1" ;; esac
+    shift; n=$((n - 1))
+done
+case $cmd in
+install|update|sync|dark|light|accent|extras|follow|full|uninstall|layout)
+    [ "$(id -u)" != 0 ] || die "Run this as yourself, not as root. Bezel only changes your own account." ;;
+esac
+case $cmd in
+sync|dark|light|accent|extras|full|uninstall|layout)
+    [ -d "$STATE" ] && lock ;;
+esac
+case $cmd in
+dark) cmd_apply $DARK ;;
+light) cmd_apply $LIGHT ;;
+install|sync|full|accent|layout|extras|follow|status|doctor|update|uninstall) "cmd_$cmd" "$@" ;;
+version|--version) cat "$DATA/bezel/VERSION" ;;
+*) cmd_help ;;
+esac

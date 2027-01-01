@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="320" height="152" viewBox="0 0 320 152">
+<defs>
+<style id="current-color-scheme" type="text/css">.ColorScheme-Text{color:#888888;}.ColorScheme-Background{color:#888888;}.ColorScheme-Highlight{color:#888888;}.ColorScheme-HighlightedText{color:#888888;}.ColorScheme-Frame{color:#888888;}.ColorScheme-PositiveText{color:#888888;}.ColorScheme-NeutralText{color:#888888;}.ColorScheme-NegativeText{color:#888888;}.ColorScheme-ButtonFocus{color:#888888;}.ColorScheme-ButtonHover{color:#888888;}.ColorScheme-HeaderBackground{color:#888888;}.ColorScheme-ViewBackground{color:#888888;}.ColorScheme-TooltipBackground{color:#888888;}.ColorScheme-TooltipText{color:#888888;}</style>
+</defs>
+<g id="topleft"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M8 18A10 10 0 0 1 18 8V18Z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M8 18A10 10 0 0 1 18 8V10A8 8 0 0 0 10 18Z"/></g>
+<g id="top"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M20 8h32v10h-32z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M20 8h32v2h-32z"/></g>
+<g id="topright"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M54 8A10 10 0 0 1 64 18H54Z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M54 8A10 10 0 0 1 64 18H62A8 8 0 0 0 54 10Z"/></g>
+<g id="left"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M8 20h10v32h-10z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M8 20h2v32h-2z"/></g>
+<g id="center"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M20 20h32v32h-32z"/></g>
+<g id="right"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M54 20h10v32h-10z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M62 20h2v32h-2z"/></g>
+<g id="bottomleft"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M18 64A10 10 0 0 1 8 54H18Z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M18 64A10 10 0 0 1 8 54H10A8 8 0 0 0 18 62Z"/></g>
+<g id="bottom"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M20 54h32v10h-32z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M20 62h32v2h-32z"/></g>
+<g id="bottomright"><path class="ColorScheme-Background" fill="currentColor" fill-opacity="0.94" d="M64 54A10 10 0 0 1 54 64V54Z"/><path class="ColorScheme-Text" fill="currentColor" fill-opacity="0.17" d="M64 54A10 10 0 0 1 54 64V62A8 8 0 0 0 62 54Z"/></g>
+<rect id="hint-top-margin" x="8" y="76" width="4" height="12" fill="#f0f"/>
+<rect id="hint-bottom-margin" x="8" y="96" width="4" height="12" fill="#f0f"/>
+<rect id="hint-right-margin" x="8" y="116" width="12" height="4" fill="#f0f"/>
+<rect id="hint-left-margin" x="8" y="128" width="12" height="4" fill="#f0f"/>
+<rect id="hint-stretch-borders" x="8" y="140" width="4" height="4" fill="#f0f"/>
+</svg>

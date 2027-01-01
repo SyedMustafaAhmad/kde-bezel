@@ -1,0 +1,20 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Bezel contributors"
+            }
+        ],
+        "Category": "",
+        "Description": "An exploded laptop and the part you swap",
+        "Id": "Bezel",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Bezel",
+        "Version": "0.9.0",
+        "Website": "https://github.com/SyedMustafaAhmad/kde-bezel"
+    },
+    "X-KDE-PlasmaImageWallpaper-AccentColor": {
+        "Light": "#ff7447",
+        "Dark": "#ff7447"
+    }
+}
