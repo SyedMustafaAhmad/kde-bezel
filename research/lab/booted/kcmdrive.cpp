@@ -18,6 +18,7 @@ int main(int argc, char **argv)
     auto r = KPluginFactory::instantiatePlugin<QObject>(md, &app);
     if (!r) { out << "load failed: " << r.errorString << "\n"; return 2; }
     QObject *kcm = r.plugin;
+    for (int i = 0; i < 20; ++i) app.processEvents();      // the module registers its settings object through a queued call; without this save() saves nothing
     QMetaObject::invokeMethod(kcm, "load", Qt::DirectConnection);
     auto *settings = kcm->property("settings").value<QObject *>();
     auto *model = kcm->property("model").value<QAbstractItemModel *>();

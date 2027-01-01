@@ -1,0 +1,18 @@
+  start                                                      NEW    on screen=FF0000 file=FF0000
+15:44:28 plasma_theme_f66-dark.kcache 16875624;
+== running session, file date = now
+  nothing done, 6 s                                          stale  on screen=FF0000 file=11F240
+  re-apply the Global Theme                                  NEW    on screen=11F240 file=11F240
+     The requested theme "f66-dark" is already set as the theme for the current Plasma session.
+  plasma-apply-desktoptheme same name                        NEW    on screen=11F240 file=11F240
+  plasma-apply-desktoptheme default, then back               NEW    on screen=11F240 file=11F240
+  restart plasmashell                                        NEW    on screen=22E540 file=22E540
+== file date not newer than the cache (archive or cp -p keeps old dates)
+  switch away and back                                       NEW    on screen=33D840 file=33D840
+  restart plasmashell                                        NEW    on screen=33D840 file=33D840
+  touch metadata.json + restart                              NEW    on screen=33D840 file=33D840
+  new Version in metadata.json (old date), switch away/back  NEW    on screen=44CB40 file=44CB40
+  new Version (old date) + restart                           NEW    on screen=55BE40 file=55BE40
+  delete the cache files + restart                           NEW    on screen=66B140 file=66B140
+  delete the cache files + switch away/back                  NEW    on screen=77A440 file=77A440
+15:46:08 ksvg-elements 2585;

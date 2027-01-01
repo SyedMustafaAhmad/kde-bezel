@@ -1,0 +1,10 @@
+plasmashell 6.8.4
+stock Breeze                                                     default -> source=file:///usr/share/wallpapers/Next/  file=images/5120x2880.png
+style plasmarc: F66Wall                                          default -> source=file://~/.local/share/wallpapers/F66Wall/  file=images_dark/1920x1200.png
+style plasmarc: F66Wall + symlink ~/.local/share/F66Wall         default -> source=file://~/.local/share/wallpapers/F66Wall/  file=images_dark/1920x1200.png
+style plasmarc: wallpapers/F66Wall                               default -> source=file:///usr/share/wallpapers/Next/  file=images_dark/5120x2880.png
+style plasmarc: absolute path                                    default -> source=file:///usr/share/wallpapers/Next/  file=images_dark/5120x2880.png
+style plasmarc: NoSuchWall                                       default -> source=file:///usr/share/wallpapers/Next/  file=images_dark/5120x2880.png
+Global Theme [Wallpaper] Image=F66Wall                           default -> source=file://~/.local/share/wallpapers/F66Wall/  file=images_dark/1920x1200.png
+Global Theme [Wallpaper] Image=F66Wall#dark                      default -> source=file:///usr/share/wallpapers/Next/  file=images_dark/5120x2880.png
+Global Theme [Wallpaper] Image=NoSuchWall, style NoSuchWall      default -> source=file:///usr/share/wallpapers/Next/  file=images_dark/5120x2880.png

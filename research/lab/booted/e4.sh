@@ -17,8 +17,8 @@ u kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel --no
 u kcmdrive apply $D; sleep 3; u /usr/lib/qt6/bin/qml /repo/v2/toggle.qml -- off; sleep 4; relog; u /usr/lib/qt6/bin/qml /repo/v2/toggle.qml -- on; sleep 4; relog
 u bash -c 'cut -c8-90 ~/.local/state/bootedtest/sync.log | grep -v done'; save 2used
 echo "== while the theme was active (only what changed against the baseline, colours left out)"; python3 $L/difftree.py $O/1base $O/2used | grep -v -E 'Colors:|ColorEffects|ONLY AFTER'
-echo "== undo step 0: follower off, extras off"; u bash -c 'systemctl --user disable --now bootedtest-follow.path bootedtest-follow.service 2>/dev/null; PKGBAK=$(cat ~/.config/kdedefaults/package); ST=~/.local/state/bootedtest; printf org.example.none > /dev/null; sed "s#^PKG=.*#PKG=/lab/none-id#" ~/.local/share/bootedtest/sync > /tmp/off; printf none > /lab/none-id; TAG=off sh /tmp/off; tail -8 $ST/sync.log | cut -c8-90'
+echo "== undo step 0: follower off, extras off"; u bash -c 'systemctl --user disable --now bootedtest-follow.path bootedtest-follow.service 2>/dev/null; ST=~/.local/state/bootedtest; TAG=off ~/.local/share/bootedtest/sync off; tail -8 $ST/sync.log | cut -c8-90'
 echo "== undo A: only re-apply the previous theme"; u env NOKEYS=1 /repo/booted/baseline.sh undo /home/lab/.local/state/bootedtest/baseline; sleep 2; save 3themeonly; python3 $L/difftree.py $O/1base $O/3themeonly | grep -v 'ONLY AFTER' | tee $O/a.txt | grep -v Colors: | head -40; echo "   plus $(grep -c Colors: $O/a.txt) colour keys"
-echo "== undo B: previous theme, then every recorded key"; time u /repo/booted/baseline.sh undo /home/lab/.local/state/bootedtest/baseline; sleep 3; save 4undone; python3 $L/difftree.py $O/1base $O/4undone
+echo "== undo B: previous theme, then every recorded key"; time u /repo/booted/baseline.sh undo /home/lab/.local/state/bootedtest/baseline; sleep 3; save 4undone; python3 $L/difftree.py $O/1base $O/4undone | grep -v gtk-3.0/assets
 echo "== after one more login"; relog; save 5relogin; python3 $L/difftree.py $O/1base $O/5relogin
 echo "raw trees: $O"

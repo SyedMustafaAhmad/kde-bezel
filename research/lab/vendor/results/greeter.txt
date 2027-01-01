@@ -7,8 +7,9 @@ package=org.kde.breeze.desktop
   kdeglobals [General] font = <unset>
   plasmarc [Theme] name = default
   kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(0,120,60)
   wallpaper file opened: "/usr/share/wallpapers/F45/contents/images/1920x1200.png" 
--rw-r--r-- 1 lab lab 36986 Jan  1 15:40 /lab/greeter/vendor.png
+-rw-r--r-- 1 lab lab 43922 Jan  1 15:42 /lab/greeter/vendor.png
 == kcmsync
 package=org.kde.breeze.desktop
   kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
@@ -18,8 +19,9 @@ package=org.kde.breeze.desktop
   kdeglobals [General] font = <unset>
   plasmarc [Theme] name = default
   kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(0,120,60)
   wallpaper file opened: "/usr/share/wallpapers/F45/contents/images/1920x1200.png" 
--rw-r--r-- 1 lab lab 36987 Jan  1 15:40 /lab/greeter/kcmsync.png
+-rw-r--r-- 1 lab lab 43923 Jan  1 15:42 /lab/greeter/kcmsync.png
 == admin
 package=org.example.vendortest.dark
   kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
@@ -29,8 +31,9 @@ package=org.example.vendortest.dark
   kdeglobals [General] font = <unset>
   plasmarc [Theme] name = vendortest-dark
   kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(51,34,0)
   wallpaper file opened: "/lab/homes/greeter-admin/wallpapers/VendorTest/contents/images_dark/1920x1200.png" "/usr/share/wallpapers/F45/contents/images_dark/1920x1200.png" 
--rw-r--r-- 1 lab lab 36990 Jan  1 15:40 /lab/greeter/admin.png
+-rw-r--r-- 1 lab lab 44378 Jan  1 15:43 /lab/greeter/admin.png
 == dropin
 package=org.example.vendortest.dark
   kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
@@ -40,8 +43,9 @@ package=org.example.vendortest.dark
   kdeglobals [General] font = <unset>
   plasmarc [Theme] name = vendortest-dark
   kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(0,40,20)
   wallpaper file opened: "/usr/share/wallpapers/F45/contents/images_dark/1920x1200.png" 
--rw-r--r-- 1 lab lab 34708 Jan  1 15:41 /lab/greeter/dropin.png
+-rw-r--r-- 1 lab lab 44462 Jan  1 15:43 /lab/greeter/dropin.png
 == noimage
 package=org.example.vendortest.dark
   kdeglobals [KDE] LookAndFeelPackage = org.example.vendortest.dark
@@ -51,5 +55,6 @@ package=org.example.vendortest.dark
   kdeglobals [General] font = <unset>
   plasmarc [Theme] name = vendortest-dark
   kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(51,34,0)
   wallpaper file opened: "/lab/homes/greeter-noimage/.local/share/wallpapers/VendorTest/contents/images_dark/1920x1200.png" 
--rw-r--r-- 1 lab lab 34705 Jan  1 15:41 /lab/greeter/noimage.png
+-rw-r--r-- 1 lab lab 44406 Jan  1 15:43 /lab/greeter/noimage.png

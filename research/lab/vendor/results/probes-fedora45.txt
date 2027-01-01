@@ -1,0 +1,19 @@
+XDG_CONFIG_DIRS=/lab/homes/pr-fedora45/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+## untouched
+active=org.fedoraproject.fedora.desktop vendor=org.fedoraproject.fedora.desktop laf_dir=/usr/share/plasma/look-and-feel/org.fedoraproject.fedora.desktop
+wallpaper desktop=1 plugin=org.kde.image image='' -> vendor
+panels -> vendor
+accent -> untouched
+animation -> untouched (system layer: @@absent@@)
+icons -> untouched
+splash user layer: @@absent@@/@@absent@@
+## user changed: wallpaper, panel thickness, accent, animation speed, icons
+active=org.fedoraproject.fedora.desktop vendor=org.fedoraproject.fedora.desktop laf_dir=/usr/share/plasma/look-and-feel/org.fedoraproject.fedora.desktop
+wallpaper desktop=1 plugin=org.kde.image image='file:///usr/share/wallpapers/Next/' -> USER
+panels -> USER
+  now:    bottom|none|center|fill|adaptive|true|60|org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop
+  vendor: bottom|none|center|fill|adaptive|true|46|org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop
+accent -> USER
+animation -> USER (system layer: @@absent@@)
+icons -> USER
+splash user layer: @@absent@@/@@absent@@

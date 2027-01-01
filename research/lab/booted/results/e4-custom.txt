@@ -1,5 +1,5 @@
 new home
-logged in after about 1 s
+logged in after about 0 s
 s "2"
 s "22"
 activities, desktops, panels:
@@ -7,139 +7,184 @@ s "2 2 2"
 == control: differences caused by one plain logout and login
 differences: 0
 == record
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-/repo/booted/baseline.sh: line 26: env XDG_CONFIG_DIRS=/nonexistent: No such file or directory
-recorded 129 keys, theme org.kde.breezedark.desktop
+recorded 113 keys, theme org.kde.breezedark.desktop
 
-real	0m0.212s
-user	0m0.170s
-sys	0m0.040s
+real	0m0.828s
+user	0m0.527s
+sys	0m0.311s
 == install and use
 apply invoked=1 selectedContents=319
+361.514 [40489 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+361.553 [40489 svc] anim: wrote 0.5
+361.577 [40489 svc] shadow: wrote 128
+361.598 [40489 svc] align: wrote AlignLeft
+361.611 [40489 svc] panel 2: height 46 -> 60
+361.619 [40489 svc] panel 20: height 30 -> 60
+366.319 [40582 svc] start id=org.example.booted.light XDG_CONFIG_DIRS=/home/lab/.co
+371.531 [40683 svc] start id=org.example.booted.light XDG_CONFIG_DIRS=/home/lab/.co
+381.152 [40981 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+386.752 [41088 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+== while the theme was active (only what changed against the baseline, colours left out)
+KEY config/breezerc [Common] ShadowStrength: None -> 128
+KEY config/breezerc [Windeco] TitleAlignment: None -> AlignLeft
+DIFFERS     config/dconf/user
+DIFFERS     config/gtk-3.0/assets/close-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/close-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-normal.svg
+DIFFERS     config/gtk-3.0/colors.css
+KEY config/gtk-3.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/gtk-3.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-3.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze-dark
+DIFFERS     config/gtk-4.0/colors.css
+KEY config/gtk-4.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/gtk-4.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-4.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze-dark
+DIFFERS     config/kcminputrc
+KEY config/kdedefaults/kdeglobals [General] ColorScheme: BreezeDark -> BootedTestDark
+KEY config/kdedefaults/ksplashrc [KSplash] Theme: org.kde.breeze.desktop -> org.example.booted.dark
+DIFFERS     config/kdedefaults/package
+KEY config/kdedefaults/plasmarc [Theme] name: default -> bootedtest-dark
+KEY config/kdeglobals [General] ColorScheme: BreezeClassic -> None
+KEY config/kdeglobals [General] ColorSchemeHash: 8cd8f7664300c9b5a7a7f59a5fc1a83d4fe62ab3 -> 2c950cd97e842b6ecf7b073030003389bcdc2884
+KEY config/kdeglobals [Icons] Theme: stubicons -> None
+KEY config/kdeglobals [KDE] AnimationDurationFactor: None -> 0.5
+KEY config/kdeglobals [KDE] DefaultDarkLookAndFeel: None -> org.example.booted.dark
+KEY config/kdeglobals [KDE] DefaultLightLookAndFeel: None -> org.example.booted.light
+KEY config/kdeglobals [KDE] LookAndFeelPackage: org.kde.breezedark.desktop -> org.example.booted.dark
+KEY config/kdeglobals [KDE] widgetStyle: Fusion -> None
+KEY config/kdeglobals [WM] activeBackground: 78,176,128 -> 39,44,49
+KEY config/kdeglobals [WM] activeForeground: 0,0,0 -> 252,252,252
+KEY config/kdeglobals [WM] inactiveBackground: 239,240,241 -> 32,36,40
+KEY config/kdeglobals [WM] inactiveBlend: 75,71,67 -> 161,169,177
+KEY config/kdeglobals [WM] inactiveForeground: 189,195,199 -> 161,169,177
+DIFFERS     config/ksplashrc
+DIFFERS     config/plasmarc
+KEY config/plasmashellrc [PlasmaViews][Panel 20][Defaults] thickness: 30 -> 60
+KEY config/plasmashellrc [PlasmaViews][Panel 2][Defaults] thickness: 46 -> 60
+DIFFERS     config/xsettingsd/xsettingsd.conf
+differences: 142
+== undo step 0: follower off, extras off
+387.063 [41088 svc] done id=org.example.booted.dark
+396.108 [41380 off] start id=org.example.booted.dark XDG_CONFIG_DIRS=/home/lab/.con
+396.133 [41380 off] anim: removed
+396.152 [41380 off] shadow: removed
+396.173 [41380 off] align: removed
+396.183 [41380 off] panel 2: restored 46
+396.195 [41380 off] panel 20: restored 30
+396.203 [41380 off] done id=off-requested
+== undo A: only re-apply the previous theme
+DIFFERS     config/dconf/user
+DIFFERS     config/gtk-3.0/assets/close-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/close-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-normal.svg
+DIFFERS     config/gtk-3.0/colors.css
+KEY config/gtk-3.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/gtk-3.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-3.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze-dark
+DIFFERS     config/gtk-4.0/colors.css
+KEY config/gtk-4.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/gtk-4.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-4.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze-dark
+DIFFERS     config/kcminputrc
+KEY config/kdeglobals [General] ColorScheme: BreezeClassic -> None
+KEY config/kdeglobals [General] ColorSchemeHash: 8cd8f7664300c9b5a7a7f59a5fc1a83d4fe62ab3 -> 27363f5706202c1c8261fbda7381ddaab8ad48f3
+KEY config/kdeglobals [Icons] Theme: stubicons -> None
+KEY config/kdeglobals [KDE] DefaultDarkLookAndFeel: None -> org.example.booted.dark
+KEY config/kdeglobals [KDE] DefaultLightLookAndFeel: None -> org.example.booted.light
+KEY config/kdeglobals [KDE] widgetStyle: Fusion -> None
+   plus 61 colour keys
+== undo B: previous theme, then every recorded key
+kdedefaults identical
+undone to org.kde.breezedark.desktop
+
+real	0m1.834s
+user	0m1.092s
+sys	0m0.529s
+ONLY AFTER  config/systemd/user/bootedtest-follow.path
+ONLY AFTER  config/systemd/user/bootedtest-follow.service
+ONLY AFTER  share/bootedtest/ledger.sh
+ONLY AFTER  share/bootedtest/sync
+ONLY AFTER  share/color-schemes/BootedTestDark.colors
+ONLY AFTER  share/color-schemes/BootedTestLight.colors
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-dark/metadata.json
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-dark/plasmarc
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-dark/widgets/panel-background.svg
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-light/metadata.json
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-light/plasmarc
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-light/widgets/panel-background.svg
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.dark/contents/defaults
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.dark/contents/splash/Splash.qml
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.dark/metadata.json
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/contents/defaults
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/contents/splash/Splash.qml
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/metadata.json
+ONLY AFTER  share/wallpapers/BootedTest/contents/images/1920x1200.png
+ONLY AFTER  share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
+ONLY AFTER  share/wallpapers/BootedTest/metadata.json
+differences: 21
+== after one more login
+ONLY AFTER  config/systemd/user/bootedtest-follow.path
+ONLY AFTER  config/systemd/user/bootedtest-follow.service
+ONLY AFTER  share/bootedtest/ledger.sh
+ONLY AFTER  share/bootedtest/sync
+ONLY AFTER  share/color-schemes/BootedTestDark.colors
+ONLY AFTER  share/color-schemes/BootedTestLight.colors
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-dark/metadata.json
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-dark/plasmarc
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-dark/widgets/panel-background.svg
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-light/metadata.json
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-light/plasmarc
+ONLY AFTER  share/plasma/desktoptheme/bootedtest-light/widgets/panel-background.svg
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.dark/contents/defaults
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.dark/contents/splash/Splash.qml
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.dark/metadata.json
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/contents/defaults
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/contents/splash/Splash.qml
+ONLY AFTER  share/plasma/look-and-feel/org.example.booted.light/metadata.json
+ONLY AFTER  share/wallpapers/BootedTest/contents/images/1920x1200.png
+ONLY AFTER  share/wallpapers/BootedTest/contents/images_dark/1920x1200.png
+ONLY AFTER  share/wallpapers/BootedTest/metadata.json
+differences: 21
+raw trees: /tmp/claude-0/s/451550809136/scratchpad/booted/share/e4-custom-154505

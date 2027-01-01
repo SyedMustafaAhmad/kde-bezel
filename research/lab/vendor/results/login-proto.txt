@@ -1,0 +1,26 @@
+greeter: package=org.kde.breeze.desktop scheme=ColorScheme=BreezeLight style=name=default accent=61,174,233
+before: ad07bec5bc51ffc068747d2a902a3e56  -
+greeter: package=org.example.vendortest.dark scheme=ColorScheme=VendorTestDark style=name=vendortest-dark accent=255,0,255
+drwxr-x--- plasmalogin /var/lib/plasmalogin
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/wallpapers
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/wallpapers/VendorTest
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/wallpapers/VendorTest/contents
+-rw-r--r-- plasmalogin /var/lib/plasmalogin/.local/share/wallpapers/VendorTest/metadata.json
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/color-schemes
+-rw-r--r-- plasmalogin /var/lib/plasmalogin/.local/share/color-schemes/VendorTestDark.colors
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/plasma
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/plasma/desktoptheme
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/plasma/desktoptheme/vendortest-dark
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/plasma/look-and-feel
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.local/share/plasma/look-and-feel/org.example.vendortest.dark
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.config
+-rw------- plasmalogin /var/lib/plasmalogin/.config/kdeglobals
+drwxr-xr-x plasmalogin /var/lib/plasmalogin/.config/kdedefaults
+-rw------- plasmalogin /var/lib/plasmalogin/.config/plasma-localerc
+-rw-r--r-- 1 root root 114 Jan  1 15:45 /etc/plasmalogin.conf
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///var/lib/plasmalogin/.local/share/wallpapers/VendorTest
+after undo: ad07bec5bc51ffc068747d2a902a3e56  -
+greeter: package=org.kde.breeze.desktop scheme=ColorScheme=BreezeLight style=name=default accent=61,174,233

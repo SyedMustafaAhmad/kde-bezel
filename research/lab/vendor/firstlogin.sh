@@ -5,8 +5,9 @@ set -u
 NAME=$1; INNER=${2:-/bin/true}; export HOME=/lab/homes/$NAME LOG=/lab/sessions/$NAME
 [ "${KEEP:-0}" = 1 ] || rm -rf "$HOME"; mkdir -p "$LOG"
 [ -d "$HOME" ] || { mkdir -p "$HOME"; cp -rT /etc/skel "$HOME"; [ -n "${SEED:-}" ] && "$SEED"; }
-mkdir -p /tmp/bin; printf '#!/bin/sh\nexec /usr/bin/kwin_wayland_wrapper --virtual --width 1920 --height 1200 "$@"\n' > /tmp/bin/kwin_wayland_wrapper; chmod +x /tmp/bin/kwin_wayland_wrapper
+mkdir -p /tmp/bin; printf '#!/bin/sh\n[ -e /lab/bin/fake-udmabuf.so ] && export LD_PRELOAD=/lab/bin/fake-udmabuf.so\nexec /usr/bin/kwin_wayland_wrapper --virtual --width 1920 --height 1200 "$@"\n' > /tmp/bin/kwin_wayland_wrapper; chmod +x /tmp/bin/kwin_wayland_wrapper
 export PATH=/tmp/bin:$PATH XDG_SESSION_TYPE=wayland LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe QT_FORCE_STDERR_LOGGING=1 INNER
+export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
 export QT_LOGGING_RULES='*.debug=false;qt.qpa.wayland.warning=false'; unset XDG_CONFIG_DIRS XDG_DATA_DIRS
 cd "$HOME"
 exec dbus-run-session -- /bin/bash -c ' exec 2>"$LOG/bus.log"

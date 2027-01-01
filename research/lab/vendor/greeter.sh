@@ -15,8 +15,10 @@ exec dbus-run-session -- /bin/bash -c ' exec 2>'$O/$C.log'
   for i in $(seq 80); do [ -S $XDG_RUNTIME_DIR/greeter-rig ] && break; sleep 0.1; done
   export WAYLAND_DISPLAY=greeter-rig QT_QPA_PLATFORM=wayland; dbus-update-activation-environment --all
   strace -f -qq -e trace=openat -o /tmp/wp.strace plasma-login-wallpaper >&2 &
-  sleep 2; /usr/lib/plasma-login-greeter --test >&2 &
-  sleep 8
+  sleep 5; spectacle -b -n -f -o '$O/$C-wallpaper.png' >&2; sleep 2
+  echo "  centre pixel of the wallpaper on screen: $(magick '$O/$C-wallpaper.png' -format "%[pixel:p{752,500}]" info:)"
+  /usr/lib/plasma-login-greeter ${GREETER_ARGS:-} >&2 &
+  sleep 6; /lab/bin/fakeinput move 752 500 click >&2; sleep 3
   echo "  wallpaper file opened: $(grep -vE "ENOENT|O_DIRECTORY" /tmp/wp.strace | grep -oE "\"[^\"]*/(wallpapers|backgrounds)/[^\"]*\.(png|jpg|jxl)\"" | sort -u | tr "\n" " ")"
   spectacle -b -n -f -o '$O/$C.png' >&2; sleep 2; ls -la '$O/$C.png'
   true'

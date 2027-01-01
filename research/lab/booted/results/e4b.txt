@@ -1,0 +1,5 @@
+
+######## fresh
+new home
+logged in after about 1 s
+Failed to start transient service unit: Unit fake-login.service was already loaded or has a fragment file.

@@ -1,0 +1,33 @@
+== stock
+location=bottom height=46 floating=true floatingApplets=undefined lengthMode=fill alignment=center opacity=adaptive hiding=none min=1920 max=1920 offset=0
+[PlasmaViews][Panel 2] floating=1 [PlasmaViews][Panel 2][Defaults] thickness=46 [Updates] ... 
+== set every property of the plan on the existing panel
+location=bottom height=40 floating=false floatingApplets=undefined lengthMode=custom alignment=left opacity=opaque hiding=none min=900 max=900 offset=0
+[PlasmaViews][Panel 2] floating=1 [PlasmaViews][Panel 2][Defaults] thickness=46 [Updates] ... 
+location=bottom height=52 floating=true floatingApplets=undefined lengthMode=fit alignment=center opacity=translucent hiding=dodgewindows min=900 max=900 offset=0
+[PlasmaViews][Panel 2] floating=1 [PlasmaViews][Panel 2][Defaults] thickness=46 [Updates] ... 
+location=bottom height=52 floating=true floatingApplets=undefined lengthMode=fit alignment=center opacity=translucent hiding=autohide min=900 max=900 offset=0
+location=bottom height=52 floating=true floatingApplets=undefined lengthMode=fit alignment=center opacity=translucent hiding=none min=900 max=900 offset=0
+location=bottom height=52 floating=true floatingApplets=undefined lengthMode=fill alignment=center opacity=adaptive hiding=none min=900 max=900 offset=0
+[PlasmaViews][Panel 2] floating=1 [PlasmaViews][Panel 2][Defaults] thickness=46 [Updates] ... 
+== floatingApplets
+in p: false, typeof: undefined
+after =true: true typeof boolean
+location=bottom height=52 floating=true floatingApplets=true lengthMode=fill alignment=center opacity=adaptive hiding=none min=900 max=900 offset=0
+script went on
+[PlasmaViews][Panel 2] floating=1 [PlasmaViews][Panel 2][Defaults] thickness=46 [Updates] ... 
+strict mode: true
+   read back in a new script: undefined
+   writing the key by hand:
+[PlasmaViews][Panel 2] floating=1 floatingApplets=1 [PlasmaViews][Panel 2][Defaults] thickness=46 [Updates] ... 
+== --resetLayout with the theme's layout script
+panels=1 location=bottom height=46 floating=true floatingApplets=undefined lengthMode=fill alignment=center opacity=translucent hiding=none min=1920 max=1920 offset=0 [kickoff,icontasks,marginsseparator,systemtray,digitalclock]
+[PlasmaViews][Panel 18] floating=1 panelLengthMode=0 [PlasmaViews][Panel 18][Defaults] thickness=46 [Updates] ... 
+== other scripting calls
+gridUnit=18 screen=1920x1200 count=1 applicationExists=true immut=mutable ver=6.6.7
+Error: org.freedesktop.DBus.Error.Failed
+Error: SyntaxError: Expected token `,' at line 1
+Backtrace:
+@:1
+== a layout script that sets floatingApplets (theme layout file edited)
+location=bottom height=46 floating=true floatingApplets=undefined lengthMode=fill alignment=center opacity=translucent hiding=none min=1920 max=1920 offset=0 [kickoff,icontasks,marginsseparator,systemtray,digitalclock,showdesktop]

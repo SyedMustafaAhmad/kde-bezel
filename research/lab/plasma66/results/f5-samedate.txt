@@ -1,0 +1,15 @@
+  start                                                      NEW    on screen=FF0000 file=FF0000
+15:46:24 plasma_theme_f66-dark.kcache 16875624;
+== new content, file date unchanged
+  re-apply the Global Theme                                  stale  on screen=FF0000 file=11F240
+  switch away and back                                       NEW    on screen=11F240 file=11F240
+  restart plasmashell                                        NEW    on screen=11F240 file=11F240
+15:46:51 ksvg-elements 24422;15:46:43 plasma_theme_f66-dark.kcache 16875624;
+  touch plasmarc + restart                                   NEW    on screen=11F240 file=11F240
+  (again) restart plasmashell                                NEW    on screen=22E540 file=22E540
+  touch metadata.json + restart                              NEW    on screen=22E540 file=22E540
+  new Version in metadata.json + restart                     NEW    on screen=33D840 file=33D840
+  delete cache files + switch away/back                      NEW    on screen=44CB40 file=44CB40
+  delete cache files + restart                               NEW    on screen=44CB40 file=44CB40
+  touch the SVG + re-apply the Global Theme                  NEW    on screen=55BE40 file=55BE40
+15:47:54 plasma_theme_f66-dark.kcache 16875624;

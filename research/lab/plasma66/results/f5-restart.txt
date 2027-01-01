@@ -1,0 +1,10 @@
+  start                                                      NEW    on screen=FF0000 file=FF0000
+15:48:15 ksvg-elements 21962;15:48:10 plasma_theme_f66-dark.kcache 16875624;
+  all files dated 2026-06-01, restarted, 12 s for the cache to fill NEW    on screen=FF0000 file=FF0000
+15:48:25 ksvg-elements 21956;15:48:19 plasma_theme_f66-dark.kcache 16875624;
+  same date, new content, restart 1                          NEW    on screen=11F240 file=11F240
+15:48:50 ksvg-elements 21956;15:48:42 plasma_theme_f66-dark.kcache 16875624;
+  same date, new content, restart 2                          NEW    on screen=22E540 file=22E540
+15:49:07 ksvg-elements 21956;15:49:01 plasma_theme_f66-dark.kcache 16875624;
+  same date, new content, restart 3                          NEW    on screen=33D840 file=33D840
+15:49:25 ksvg-elements 21956;15:49:20 plasma_theme_f66-dark.kcache 16875624;

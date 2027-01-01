@@ -1,0 +1,16 @@
+plasmashell started with dark active, value F66Wall               | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[] style=f66-dark
+value wallpapers/F66Wall, plasmashell restarted                   | wallpaper=800080(F66Wall dark) panel=FF0000 | Image=""  file:[] style=f66-dark
+live: light                                                       | wallpaper=FFFF00(F66Wall light) panel=0000FF | Image=""  file:[] style=f66-light
+live: Breeze                                                      | wallpaper=FFFF00(F66Wall light) panel=F2F2CC | Image=""  file:[] style=default
+  candidate A (want: Next)                                        | wallpaper=FFFF00(F66Wall light) panel=F2F2CC | Image=""  file:[] style=default
+  candidate C (want: Next)                                        | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[19:Image= ] style=default
+  candidate D (want: Next)                                        | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[19:Image= ] style=default
+  candidate E (want: Next)                                        | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[19:Image= ] style=default
+  candidate F (want: Next)                                        | wallpaper=1E3D31(something else: Next or none) panel=E2E7F0 | Image=""  file:[19:Image= ] style=default
+live: dark (no Image key except what D left)                      | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+  candidate A (want: F66Wall dark)                                | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+  candidate F (want: F66Wall dark)                                | wallpaper=292256(something else: Next or none) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+  candidate C (want: F66Wall dark)                                | wallpaper=800080(F66Wall dark) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+  candidate E (want: F66Wall dark)                                | wallpaper=800080(F66Wall dark) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+  candidate D (want: F66Wall dark)                                | wallpaper=800080(F66Wall dark) panel=FF0000 | Image=""  file:[19:Image= ] style=f66-dark
+w2.png 1920x1200 688 colours

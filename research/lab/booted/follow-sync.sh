@@ -49,7 +49,7 @@ panels_off() {
     done
 }
 while :; do
-    id=$(cat "$PKG" 2>/dev/null); dirty=
+    id=$(cat "$PKG" 2>/dev/null); dirty=; [ "${1:-}" = off ] && id=off-requested      # "sync off": revert the extras whatever the theme is
     case $id in
     org.example.booted.*)
         extra_on anim kdeglobals AnimationDurationFactor 0.5 KDE
@@ -67,7 +67,7 @@ while :; do
         busctl --user emit /KGlobalSettings org.kde.KGlobalSettings notifyChange ii 3 0
         busctl --user emit /KWin org.kde.KWin reloadConfig
     fi
-    [ "$(cat "$PKG" 2>/dev/null)" = "$id" ] && break      # the theme changed while we worked: go round again
+    [ "${1:-}" = off ] || [ "$(cat "$PKG" 2>/dev/null)" = "$id" ] && break      # the theme changed while we worked: go round again
     log "id changed while working"
 done
 log "done id=$id"

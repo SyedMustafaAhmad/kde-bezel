@@ -58,3 +58,39 @@ def style(d, id_, files, r=12, s=2, wallpaper=None, extra=None, line="Highlight"
     for f in files:
         put(d, f, background(r, s, line=line, lo=lo, **GEN[f])); put(d, "solid/" + f, background(r, s, opacity=1, line=line, lo=lo, **GEN[f]))
     for name, text in (extra or {}).items(): put(d, name, text)
+
+# ---------------------------------------------------------------- single widget files (all crude, all R=8)
+def grid(items, step=90, cols=8):                # items: (prefix, kwargs) laid out on a grid, each a nine-patch
+    o = []
+    for n, (p, k) in enumerate(items): o.append(frame(p, 30 + (n % cols) * step, 30 + (n // cols) * step, **k))
+    return svg("".join(o) + '<rect id="hint-tile-center" x="0" y="0" width="4" height="4"/>', cols*step+40, (len(items)//cols+1)*step+40)
+def el(name, x, y, w, h, c, o=1, r=0): return f'<rect id="{name}" x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" class="ColorScheme-{c}" style="fill:currentColor;fill-opacity:{o}"/>'
+def singles(r=8):
+    H = dict(r=r, s=2, fill="Highlight", line="Highlight", lo=1); q = {}
+    st = {"normal": dict(r=r, s=0, fill="Text", fo=.10), "hover": dict(H, fo=.30), "focus": dict(H, fo=.45), "minimized": dict(r=r, s=0, fill="Text", fo=.03), "attention": dict(r=r, s=2, fill="Text", fo=.5), "progress": dict(H, fo=.6, s=0)}
+    it = []
+    for d in ("", "north-", "south-", "west-", "east-"): it += [(f"{d}{k}-", dict(v)) for k, v in st.items()]
+    it[0] = ("normal-", dict(st["normal"], margin=4)); q["widgets/tasks"] = grid(it)
+    q["widgets/viewitem"] = grid([("normal-", dict(r=r, s=0, fo=0.001, margin=4)), ("hover-", dict(H, fo=.15, margin=4)), ("selected-", dict(H, fo=.45, margin=4)), ("selected+hover-", dict(H, fo=.6, margin=4))])
+    B = dict(r=r, s=2, fill="ButtonBackground", fo=1, line="Text", lo=.5); m = (6, 6, 6, 6)
+    q["widgets/button"] = grid([("normal-", dict(B, margin=m)), ("hover-", dict(B, line="Highlight", lo=1, fo=0, margin=m)), ("focus-", dict(B, line="Highlight", lo=1, fo=0, margin=m)), ("pressed-", dict(H, fo=.6, margin=m)), ("shadow-", dict(r=r, s=0, fill="Text", fo=.001, margin=0)),
+        ("toolbutton-hover-", dict(H, fo=.25, margin=m)), ("toolbutton-focus-", dict(H, fo=0, margin=m)), ("toolbutton-pressed-", dict(H, fo=.6, margin=m))])
+    q["widgets/lineedit"] = grid([("base-", dict(r=r, s=2, fill="ViewBackground", fo=1, line="Text", lo=.5, margin=6)), ("hover-", dict(H, fo=0, margin=0)), ("focus-", dict(H, fo=0, margin=0)), ("focusframe-", dict(H, fo=0, margin=2))])
+    q["widgets/plasmoidheading"] = grid([("header-", dict(r=12, s=0, fill="Highlight", fo=.25)), ("footer-", dict(r=12, s=0, fill="Highlight", fo=.25))]).replace("</svg>", margins("", 200, 30, 4, 4, 4, 4) + "</svg>")
+    q["widgets/line"] = svg(el("horizontal-line", 10, 10, 30, 2, "Highlight") + el("vertical-line", 50, 10, 2, 30, "Highlight"))
+    s = dict(r=3, s=0)
+    q["widgets/scrollbar"] = grid([("background-vertical-", dict(s, fill="Text", fo=.1)), ("background-horizontal-", dict(s, fill="Text", fo=.1)), ("slider-", dict(s, fill="Highlight", fo=.8)), ("mouseover-slider-", dict(s, fill="Highlight", fo=1))]).replace("</svg>", '<rect id="hint-scrollbar-size" x="0" y="0" width="10" height="10"/></svg>')
+    q["widgets/listitem"] = grid([("normal-", dict(r=r, s=0, fill="Text", fo=.06, margin=6)), ("hover-", dict(H, fo=.2)), ("pressed-", dict(H, fo=.5, margin=6)), ("section-", dict(H, fo=.3, margin=6))]).replace("</svg>", el("separator", 0, 10, 20, 2, "Highlight") + "</svg>")
+    q["widgets/tabbar"] = grid([(f"{d}-active-tab-", dict(H, fo=.35, margin=4)) for d in ("north", "south", "west", "east")])
+    g = dict(r=3, s=0)
+    def knob(n, x, c): return f'<circle id="{n}" cx="{x}" cy="160" r="9" class="ColorScheme-{c}" style="fill:currentColor"/>'
+    q["widgets/slider"] = grid([("groove-", dict(g, fill="Text", fo=.3)), ("groove-highlight-", dict(g, fill="Highlight", fo=1))]).replace("</svg>", "".join(knob(f"{o}-slider-{k}", 20 + 24*(4*a+b), c) for a, o in enumerate(("horizontal", "vertical")) for b, (k, c) in enumerate((("handle", "Text"), ("hover", "Highlight"), ("focus", "Highlight")))) + '<rect id="hint-handle-size" x="0" y="0" width="18" height="18"/></svg>')
+    q["widgets/bar_meter_horizontal"] = grid([("bar-inactive-", dict(r=4, s=0, fill="Text", fo=.3)), ("bar-active-", dict(r=4, s=0, fill="Highlight", fo=1))]).replace("</svg>", '<rect id="hint-bar-size" x="0" y="0" width="10" height="10"/></svg>')
+    return q
+def write_singles(d, names=None):
+    for n, t in singles().items():
+        if not names or n in names: put(d, n, t)
+if __name__ == "__main__":
+    import sys
+    # stylegen.py STYLEDIR [file ...]   add single widget files to an existing style directory ("all" = every one)
+    write_singles(sys.argv[1], None if sys.argv[2:] in ([], ["all"]) else sys.argv[2:])
