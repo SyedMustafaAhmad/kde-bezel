@@ -6,4 +6,6 @@ Status: IN PROGRESS. Work folder: `research/lab/visual/`. Scratch copy of the ri
 
 ## Verdicts
 
-(none yet)
+| id | question | answer | evidence |
+|---|---|---|---|
+| D1 | Can kwin_wayland --virtual composite on a kernel without DRM and udmabuf? | YES, route 1 (LD_PRELOAD shim `fake-udmabuf.c`) works, OpenGL ES via llvmpipe, blur included; Spectacle background screenshots take about 1 s. kwin_wayland's cap_sys_nice file capability must be removed first, or the preload is ignored | first.png |

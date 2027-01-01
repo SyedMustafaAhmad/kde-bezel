@@ -1,0 +1,18 @@
+limits: StartLimitIntervalUSec=0 StartLimitBurst=5 StartLimitIntervalUSec=0 StartLimitBurst=5 TriggerLimitIntervalUSec=2s TriggerLimitBurst=200
+== 1. burst
+10 real theme changes in 2204 ms: activations=3; extras match (org.kde.breeze.desktop); Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+-- one more ordinary theme change afterwards:
+extras match (org.example.booted.dark); Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+     15 Failed to start Test follower: match the extras to the active Global Theme.
+     15 bootedtest-follow.path: Failed with result 'unit-start-limit-hit'.
+     15 bootedtest-follow.service: Failed with result 'start-limit-hit'.
+     15 bootedtest-follow.service: Start request repeated too quickly.
+-- recovery by hand:
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+== 2. fast rewrites
+20 bare rewrites of the file, 0.3 s apart: activations=20; extras match (org.kde.breeze.desktop); Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+100 bare rewrites of the file, 0.02 s apart: activations=13; extras match (org.kde.breeze.desktop); Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+     16 bootedtest-follow.path: Failed with result 'unit-start-limit-hit'.
+     16 bootedtest-follow.service: Failed with result 'start-limit-hit'.
+     16 bootedtest-follow.service: Start request repeated too quickly.
+== 3. lost events: change the id at a random moment around the end of a sync run, 60 rounds

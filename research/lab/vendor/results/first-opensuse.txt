@@ -1,0 +1,110 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+XDG_CONFIG_DIRS=/lab/homes/opensuse/.config/kdedefaults:/etc/xdg
+panel loc=bottom h=46 floating=false len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+desktop screen=0 type=org.kde.plasma.folder plugin=org.kde.image Image=<unset>
+gridUnit=18
+=== ~/.config/kdeglobals
+[General]
+ColorSchemeHash=8cd8f7664300c9b5a7a7f59a5fc1a83d4fe62ab3
+[KDE]
+contrast=4
+frameContrast=0.2
+[WM]
+activeBackground=71,80,87
+activeBlend=252,252,252
+activeForeground=252,252,252
+inactiveBackground=239,240,241
+inactiveBlend=75,71,67
+inactiveForeground=189,195,199
+(+ 8 [Colors:*]/[ColorEffects:*] groups)
+=== ~/.config/kwinrc
+[Desktops]
+Id_1=f494833a-fe9f-4224-9dc0-c06f5400aaf8
+Id_2=94b2ebcb-56f9-43d7-858e-91fd7551ab4c
+Rows=2
+[Tiling][94b2ebcb-56f9-43d7-858e-91fd7551ab4c][e963bb72-c449-4849-96c7-81d41b502fea]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+[Tiling][f494833a-fe9f-4224-9dc0-c06f5400aaf8][e963bb72-c449-4849-96c7-81d41b502fea]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+[Xwayland]
+Scale=1
+=== ~/.config/plasmashellrc
+[PlasmaViews][Panel 2]
+floating=0
+shell=org.kde.plasma.desktop
+[PlasmaViews][Panel 2][Defaults]
+thickness=46
+=== ~/.config/plasma-org.kde.plasma.desktop-appletsrc
+[Containments][1] formfactor=0
+[Containments][1] lastScreen=0
+[Containments][1] location=0
+[Containments][1] plugin=org.kde.plasma.folder
+[Containments][1] wallpaperplugin=org.kde.image
+[Containments][2] formfactor=2
+[Containments][2] lastScreen=0
+[Containments][2] location=4
+[Containments][2] plugin=org.kde.panel
+[Containments][2] wallpaperplugin=org.kde.image
+[Containments][2][Applets][16] plugin=org.kde.plasma.digitalclock
+[Containments][2][Applets][17] plugin=org.kde.plasma.showdesktop
+[Containments][2][Applets][3] plugin=org.kde.plasma.kickoff
+[Containments][2][Applets][3][Configuration][General] icon=start-here-branding
+[Containments][2][Applets][4] plugin=org.kde.plasma.pager
+[Containments][2][Applets][5] plugin=org.kde.plasma.icontasks
+[Containments][2][Applets][5][Configuration][General] launchers=applications:systemsettings.desktop,applications:org.kde.discover.desktop
+[Containments][2][Applets][6] plugin=org.kde.plasma.marginsseparator
+[Containments][2][Applets][7] formfactor=0
+[Containments][2][Applets][7] lastScreen=0
+[Containments][2][Applets][7] location=0
+[Containments][2][Applets][7] plugin=org.kde.plasma.systemtray
+[Containments][2][Applets][7] wallpaperplugin=org.kde.image
+[Containments][2][Applets][7][Applets][10] plugin=org.kde.plasma.dwellclicker
+[Containments][2][Applets][7][Applets][13] plugin=org.kde.kscreen
+[Containments][2][Applets][7][General] extraItems=org.kde.plasma.battery,org.kde.plasma.keyboardlayout,org.kde.plasma.clipboard,org.kde.plasma.dwellclicker,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.kscreen,org.kde.plasma.notifications,org.kde.plasma.cameraindicator,org.kde.plasma.brightness,org.kde.plasma.mediacontroller
+[Containments][2][General] AppletOrder=3;4;5;6;7;16;17
+=== ~/.config/gtk-3.0/settings.ini
+[Settings]
+gtk-application-prefer-dark-theme=false
+gtk-button-images=true
+gtk-cursor-blink=true
+gtk-cursor-blink-time=1000
+gtk-cursor-theme-name=breeze_cursors
+gtk-cursor-theme-size=24
+gtk-decoration-layout=icon:minimize,maximize,close
+gtk-enable-animations=true
+gtk-font-name=Noto Sans,  10
+gtk-icon-theme-name=breeze
+gtk-menu-images=true
+gtk-modules=colorreload-gtk-module
+gtk-primary-button-warps-slider=true
+gtk-sound-theme-name=ocean
+gtk-theme-name=Breeze
+gtk-toolbar-style=3
+gtk-xft-dpi=98304
+=== kdedefaults
+--- kdedefaults/kcminputrc
+[Mouse]
+cursorTheme=breeze_cursors
+
+--- kdedefaults/kdeglobals
+[General]
+ColorScheme=BreezeClassic
+[Icons]
+Theme=breeze
+[KDE]
+widgetStyle=Breeze
+
+--- kdedefaults/ksplashrc
+[KSplash]
+Engine=KSplashQML
+Theme=org.openSUSE.desktop
+
+--- kdedefaults/package
+org.openSUSE.desktop
+
+--- kdedefaults/plasmarc
+[Theme]
+name=openSUSE
+

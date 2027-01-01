@@ -18,9 +18,12 @@ rm -rf "$LOG"; mkdir -p "$HOME" "$LOG"
 [ -n "${FIXTURE:-}" ] && cp -rT "$FIXTURE" "$HOME"
 export XDG_CONFIG_HOME=$HOME/.config XDG_DATA_HOME=$HOME/.local/share XDG_CACHE_HOME=$HOME/.cache XDG_STATE_HOME=$HOME/.local/state
 mkdir -p "$XDG_CONFIG_HOME/kdedefaults" "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
-export XDG_CONFIG_DIRS=$XDG_CONFIG_HOME/kdedefaults:/etc/xdg
+# lowest layer: rig-only defaults (KWin leaves blur off by itself on software rendering; a user value still wins)
+export XDG_CONFIG_DIRS=$XDG_CONFIG_HOME/kdedefaults:/etc/xdg:/repo/visual/rigconf
 export KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 KDE_SESSION_UID=$(id -u) XDG_CURRENT_DESKTOP=KDE XDG_SESSION_TYPE=wayland XDG_MENU_PREFIX=plasma- DESKTOP_SESSION=plasma
+export SHELL=/bin/bash
 export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe QT_FORCE_STDERR_LOGGING=1
+[ "${ANIM:-0}" = 1 ] && export KWIN_EFFECTS_FORCE_ANIMATIONS=1   # fades/scales are off on software rendering
 export KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 KWIN_WAYLAND_NO_PERMISSION_CHECKS=1
 [ -n "${QUICK_BACKEND:-}" ] && export QT_QUICK_BACKEND=$QUICK_BACKEND
 export QT_LOGGING_RULES="${QT_LOGGING_RULES:-*.debug=false;qt.qpa.wayland.warning=false}"

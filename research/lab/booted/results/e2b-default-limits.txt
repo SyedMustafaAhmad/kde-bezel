@@ -1,0 +1,29 @@
+limits: StartLimitIntervalUSec=10s StartLimitBurst=5 StartLimitIntervalUSec=10s StartLimitBurst=5 TriggerLimitIntervalUSec=2s TriggerLimitBurst=200
+== 1. burst
+10 real theme changes in 2534 ms: activations=3; extras match (org.kde.breeze.desktop); Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+-- one more ordinary theme change afterwards:
+extras match (org.example.booted.dark); Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+-- recovery by hand:
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+== 2. fast rewrites
+20 bare rewrites of the file, 0.3 s apart: activations=5; MISMATCH (org.kde.breeze.desktop, anim='AnimationDurationFactor=0.5'); Id=bootedtest-follow.path ActiveState=failed Result=unit-start-limit-hit  Id=bootedtest-follow.service ActiveState=failed Result=start-limit-hit
+100 bare rewrites of the file, 0.02 s apart: activations=5; extras match (org.kde.breeze.desktop); Id=bootedtest-follow.path ActiveState=failed Result=unit-start-limit-hit  Id=bootedtest-follow.service ActiveState=failed Result=start-limit-hit
+      2 bootedtest-follow.path: Failed with result 'unit-start-limit-hit'.
+      2 bootedtest-follow.service: Failed with result 'start-limit-hit'.
+      2 bootedtest-follow.service: Start request repeated too quickly.
+== 3. lost events: change the id at a random moment around the end of a sync run, 60 rounds
+round 4: start limit
+round 9: start limit
+round 14: start limit
+round 20: start limit
+round 24: start limit
+round 27: start limit
+round 31: start limit
+round 34: start limit
+round 39: start limit
+round 44: start limit
+round 47: start limit
+round 50: start limit
+round 54: start limit
+round 58: start limit
+rounds that ended with the wrong extras: 7 of 60

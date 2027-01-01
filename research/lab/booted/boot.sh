@@ -3,6 +3,7 @@
 #   boot.sh start            boot it; returns when the system is running
 #   boot.sh root CMD...      run CMD as root inside
 #   boot.sh user CMD...      run CMD as user "lab" inside with the environment of the user's systemd manager
+#   boot.sh login | logout   start / end a Plasma session the way a display manager and the Log Out button do
 #   boot.sh stop             shut it down and report what is left
 # BOOT_ROOT = a private, writable copy of the Arch rig; BOOT_SHARE = scratch, visible as /lab; this folder's parent is /repo (ro).
 # Works on a host whose own init is not systemd and whose cgroup layout is v1 or hybrid.
@@ -12,8 +13,8 @@ W=${BOOT_WORK:-/tmp/claude-0/s/451550809136/scratchpad/booted}
 R=${BOOT_ROOT:-$W/root}; SHARE=${BOOT_SHARE:-$W/share}; PIDF=$W/init.pid
 REPO=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
 CG2=$(awk '$3=="cgroup2"{print $2; exit}' /proc/mounts)
-enter() { nsenter -t "$(cat "$PIDF")" --all --root --wd=/ "$@"; }
-case ${1:?start|root|user|stop} in
+enter() { nsenter -t "$(cat "$PIDF")" --all --root --wdns=/ "$@"; }
+case ${1:?start|root|user|login|logout|stop} in
 start)
   mkdir -p "$SHARE" "$CG2/bezel-booted"; export R SHARE REPO
   # own cgroup first, then a cgroup namespace: systemd sees only this subtree and cannot touch the host's cgroups
@@ -22,7 +23,6 @@ start)
     mount --make-rprivate /
     mount --bind "$R" "$R"; cd "$R"
     mount -t proc proc proc; mount --bind proc/sys proc/sys; mount -o remount,bind,ro proc/sys
-    mount --bind /dev/null proc/sysrq-trigger
     mount -t sysfs -o ro sysfs sys
     mount -t cgroup2 cgroup2 sys/fs/cgroup
     mount -t tmpfs -o mode=755 tmpfs dev
@@ -50,6 +50,16 @@ user) shift   # the user manager environment carries WAYLAND_DISPLAY, XDG_CONFIG
   enter /usr/bin/env -i PATH=/usr/bin /usr/bin/setpriv --reuid 1000 --regid 1000 --init-groups -- /bin/bash -c '
     export HOME=/home/lab USER=lab LOGNAME=lab XDG_RUNTIME_DIR=/run/user/1000 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
     set -a; eval "$(systemctl --user show-environment 2>/dev/null)"; set +a; cd "$HOME"; exec "$@"' user "$@";;
+login)   # what a display manager does: a PAM/logind session of class "user" whose program is startplasma-wayland
+  enter /usr/bin/systemd-run --quiet --collect --unit=fake-login --uid=lab -p PAMName=login -p WorkingDirectory=/home/lab \
+    -E XDG_SESSION_TYPE=wayland -E XDG_SESSION_DESKTOP=KDE -E XDG_CURRENT_DESKTOP=KDE -E DESKTOP_SESSION=plasma -E LIBGL_ALWAYS_SOFTWARE=1 \
+    ${LOGIN_ENV:-} /usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
+  for i in $(seq 1 120); do sleep 0.5; "$0" user busctl --user status org.kde.plasmashell >/dev/null 2>&1 && { echo "logged in after about $((i/2)) s"; exit 0; }; done
+  echo "no plasmashell on the bus"; exit 1;;
+logout)  # the same D-Bus call as "Log Out" without confirmation
+  "$0" user busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logout
+  for i in $(seq 1 120); do sleep 0.5; enter /usr/bin/systemctl is-active --quiet fake-login || { echo "logged out after about $((i/2)) s"; exit 0; }; done
+  echo "session still there"; exit 1;;
 stop)
   [ -s "$PIDF" ] || exit 0; p=$(cat "$PIDF")
   if [ -d "/proc/$p" ]; then enter /usr/bin/systemctl poweroff >/dev/null 2>&1 || true; for i in $(seq 1 60); do [ -d "/proc/$p" ] || break; sleep 0.5; done; fi

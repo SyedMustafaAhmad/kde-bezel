@@ -1,0 +1,114 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+XDG_CONFIG_DIRS=/lab/homes/bazzite/.config/kdedefaults:/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg
+panel loc=bottom h=46 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+desktop screen=0 type=org.kde.plasma.folder plugin=org.kde.image Image=/usr/share/wallpapers/convergence.jxl
+gridUnit=18
+=== ~/.config/kdeglobals
+[General]
+ColorSchemeHash=465905853f7b01f63a484474722a441d99e2a157
+[KDE]
+contrast=4
+frameContrast=0.2
+[WM]
+activeBackground=36,39,47
+activeBlend=255,255,255
+activeForeground=239,240,241
+inactiveBackground=36,39,44
+inactiveBlend=74,83,101
+inactiveForeground=127,140,141
+(+ 8 [Colors:*]/[ColorEffects:*] groups)
+=== ~/.config/kwinrc
+[Desktops]
+Id_1=34c13b73-e1bc-4e91-a1da-6fa957cbf21f
+Number=1
+Rows=1
+[Tiling][34c13b73-e1bc-4e91-a1da-6fa957cbf21f][66dc3da7-a03b-47e2-b191-5abd7e464a5a]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+[Xwayland]
+Scale=1
+=== ~/.config/plasmashellrc
+[PlasmaViews][Panel 2]
+floating=1
+shell=org.kde.plasma.desktop
+[PlasmaViews][Panel 2][Defaults]
+thickness=46
+=== ~/.config/plasma-org.kde.plasma.desktop-appletsrc
+[Containments][1] formfactor=0
+[Containments][1] lastScreen=0
+[Containments][1] location=0
+[Containments][1] plugin=org.kde.plasma.folder
+[Containments][1] wallpaperplugin=org.kde.image
+[Containments][1][Wallpaper][org.kde.image][General] Image=/usr/share/wallpapers/convergence.jxl
+[Containments][2] formfactor=2
+[Containments][2] lastScreen=0
+[Containments][2] location=4
+[Containments][2] plugin=org.kde.panel
+[Containments][2] wallpaperplugin=org.kde.image
+[Containments][2][Applets][16] plugin=org.kde.plasma.digitalclock
+[Containments][2][Applets][17] plugin=org.kde.plasma.showdesktop
+[Containments][2][Applets][3] plugin=org.kde.plasma.kickoff
+[Containments][2][Applets][3][Configuration][General] icon=distributor-logo-steamdeck
+[Containments][2][Applets][4] plugin=org.kde.plasma.pager
+[Containments][2][Applets][5] plugin=org.kde.plasma.icontasks
+[Containments][2][Applets][5][Configuration][General] launchers=applications:steam.desktop,applications:net.lutris.Lutris.desktop,applications:org.kde.konsole.desktop,applications:io.github.kolunmi.Bazaar.desktop,applications:io.github.ublue_os.yafti_gtk.desktop
+[Containments][2][Applets][6] plugin=org.kde.plasma.marginsseparator
+[Containments][2][Applets][7] formfactor=0
+[Containments][2][Applets][7] lastScreen=0
+[Containments][2][Applets][7] location=0
+[Containments][2][Applets][7] plugin=org.kde.plasma.systemtray
+[Containments][2][Applets][7] wallpaperplugin=org.kde.image
+[Containments][2][Applets][7][Applets][10] plugin=org.kde.plasma.dwellclicker
+[Containments][2][Applets][7][Applets][13] plugin=org.kde.kscreen
+[Containments][2][Applets][7][General] extraItems=org.kde.plasma.battery,org.kde.plasma.keyboardlayout,org.kde.plasma.clipboard,org.kde.plasma.dwellclicker,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.kscreen,org.kde.plasma.notifications,org.kde.plasma.cameraindicator,org.kde.plasma.brightness,org.kde.plasma.mediacontroller
+[Containments][2][General] AppletOrder=3;4;5;6;7;16;17
+=== ~/.config/gtk-3.0/settings.ini
+[Settings]
+gtk-application-prefer-dark-theme=true
+gtk-button-images=true
+gtk-cursor-blink=true
+gtk-cursor-blink-time=1000
+gtk-cursor-theme-name=breeze_cursors
+gtk-cursor-theme-size=24
+gtk-decoration-layout=icon:minimize,maximize,close
+gtk-enable-animations=true
+gtk-font-name=Noto Sans,  10
+gtk-icon-theme-name=breeze-dark
+gtk-menu-images=true
+gtk-modules=colorreload-gtk-module
+gtk-primary-button-warps-slider=true
+gtk-sound-theme-name=ocean
+gtk-theme-name=Breeze
+gtk-toolbar-style=3
+gtk-xft-dpi=98304
+=== kdedefaults
+--- kdedefaults/kcminputrc
+[Mouse]
+cursorTheme=breeze_cursors
+
+--- kdedefaults/kdeglobals
+[General]
+ColorScheme=Vapor
+[Icons]
+Theme=breeze-dark
+[KDE]
+widgetStyle=Breeze
+
+--- kdedefaults/ksplashrc
+[KSplash]
+Engine=KSplashQML
+Theme=com.valve.vapor.desktop
+
+--- kdedefaults/kwinrc
+[org.kde.kdecoration2]
+NoPlugin=false
+library=org.kde.breeze
+theme=Breeze
+
+--- kdedefaults/package
+com.valve.vapor.desktop
+
+--- kdedefaults/plasmarc
+[Theme]
+name=Vapor
+

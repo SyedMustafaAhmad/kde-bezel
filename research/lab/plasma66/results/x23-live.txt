@@ -1,0 +1,84 @@
+clock: 2027-01-01 15:31:44 UTC
+auto-switcher module loaded: 1
+
+===== run 3: writes of kdedefaults/package (static mode)
+start                                                     | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package= | kdedefaults ColorScheme=
+apply dark (first time)                                   | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       1 kdedefaults/kdeglobals CREATE
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       1 kdedefaults/package CREATE
+        inotify:       1 kdedefaults/package MODIFY
+        inotify:       2 kdeglobals MOVED_TO
+apply dark again (same theme)                             | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       3 kdeglobals MOVED_TO
+apply light (different theme)                             | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+apply light --resetLayout                                 | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       3 kdeglobals MOVED_TO
+plasma-apply-colorscheme BreezeDark (not a theme change)  | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdeglobals MOVED_TO
+apply dark --keep-auto                                    | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+
+===== run 2A: automatic mode switched on with the two Default keys NOT set (schedule says: day)
+AutomaticLookAndFeel=true --notify                        | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.kde.breeze.desktop | kdedefaults ColorScheme=BreezeLight
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       5 kdeglobals MOVED_TO
+  knighttimed running: 1
+schedule changed to: night                                | LookAndFeelPackage=org.kde.breezedark.desktop DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.kde.breezedark.desktop | kdedefaults ColorScheme=BreezeDark
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+schedule changed to: day                                  | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.kde.breeze.desktop | kdedefaults ColorScheme=BreezeLight
+        inotify:       1 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       1 kdeglobals MOVED_TO
+
+===== run 2B: register the Bezel pair while automatic mode is on (schedule says: day)
+DefaultLightLookAndFeel=light --notify                    | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       5 kdeglobals MOVED_TO
+DefaultDarkLookAndFeel=dark --notify                      | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdeglobals MOVED_TO
+schedule changed to: night                                | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       3 kdeglobals MOVED_TO
+schedule changed to: day                                  | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       2 kdeglobals MOVED_TO
+manual: -a dark --keep-auto during the day                | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+schedule changed to: night (already dark)                 | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       3 kdedefaults/kdeglobals MOVED_TO
+        inotify:       2 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       4 kdedefaults/package MODIFY
+        inotify:       6 kdeglobals MOVED_TO
+schedule changed to: day                                  | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       2 kdeglobals MOVED_TO

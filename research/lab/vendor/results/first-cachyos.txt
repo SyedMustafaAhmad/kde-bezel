@@ -1,0 +1,121 @@
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+XDG_CONFIG_DIRS=/lab/homes/cachyos/.config/kdedefaults:/etc/xdg:/usr/share/cachyos-kde-settings/xdg
+panel loc=bottom h=40 floating=true len=fill hiding=none opacity=adaptive widgets=kickoff,pager,icontasks,marginsseparator,systemtray,digitalclock,showdesktop
+desktop screen=0 type=org.kde.plasma.folder plugin=org.kde.image Image=<unset>
+gridUnit=18
+=== ~/.config/kdeglobals
+[General]
+ColorSchemeHash=27363f5706202c1c8261fbda7381ddaab8ad48f3
+[KDE]
+contrast=4
+frameContrast=0.2
+[WM]
+activeBackground=39,44,49
+activeBlend=252,252,252
+activeForeground=252,252,252
+inactiveBackground=32,36,40
+inactiveBlend=161,169,177
+inactiveForeground=161,169,177
+(+ 10 [Colors:*]/[ColorEffects:*] groups)
+=== ~/.config/kwinrc
+[Desktops]
+Id_1=53f799cd-e779-4b8f-9438-5ea3a0852831
+Number=1
+Rows=1
+[Tiling][53f799cd-e779-4b8f-9438-5ea3a0852831][2e705c68-4d57-413e-a4a4-bede9de2122d]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+[Xwayland]
+Scale=1
+=== ~/.config/ksplashrc
+[KSplash]
+Engine=none
+Theme=None
+=== ~/.config/plasmashellrc
+[PlasmaViews][Panel 2]
+floating=1
+shell=org.kde.plasma.desktop
+[PlasmaViews][Panel 2][Defaults]
+thickness=40
+=== ~/.config/plasma-org.kde.plasma.desktop-appletsrc
+[Containments][1] formfactor=0
+[Containments][1] lastScreen=0
+[Containments][1] location=0
+[Containments][1] plugin=org.kde.plasma.folder
+[Containments][1] wallpaperplugin=org.kde.image
+[Containments][2] formfactor=2
+[Containments][2] lastScreen=0
+[Containments][2] location=4
+[Containments][2] plugin=org.kde.panel
+[Containments][2] wallpaperplugin=org.kde.image
+[Containments][2][Applets][16] plugin=org.kde.plasma.digitalclock
+[Containments][2][Applets][17] plugin=org.kde.plasma.showdesktop
+[Containments][2][Applets][3] plugin=org.kde.plasma.kickoff
+[Containments][2][Applets][3][Configuration][General] icon=/usr/share/icons/cachyos.svg
+[Containments][2][Applets][4] plugin=org.kde.plasma.pager
+[Containments][2][Applets][5] plugin=org.kde.plasma.icontasks
+[Containments][2][Applets][5][Configuration][General] launchers=applications:systemsettings.desktop
+[Containments][2][Applets][6] plugin=org.kde.plasma.marginsseparator
+[Containments][2][Applets][7] formfactor=0
+[Containments][2][Applets][7] lastScreen=0
+[Containments][2][Applets][7] location=0
+[Containments][2][Applets][7] plugin=org.kde.plasma.systemtray
+[Containments][2][Applets][7] wallpaperplugin=org.kde.image
+[Containments][2][Applets][7][Applets][10] plugin=org.kde.plasma.dwellclicker
+[Containments][2][Applets][7][Applets][13] plugin=org.kde.kscreen
+[Containments][2][Applets][7][General] extraItems=org.kde.plasma.battery,org.kde.plasma.keyboardlayout,org.kde.plasma.clipboard,org.kde.plasma.dwellclicker,org.kde.plasma.manage-inputmethod,org.kde.plasma.devicenotifier,org.kde.kscreen,org.kde.plasma.notifications,org.kde.plasma.cameraindicator,org.kde.plasma.brightness,org.kde.plasma.mediacontroller
+[Containments][2][General] AppletOrder=3;4;5;6;7;16;17
+=== ~/.config/gtk-3.0/settings.ini
+[Settings]
+gtk-application-prefer-dark-theme=true
+gtk-button-images=true
+gtk-cursor-blink=true
+gtk-cursor-blink-time=1000
+gtk-cursor-theme-name=capitaine-cursors
+gtk-cursor-theme-size=24
+gtk-decoration-layout=icon:minimize,maximize,close
+gtk-enable-animations=true
+gtk-font-name=Noto Sans,  10
+gtk-icon-theme-name=breeze-dark
+gtk-menu-images=true
+gtk-modules=colorreload-gtk-module
+gtk-primary-button-warps-slider=true
+gtk-sound-theme-name=ocean
+gtk-theme-name=Breeze
+gtk-toolbar-style=3
+gtk-xft-dpi=98304
+=== kdedefaults
+--- kdedefaults/kcminputrc
+[Mouse]
+cursorTheme=capitaine-cursors
+
+--- kdedefaults/kdeglobals
+[General]
+ColorScheme=BreezeDark
+[Icons]
+Theme=breeze-dark
+[KDE]
+widgetStyle=Breeze
+
+--- kdedefaults/ksplashrc
+[KSplash]
+Engine=KSplashQML
+Theme=org.cachyos.desktop
+
+--- kdedefaults/kwinrc
+[TabBox]
+LayoutName=thumbnail_grid
+[Windows]
+Placement=Centered
+[org.kde.kdecoration2]
+NoPlugin=false
+library=org.kde.breeze
+theme=Breeze
+
+--- kdedefaults/package
+org.cachyos.desktop
+
+--- kdedefaults/plasmarc
+[Theme]
+name=default
+
