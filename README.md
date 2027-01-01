@@ -26,6 +26,23 @@ Needs KDE Plasma 6.6 or newer. No curl? Use `wget -qO- URL | sh` with the same a
 ![Bezel Dark](docs/img/dark.webp)
 ![Bezel Light](docs/img/light.webp)
 
+## What you get
+
+| Part | What Bezel does |
+|---|---|
+| **Colours** | A dark and a light scheme in seven colours each, for apps, title bars, tinted folders and GTK apps. Text contrast is checked in all 14 |
+| **Panel and popups** | Redrawn: framed panel, launcher, calendar, notifications and tooltips, task buttons with a coloured bar, list highlights, popup headers |
+| **Wallpaper** | Original vector drawing in dark and light, composed for eight screen shapes. Also on the lock screen |
+| **Splash screen** | Its own animated start-up screen, dark and light |
+| **Terminal and editor** | Matching Konsole colours and profiles, and Kate themes, that switch with dark and light |
+| **Launcher button** | The Bezel mark |
+| **Behaviour** | Animations 25 % shorter, a clearer close button, and Plasma's dark mode switch and night schedule move between the two variants |
+| **Panel layout** | Optional: a floating bar with centred apps, which keeps your pinned ones |
+| **One command** | Swaps the colour everywhere at once, and puts your old look back when you uninstall |
+
+**Not included:** fonts, an icon pack, a cursor, or new shapes for buttons and windows. Those stay Plasma's own (Breeze),
+which keeps Bezel sharp at Framework's display scales and working after Plasma updates.
+
 ## Swap the bezel
 
 ```bash
@@ -47,15 +64,13 @@ bezel layout on
 `bezel layout off` brings your panels back exactly as they were. Avoid the "Desktop and window layout" box in System
 Settings: Plasma then deletes your panels without a copy.
 
-## What changes, and what does not
+## How far it reaches
 
 | | |
 |---|---|
-| Follows Bezel fully | KDE and Qt apps, panel and popups, title bars, wallpaper, lock screen background¹, splash, Konsole, Kate, GTK 3 and 4 apps |
+| Follows Bezel fully | KDE and Qt apps, the Plasma desktop, Konsole, Kate, GTK 3 and 4 apps |
 | Follows dark/light and accent only | libadwaita (GNOME) apps, Flatpak GTK apps |
-| Not touched | fonts, icons beyond Breeze's tinted folders, display scale, shortcuts, touchpad, power settings, login screen, boot logo |
-
-¹ If you never chose a lock screen picture yourself.
+| Not touched | display scale, shortcuts, touchpad, power settings, login screen, boot logo |
 
 **Your own choices win.** If you picked your own wallpaper, accent colour, launcher icon, Konsole profile or animation
 speed, Bezel leaves it alone and tells you. `bezel full` replaces wallpaper, launcher icon and accent as well.
