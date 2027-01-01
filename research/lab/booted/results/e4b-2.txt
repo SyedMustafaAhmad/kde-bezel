@@ -85,3 +85,55 @@ differences: 53
 ######## later-scheme
 new home
 logged in after about 0 s
+recorded 107 keys, theme org.kde.breezedark.desktop
+/home/user/kde-bezel/research/lab/booted/boot.sh: line 18:  1612 Aborted                 nsenter -t "$(cat "$PIDF")" --all --root --wdns=/ "$@"
+-- later change by the user: colour scheme BreezeDark
+/home/user/kde-bezel/research/lab/booted/boot.sh: line 18:  1651 Aborted                 nsenter -t "$(cat "$PIDF")" --all --root --wdns=/ "$@"
+kdedefaults identical
+undone to org.kde.breezedark.desktop; kept 0 later choices
+== after the undo, same session
+DIFFERS     config/dconf/user
+DIFFERS     config/gtk-3.0/assets/close-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/close-hover.svg
+DIFFERS     config/gtk-3.0/assets/close-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximize-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximize-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/maximized-hover.svg
+DIFFERS     config/gtk-3.0/assets/maximized-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-active.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-backdrop-normal.svg
+DIFFERS     config/gtk-3.0/assets/minimize-hover.svg
+DIFFERS     config/gtk-3.0/assets/minimize-normal.svg
+DIFFERS     config/gtk-3.0/colors.css
+KEY config/gtk-3.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/gtk-3.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-3.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze-dark
+DIFFERS     config/gtk-4.0/colors.css
+KEY config/gtk-4.0/settings.ini [Settings] gtk-application-prefer-dark-theme: false -> true
+KEY config/gtk-4.0/settings.ini [Settings] gtk-cursor-theme-name: Breeze_Light -> breeze_cursors
+KEY config/gtk-4.0/settings.ini [Settings] gtk-icon-theme-name: stubicons -> breeze-dark
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
+DIFFERS     config/xsettingsd/xsettingsd.conf
+differences: 56
+   (of these 21 are the installed files)
+== after one more login
+KEY config/plasmashellrc [PlasmaViews][Panel 18][Defaults] thickness: None -> 30
+differences: 22
+
+######## no-session
+new home
+logged in after about 1 s
+recorded 107 keys, theme org.kde.breezedark.desktop

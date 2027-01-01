@@ -68,7 +68,7 @@ All use one bottom panel, full width, adaptive opacity, with kickoff, pager, ico
 | Bazzite | none of its own: Breeze's is used; launchers come from the shell update script `bazzite-pins.js` | 46 | yes | icon, launchers, tray scaling |
 | CachyOS | own script, `2*round(gridUnit*2.2/2)` | 40 | yes | icon, launchers |
 | openSUSE | own template | 46 | **no** | icon |
-| Arch | upstream | 46 | `first-arch.txt` shows `floating=0` in `plasmashellrc` while the shell reported `floating=true`; not explained | none |
+| Arch, neon | upstream | 46 | yes (one run in six ended with `floating=0`, see Still open) | none |
 
 ### 1.4 What exists in `~/.config` after the first login without any choice (observed)
 
@@ -80,7 +80,7 @@ On **every** system:
 
 In addition: Bazzite and Aurora: explicit wallpaper `Image`; CachyOS: `ksplashrc`; Fedora with the setup switch used: `[KDE] LookAndFeelPackage` (`…fedoradark.desktop`, or `…fedora.desktop` if switched on and off again).
 
-**Fedora's first user.** Fedora's installer profile hides the account page for KDE (anaconda `data/profile.d/fedora-kde.conf`, read on its main branch) and the comps group makes `plasma-setup` mandatory, so the normal first account is made by `plasma-setup`; the factory Laptop 12 image should behave the same [inferred]. Its helper copies `kdeglobals`, `kwinoutputconfig.json` and `kwinrc` from `/run/plasma-setup`-style home of the setup user to the new account. Fedora patches the Dark Theme switch to `org.fedoraproject.fedoradark.desktop` / `org.fedoraproject.fedora.desktop`. Reproduced in all three positions of the switch.
+**Fedora's first user.** Fedora's installer profile hides the account page for KDE (anaconda `data/profile.d/fedora-kde.conf`, read on its main branch) and the comps group makes `plasma-setup` mandatory, so the normal first account is made by `plasma-setup`; the factory Laptop 12 image should behave the same [inferred]. Its helper copies `kdeglobals`, `kwinoutputconfig.json` and `kwinrc` from the setup user's home `/run/plasma-setup` to the new account (`src/auth/authhelper.cpp:420-535`). Fedora patches the Dark Theme switch to `org.fedoraproject.fedoradark.desktop` / `org.fedoraproject.fedora.desktop`. Reproduced in all three positions of the switch.
 
 **On Framework hardware** two vendors edit the panel after login: Bazzite (`/usr/libexec/bazzite-user-setup`) and Aurora (`user-setup.hooks.d/60-framework-kde-launcher.sh`) set the kickoff icon to `framework` when the chassis vendor is Framework. Read, not run.
 
@@ -270,5 +270,5 @@ The old CachyOS account additionally needs `etc/skel` of `cachyos-kde-settings` 
 - Debian: tested with Plasma 6.8.4 instead of its 6.7.4, where the Plasma Style wallpaper route is broken (F2-wall).
 - KDE neon: settings read from its packaging branch; the archive did not serve the package index. The result is the same as Arch.
 - Whether an empty `plasmoidsetupscripts` file blocks Aurora's fallback; whether `systemctl --user show-environment` always carries `XDG_CONFIG_DIRS`.
-- The mismatch between `floating=0` in Arch's `plasmashellrc` and the shell's `floating=true` was not explained; it may affect any test that reads the file instead of asking the shell.
+- In one of six fresh Arch logins the shell reported `floating=true` during the session but `plasmashellrc` ended with `floating=0`, and the next login had a non-floating panel. It did not recur in five further logins, nor in about 25 logins of the other systems; cause unknown. The panel test then says "user's", which is the safe side.
 - Widget-level choices (pinned launchers, kickoff icon) have no vendor test; Bezel should not touch them on existing panels.

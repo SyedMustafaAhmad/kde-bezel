@@ -56,11 +56,12 @@ login)   # what a display manager does: a PAM/logind session of class "user" who
   enter /usr/bin/systemd-run --quiet --collect --unit=fake-login --uid=lab -p PAMName=login -p WorkingDirectory=/home/lab \
     -E XDG_SESSION_TYPE=wayland -E XDG_SESSION_DESKTOP=KDE -E XDG_CURRENT_DESKTOP=KDE -E DESKTOP_SESSION=plasma -E LIBGL_ALWAYS_SOFTWARE=1 \
     ${LOGIN_ENV:-} /usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
-  for i in $(seq 1 120); do sleep 0.5; "$0" user busctl --user status org.kde.plasmashell >/dev/null 2>&1 && { echo "logged in after about $((i/2)) s"; exit 0; }; done
-  echo "no plasmashell on the bus"; exit 1;;
+  for i in $(seq 1 120); do sleep 0.5; "$0" user busctl --user status org.kde.plasmashell >/dev/null 2>&1 && [ "$("$0" user systemctl --user is-active plasma-workspace-wayland.target)" = active ] && { echo "logged in after about $((i/2)) s"; exit 0; }; done
+  # Logging out while plasma-workspace-wayland.target is still starting leaves graphical-session.target up and breaks the next login.
+  echo "session did not finish starting"; exit 1;;
 logout)  # the same D-Bus call as "Log Out" without confirmation
   "$0" user busctl --user call org.kde.Shutdown /Shutdown org.kde.Shutdown logout
-  for i in $(seq 1 120); do sleep 0.5; [ "$(enter /usr/bin/systemctl show -P LoadState fake-login)" = not-found ] && { sleep 3; echo "logged out after about $((i/2)) s"; exit 0; }; done    # the 3 s: a login within a second of the logout fails (startplasma exit 4)
+  for i in $(seq 1 120); do sleep 0.5; [ "$(enter /usr/bin/systemctl show -P LoadState fake-login)" = not-found ] && [ "$("$0" user systemctl --user is-active graphical-session.target)" = inactive ] && { sleep 1; echo "logged out after about $((i/2)) s"; exit 0; }; done
   echo "session still there"; exit 1;;
 newhome) # a fresh profile: the old home directory is renamed, not deleted
   "$0" logout >/dev/null 2>&1 || true; enter /usr/bin/systemctl stop user@1000
