@@ -1,0 +1,5 @@
+PATH=/lab/homes/kub2/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin
+second login, test theme dark active                              | wallpaper=9FABC6(something else: Next or none) panel=FF0000 | Image="file:///usr/share/wallpapers/Kubuntu#day-night"  file:[20:Image=file:///usr/share/wallpapers/Kubuntu#day-night ] style=
+package=org.example.f66.dark
+136:ColorSchemeHash=556c076d2ef3148bee25eb7e48c3323b4da5a382
+139:LookAndFeelPackage=org.example.f66.dark

@@ -76,7 +76,9 @@ forget() {
 }
 field() { printf '%s' "$line" | cut -f"$1"; }
 # set_key SCOPE MODE VALUE FILE KEY GROUP[,GROUP]
-#   MODE polite: only if nobody has set it. MODE take: record and replace.
+#   MODE polite: only if nobody has set it, neither you nor your distribution.
+#   MODE mine: only if you have not set it; replaces a distribution's default. MODE take: record and replace.
+#   Status 3 means: left alone because you chose it yourself.
 set_key() {
     sc=$1 mode=$2 new=$3 f=$4 k=$5 gs=$6
     IFS=,; set -- $gs; unset IFS
@@ -84,11 +86,12 @@ set_key() {
     if [ -n "$line" ]; then
         last=$(unb64 "$(field 7)")
         cur=$(own "$f" "$k" "$@") || cur=$last
-        [ "$cur" = "$last" ] || return 1              # changed by the user since: theirs now
+        [ "$cur" = "$last" ] || return 3              # changed by the user since: theirs now
         [ "$new" = "$last" ] && return 0
         st=$(field 5); old=$(field 6)
     else
         if old=$(own "$f" "$k" "$@"); then st=present; else st=absent old=; fi
+        [ "$mode" != take ] && [ $st = present ] && return 3
         [ "$mode" = polite ] && [ -n "$(effective "$f" "$k" "$@")" ] && return 1
         old=$(b64 "$old")
     fi
@@ -299,16 +302,18 @@ shell_part() { # enter|leave|redraw [full]
     return 0
 }
 
+mention() { [ $? != 3 ] || kept "$1"; }
+
 # --- Extras: what a Global Theme cannot carry ---------------------------------------------------------------------
 
 variant_part() { # the one setting that differs between dark and light
     n=Light; [ "$(active)" = "$DARK" ] && n=Dark
     [ "${1:-}" = first ] || [ -n "$(entry konsolerc DefaultProfile 'Desktop Entry')" ] || return 0
-    set_key extra polite "Bezel $n.profile" konsolerc DefaultProfile 'Desktop Entry' || kept "your Konsole profile"
+    set_key extra mine "Bezel $n.profile" konsolerc DefaultProfile 'Desktop Entry' || mention "your Konsole profile"
 }
 extras_on() { # [full]
     [ -f "$STATE/no-extras" ] && return 0
-    set_key extra polite 0.75 kdeglobals AnimationDurationFactor KDE || kept "your animation speed"
+    set_key extra polite 0.75 kdeglobals AnimationDurationFactor KDE || mention "your animation speed"
     set_key extra polite true breezerc OutlineCloseButton Common || :
     variant_part first
     if [ -n "$(entry konsolerc DefaultProfile 'Desktop Entry')" ]; then      # live switching, Konsole 26.08 and newer
@@ -316,7 +321,7 @@ extras_on() { # [full]
         set_key extra polite 'Bezel Dark' konsolerc DarkThemeProfile LightDarkTheme
         set_key extra polite true konsolerc SyncProfileWithSystemTheme LightDarkTheme
     fi
-    set_key extra polite "file://$DATA/wallpapers/Bezel/" kscreenlockerrc Image Greeter,Wallpaper,org.kde.image,General || kept "your lock screen picture"
+    set_key extra mine "file://$DATA/wallpapers/Bezel/" kscreenlockerrc Image Greeter,Wallpaper,org.kde.image,General || mention "your lock screen picture"
     shell_part enter "${1:-}"
     own kdeglobals AccentColor General >/dev/null && kept "your accent colour"
     reload

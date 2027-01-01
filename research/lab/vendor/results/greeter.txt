@@ -58,3 +58,26 @@ package=org.example.vendortest.dark
   centre pixel of the wallpaper on screen: srgb(51,34,0)
   wallpaper file opened: "/lab/homes/greeter-noimage/.local/share/wallpapers/VendorTest/contents/images_dark/1920x1200.png" 
 -rw-r--r-- 1 lab lab 44406 Jan  1 15:43 /lab/greeter/noimage.png
+== bazzite (vendor defaults)
+package=com.valve.vapor.desktop
+  kdeglobals [KDE] LookAndFeelPackage = com.valve.vapor.desktop
+  kdeglobals [General] ColorScheme = Vapor
+  kdeglobals [Colors:Window] BackgroundNormal = 36,39,44
+  kdeglobals [Colors:View] DecorationFocus = 52,108,146
+  kdeglobals [General] font = Noto Sans,10,-1,5,50,0,0,0,0,0
+  plasmarc [Theme] name = Vapor
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(76,70,157)
+  wallpaper file opened: "/usr/share/wallpapers/Next/contents/images_dark/5120x2880.png" 
+== aurora (vendor defaults)
+package=org.kde.breeze.desktop
+  kdeglobals [KDE] LookAndFeelPackage = <unset>
+  kdeglobals [General] ColorScheme = BreezeLight
+  kdeglobals [Colors:Window] BackgroundNormal = 239,240,241
+  kdeglobals [Colors:View] DecorationFocus = 61,174,233
+  kdeglobals [General] font = <unset>
+  plasmarc [Theme] name = default
+  kcminputrc [Mouse] cursorTheme = breeze_cursors
+  centre pixel of the wallpaper on screen: srgb(86,119,183)
+  wallpaper file opened: "/usr/share/wallpapers/Next/contents/images/5120x2880.png" 
+== cachyos (vendor defaults)

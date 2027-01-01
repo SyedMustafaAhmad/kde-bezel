@@ -3,7 +3,7 @@
 | File | Needs | Checks |
 |---|---|---|
 | `lint.py` | Python | `dist/` is fresh; packages are valid; every name a theme refers to exists; text contrast; Plasma Style files are complete |
-| `session-test.sh REPO fresh\|custom` | a running Plasma session of a **throwaway user** | install, pick, switch, swap colour, panel on and off, reinstall, leave, uninstall; then compares every setting with the start |
+| `session-test.sh REPO fresh\|custom\|vendor` | a running Plasma session of a **throwaway user** | install, pick, switch, swap colour, panel on and off, reinstall, leave, uninstall; then compares every setting with the start |
 | `booted-test.sh a\|b` | a booted test system with systemd | that picking a theme alone triggers everything, also across logout and deletion |
 | `scene.sh REPO dark\|light [COLOUR] [SCENES]` | the visual rig | takes the pictures for the README, the site and the previews |
 

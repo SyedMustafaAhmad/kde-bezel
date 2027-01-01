@@ -109,7 +109,7 @@ Add `--dark` or `--light` to switch right away, `--accent=sage` to start with an
 
 - **Laptop 16:** colours look too strong until you set System Settings > Display > Color profile to "Built-in".
 - **Laptop 12:** in tablet mode Plasma enlarges its controls by itself; Bezel keeps the standard panel height for touch.
-- **Login screen:** in System Settings > Login Screen press "Apply Plasma Settings" to carry the colours over.
+- **Login screen:** it keeps its standard look. It runs before you log in and cannot read a theme from your home folder.
 </details>
 
 ## Status

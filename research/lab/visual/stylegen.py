@@ -70,7 +70,8 @@ def singles(r=8):
     st = {"normal": dict(r=r, s=0, fill="Text", fo=.10), "hover": dict(H, fo=.30), "focus": dict(H, fo=.45), "minimized": dict(r=r, s=0, fill="Text", fo=.03), "attention": dict(r=r, s=2, fill="Text", fo=.5), "progress": dict(H, fo=.6, s=0)}
     it = []
     for d in ("", "north-", "south-", "west-", "east-"): it += [(f"{d}{k}-", dict(v)) for k, v in st.items()]
-    it[0] = ("normal-", dict(st["normal"], margin=4)); q["widgets/tasks"] = grid(it)
+    # every prefix needs its own margin hints: without them the margin is the corner size (8) and the icons shrink
+    it = [(p, dict(k, margin=4)) for p, k in it]; q["widgets/tasks"] = grid(it)
     q["widgets/viewitem"] = grid([("normal-", dict(r=r, s=0, fo=0.001, margin=4)), ("hover-", dict(H, fo=.15, margin=4)), ("selected-", dict(H, fo=.45, margin=4)), ("selected+hover-", dict(H, fo=.6, margin=4))])
     B = dict(r=r, s=2, fill="ButtonBackground", fo=1, line="Text", lo=.5); m = (6, 6, 6, 6)
     q["widgets/button"] = grid([("normal-", dict(B, margin=m)), ("hover-", dict(B, line="Highlight", lo=1, fo=0, margin=m)), ("focus-", dict(B, line="Highlight", lo=1, fo=0, margin=m)), ("pressed-", dict(H, fo=.6, margin=m)), ("shadow-", dict(r=r, s=0, fill="Text", fo=.001, margin=0)),
