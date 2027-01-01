@@ -18,3 +18,4 @@ Status: INTERIM. E1, E2, E3 done; E4 to E8 pending. Scripts and raw output: `lab
 | E5 | remove one variant | other variant complete; schedule then falls to stock Breeze with an inconsistent LookAndFeelPackage; Dark Mode switch does nothing; the path unit can watch the look-and-feel directory (1 activation) | `results/e5.txt` |
 | E6 | panels | values come back, text does not while plasmashell runs (it rewrites from memory, up to 10 s later); whole-layout restore with the shell stopped is byte-identical; plasmashell unit refuses more than 3 starts in 60 s | `results/e6.txt` |
 | E6 | trap | during a login panels have no window yet and report height 0; recording that gave a 12 px panel after leaving | `results/e3c-*.txt` |
+| E8 | install with automatic switching on | do not register the pair (it applies the theme at once); let the page do it; undo must not re-apply by hand but let the schedule choose; schedule survives | `results/e8.txt` |

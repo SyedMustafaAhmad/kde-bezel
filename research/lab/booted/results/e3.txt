@@ -30,3 +30,33 @@ Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follo
 468.312 [51407 svc] start id=org.kde.breeze.desktop cfgdirs-ok WAYLAND_DISPLAY=wayland-1
 468.346 [51407 svc] done id=org.kde.breeze.desktop
 == 4. Breeze -> test dark one second before logging out (follower may not finish)
+logged out after about 0 s
+logged in after about 1 s
+   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+479.186 [51640 svc] anim: wrote 0.5
+479.227 [51640 svc] shadow: wrote 128
+479.251 [51640 svc] align: wrote AlignLeft
+479.338 [51640 svc] panel 2: height 46 -> 60
+479.351 [51640 svc] done id=org.example.booted.dark
+481.360 [51778 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+482.067 [51778 svc] done id=org.example.booted.dark
+== 5. automatic day/night on, day now; the schedule becomes night while logged out
+   package=org.example.booted.light LnF=LookAndFeelPackage=org.example.booted.light focus=DecorationFocus=0,200,0 ColorSchemeHash=3c1eaddb border=BorderSize=Large | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+   saved schedule: SerializedSchedule=AAAAAQAAAAgAAAGizPcqQAAAAAAAAAGizFJewAAAAaLMU0kgAAAAAQAAAaLNm/XAAAABos2c4CAAAAGi0h2GQAAAAAAAAAGi0Xi6wAAAAaLReaUgAAAAAQAAAaLSwlHAAAA
+logged out after about 0 s
+logged in after about 1 s
+   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+504.108 [52217 svc] start id=org.example.booted.light cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+504.806 [52217 svc] done id=org.example.booted.light
+509.535 [52459 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+509.605 [52459 svc] done id=org.example.booted.dark
+== 6. log in again at night
+logged out after about 0 s
+logged in after about 1 s
+   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
+Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
+517.526 [52601 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+518.359 [52601 svc] done id=org.example.booted.dark

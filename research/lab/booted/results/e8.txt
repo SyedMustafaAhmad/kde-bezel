@@ -1,0 +1,48 @@
+new home
+logged in after about 1 s
+logged out after about 0 s
+logged in after about 0 s
+   night before the install: package=org.kde.breezedark.desktop auto=true pair= 
+   day before the install: package=org.kde.breeze.desktop auto=true pair= 
+== A. files copied, baseline recorded, follower on, pair NOT registered
+recorded 123 keys, theme org.kde.breeze.desktop
+   nothing visible: package=org.kde.breeze.desktop auto=true pair= 
+== B. the installer registers the pair anyway: first the half that is not showing (dark), then the other
+   dark key written: package=org.kde.breeze.desktop auto=true pair=org.example.booted.dark 
+   light key written: package=org.example.booted.light auto=true pair=org.example.booted.dark,org.example.booted.light AnimationDurationFactor=0.5
+   keys removed again: package=org.kde.breeze.desktop auto=true pair= 
+== C. the user picks the pair on the Global Theme page (two boxes, Apply)
+pair saved=1
+   day: package=org.example.booted.light auto=true pair=org.example.booted.dark,org.example.booted.light AnimationDurationFactor=0.5
+   night: package=org.example.booted.dark auto=true pair=org.example.booted.dark,org.example.booted.light AnimationDurationFactor=0.5
+   day again: package=org.example.booted.light auto=true pair=org.example.booted.dark,org.example.booted.light AnimationDurationFactor=0.5
+== D. real sunset while logged out: sunset in 70 s, transition 60 s long
+   before: package=org.example.booted.light auto=true pair=org.example.booted.dark,org.example.booted.light AnimationDurationFactor=0.5
+logged out after about 0 s
+logged in after about 1 s
+   1 s after login: package=org.example.booted.dark auto=true pair=org.example.booted.dark,org.example.booted.light AnimationDurationFactor=0.5
+   9 s after login: package=org.example.booted.dark auto=true pair=org.example.booted.dark,org.example.booted.light AnimationDurationFactor=0.5
+670.610 [54399 svc] start id=org.example.booted.light XDG_CONFIG_DIR
+670.678 [54399 svc] done id=org.example.booted.light
+800.932 [54551 svc] start id=org.example.booted.dark XDG_CONFIG_DIRS
+801.179 [54551 svc] done id=org.example.booted.dark
+== E. undo at night (installed by day)
+4c4
+< kdeglobals:2:ColorScheme=BreezeLight
+---
+> kdeglobals:2:ColorScheme=BreezeDark
+7c7
+< kdeglobals:5:Theme=breeze
+---
+> kdeglobals:5:Theme=breeze-dark
+undone to org.kde.breezedark.desktop; kept 124 later choices
+   after undo: package=org.kde.breezedark.desktop auto=true pair= 
+ONLY AFTER  config/breezerc
+KEY config/knighttimerc [Times] SunriseStart: 10:39:59 -> 13:41:05
+KEY config/knighttimerc [Times] SunsetStart: 13:39:59 -> 16:42:29
+differences: 5
+   then by day: package=org.kde.breeze.desktop auto=true pair= 
+ONLY AFTER  config/breezerc
+KEY config/knighttimerc [Times] SunriseStart: 13:40:13 -> 13:43:38
+KEY config/knighttimerc [Times] SunsetStart: 19:40:13 -> 19:43:38
+differences: 5
