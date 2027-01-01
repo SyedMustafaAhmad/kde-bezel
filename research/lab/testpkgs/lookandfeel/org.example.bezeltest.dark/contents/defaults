@@ -1,0 +1,86 @@
+# Keys marked STD are read by KLookAndFeelManager::save() in Plasma 6.8.
+# Keys marked NONSTD are extra keys, present to find out whether they are honoured.
+
+[kdeglobals][KDE]
+# STD
+widgetStyle=Fusion
+# NONSTD
+AnimationDurationFactor=0.5
+SingleClick=true
+
+[kdeglobals][General]
+# STD
+ColorScheme=BezelTestBundled
+font=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Hack,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+# NONSTD
+AccentColor=255,120,0
+TerminalApplication=konsole
+
+[kdeglobals][WM]
+# STD
+activeFont=Noto Sans,11,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
+
+[kdeglobals][Icons]
+# STD
+Theme=breeze-dark
+
+[plasmarc][Theme]
+# STD
+name=breeze-dark
+
+[Wallpaper]
+# STD (read by plasmashell, not by the manager)
+Image=BezelTest
+
+[kcminputrc][Mouse]
+# STD
+cursorTheme=Breeze_Light
+# NONSTD
+cursorSize=36
+
+[kwinrc][org.kde.kdecoration2]
+# STD
+library=org.kde.breeze
+theme=Breeze
+BorderSize=NoSides
+# NONSTD here (STD only in layouts/defaults)
+ButtonsOnLeft=XIA
+ButtonsOnRight=HM
+
+[kwinrc][WindowSwitcher]
+# STD
+LayoutName=thumbnail_grid
+
+[kwinrc][Windows]
+# STD
+Placement=Smart
+# NONSTD here (STD only in layouts/defaults)
+BorderlessMaximizedWindows=true
+
+[kwinrc][Plugins]
+# NONSTD
+blurEnabled=true
+wobblywindowsEnabled=true
+
+[kwinrc][Effect-overview]
+# NONSTD
+BorderActivate=9
+
+[ksplashrc][KSplash]
+# STD
+Theme=org.example.bezeltest.dark
+# NONSTD
+Engine=none
+
+[kscreenlockerrc][Greeter][Wallpaper][org.kde.image][General]
+# NONSTD
+Image=/usr/share/wallpapers/Next/
+PreviewImage=/usr/share/wallpapers/Next/
+
+[kscreenlockerrc][Daemon]
+# NONSTD
+Timeout=7

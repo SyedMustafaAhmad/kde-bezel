@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Bezel lab" } ],
+        "Category": "",
+        "Description": "Throwaway Global Theme used by the Bezel research lab",
+        "Id": "org.example.bezeltest.dark",
+        "License": "CC0-1.0",
+        "Name": "Bezel Test Dark",
+        "Version": "0.0.1",
+        "Website": "https://example.org"
+    },
+    "X-Plasma-APIVersion": "2"
+}
