@@ -14,7 +14,7 @@ Evidence tags: [source] read in current KDE source (paths are relative to the lo
 6. **The KDE Store can do a one-click multi-part install, but it is the fragile path.** It works through `X-KPackage-Dependencies` (`kns://KNSRC/api.kde-look.org/ENTRY-ID`), needs one store product per component, and a single failed dependency aborts the global theme install and leaves a half-installed set. This is the most common complaint about store themes.
 7. **The store cannot deliver "everything applied automatically".** It installs and applies what a global theme covers; it does not select the SDDM theme, cannot touch Plasma Login Manager or Plymouth, and carries no settings beyond the global theme's own reach.
 8. **Nearly everything installs without root** into `~/.local/share` (global theme, colour schemes, Plasma Style, Aurorae decoration, wallpapers, cursors, icons, splash, KWin scripts, Konsole schemes, fonts for the user). Root is needed only for the login screen (SDDM or Plasma Login Manager), Plymouth, system-wide fonts and compiled styles.
-9. **Immutable systems (Kinoite, Bazzite, Kalpa, SteamOS) work for the user-level part and not for the root part** unless Bezel is delivered as a distribution package that can be layered. With Plasma Login Manager the greeter only sees system-wide theme files.
+9. **Immutable systems (Kinoite, Bazzite, Kalpa, SteamOS) work for the user-level part and not for the root part** unless Bezel is delivered as a distribution package that can be layered. With Plasma Login Manager the greeter only sees system-wide theme files, and Plasma Login Manager is already the default login manager on Fedora KDE 44 and 45, Kinoite, Bazzite, Aurora, KDE neon, Arch and new CachyOS installs (section 3).
 10. **The recommended delivery is one repository with an offline, user-level installer script**, run by a single command shown at the top of the README, that installs standard packages into standard paths (so "Bezel Dark" and "Bezel Light" appear in System Settings like any other theme) and then applies the extra settings Plasma's theme system cannot carry, recording them for a clean uninstall.
 11. **Deleting a user-installed global theme in System Settings also deletes the colour scheme, Plasma Style and wallpaper its `defaults` file names.** If Bezel Light and Bezel Dark share those, removing one breaks the other. Design the package split with this in mind.
 12. **The dependency helper lives in `frameworkintegration`**, not in KPackage or KNewStuff. Where that package is missing, any theme with `X-KPackage-Dependencies` fails to install, including through `kpackagetool6`. Packages the installer handles itself should therefore carry no such key.
@@ -22,7 +22,7 @@ Evidence tags: [source] read in current KDE source (paths are relative to the lo
 14. **Updates**: store-installed items update through Discover; package-manager installs update with the system; script installs have no channel and must be re-run. All three need the same numeric version in the same places.
 15. **Upload to the store is a manual web form**; there is no documented official upload API, only a third-party tool that logs in with a password.
 16. **Licensing**: KDE's own theme files are GPL-2.0-or-later or LGPL (QML, SVG, colour schemes) and CC-BY-SA-4.0 (wallpapers, sounds). GPL-3.0-or-later for Bezel's packages and code, CC-BY-SA-4.0 for stand-alone artwork, and upstream licences kept on adapted files is the layout with the fewest traps.
-17. **No existing KDE Store item or AUR package is named "Bezel".** Package ids are permanent, must match `^[\w\-\.]+$`, and need no `.desktop` suffix.
+17. **No existing KDE Store item or AUR package is named "Bezel"** (outside the Linux desktop the name is used by a watch marketplace with a reported class 9 US trademark, a macOS phone-mirroring app and a RetroArch artwork project; see 11.3). Package ids are permanent, must match `^[\w\-\.]+$`, and need no `.desktop` suffix.
 
 ## 1. How KDE Plasma is versioned
 
@@ -143,8 +143,8 @@ Queried on 2027-01-01 from each distribution's own package index. "Ships Plasma?
 | Fedora 45 KDE Plasma Desktop (current) | 6.8.4 | `plasma-workspace-6.8.4-2.fc45`, stable 2026-12-12. [docs] https://bodhi.fedoraproject.org/updates/?packages=plasma-workspace | **Officially supported, including the KDE edition** (see below) |
 | Fedora 44 (previous, still supported) | 6.8.4 | `plasma-workspace-6.8.4-1.fc44`. [docs] same | Officially supported |
 | Fedora 43 (reaching end of life) | 6.7.6 | `plasma-workspace-6.7.6-1.fc43`, 2026-11-20. [docs] same | |
-| Fedora Kinoite 44/45 (immutable) | same as Fedora | Built from the same RPMs. [unverified] not queried separately | Same base as Fedora |
-| Bazzite (immutable, Fedora-based) | follows Fedora Kinoite; expect 6.8.x | Not queried directly. [unverified] | Listed by Framework per platform; see 02-framework-hardware-targets.md |
+| Fedora Kinoite 44/45 (immutable) | same as Fedora | Built from the same RPMs; the image component lists of `quay.io/fedora/fedora-kinoite:44` and `:45` (2027-01-01) contain `plasma-workspace`, `plasma-login-manager`, `kf6-frameworkintegration`, `qt6-qttools`, `konsole` and no `sddm`. [tested] package names only, versions not in the manifest | Same base as Fedora |
+| Bazzite and Aurora (immutable, Fedora-based) | 6.8.4 | `ghcr.io/ublue-os/bazzite:stable` (45.20261228) and `ghcr.io/ublue-os/aurora:stable` (45.20261229.1): `libkworkspace6.so.6.8.4` in the plasma-workspace layer; Konsole 26.12.0; `plasma-login-manager` present, `sddm` absent. [tested] image manifests and layer file lists | Listed by Framework per platform; see 02-framework-hardware-targets.md |
 | Kubuntu 26.04 LTS "resolute" | 6.6.4 at release, 6.6.7 in updates | Launchpad: `4:6.6.4-0ubuntu2` (Release), `4:6.6.7-0ubuntu0.1` (Updates). [docs] https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=plasma-workspace&exact_match=true&status=Published | Ubuntu is officially supported; "Kubuntu is technically considered untested" |
 | Kubuntu 26.10 "stonking" | 6.7.5 | `4:6.7.5-0ubuntu1`. [docs] same | |
 | Kubuntu 25.10 "questing" | 6.4.5 | `4:6.4.5-0ubuntu4`. [docs] same | Interim release, past or near end of life |
@@ -156,12 +156,20 @@ Queried on 2027-01-01 from each distribution's own package index. "Ships Plasma?
 | openSUSE Leap 16.0 | 6.4.2 | `plasma6-workspace-6.4.2-bp160.1.2` (release repository; update repository not checked). [docs] https://download.opensuse.org/distribution/leap/16.0/repo/oss/x86_64/ | |
 | openSUSE Kalpa (immutable) | follows Tumbleweed | [unverified] | |
 | Arch Linux | 6.8.4 | `plasma-workspace 6.8.4-1` (2026-12-06), `kpackage 6.33.0-1`. [docs] https://archlinux.org/packages/extra/x86_64/plasma-workspace/ | Community |
-| CachyOS | follows Arch; expect 6.8.4 | [unverified] not queried | Community |
+| CachyOS | 6.8.4 | `plasma-workspace-6.8.4-1.1-x86_64_v3` in `cachyos-extra-v3`. [docs] https://mirror.cachyos.org/repo/x86_64_v3/cachyos-extra-v3/ | Community |
 | NixOS 26.11 (stable) and unstable | 6.8.4 | `pkgs/kde/generated/sources/plasma.json` on branch `nixos-26.11`. [docs] https://raw.githubusercontent.com/NixOS/nixpkgs/nixos-26.11/pkgs/kde/generated/sources/plasma.json | Community |
 | NixOS 26.05 | 6.6.6 | same file on branch `nixos-26.05`. [docs] | |
 | SteamOS 3.8 (stable since June 2026) | 6.4.3 | Press coverage of the 3.8 release: "moves from Plasma 6.2.5 to 6.4.3". [community] https://www.gamingonlinux.com/2026/06/steamos-3-8-is-out-with-initial-steam-machine-support-desktop-mode-upgrades-new-graphics-drivers/ | Not a Framework target, but a large Plasma population |
-| KDE neon User, KDE Linux | latest stable (6.8.x) | By design these track the newest release. [unverified] not queried | |
+| KDE neon User | 6.8.1 in the newest ISO (2026-10-25); archive expected at 6.8.4 | ISO manifest `neon-user-desk-20261025-1825.manifest` (still based on Ubuntu 24.04); the package archive answered HTTP 502 on 2027-01-01. [docs] https://files.kde.org/neon/images/desk/user/ | |
+| KDE Linux | Plasma git master, not a release | Built with kde-builder on an Arch base; erofs root image. [source] invent.kde.org/kde-linux/kde-linux `build.sh`, `mkosi.conf` | |
 | EPEL 10.4 (RHEL/Alma/Rocky 10) | 6.7.5 | `plasma-workspace-6.7.5-2.el10_4`. [docs] Bodhi, same URL as Fedora | |
+
+Login manager, dependency helper and D-Bus tool per distribution were queried separately on 2027-01-01 (full table with sources in `verification/C-external-facts.md`, section 2):
+
+- **Plasma Login Manager is the default** on Fedora KDE 44 and 45 (comps group `kde-desktop`), Kinoite, Bazzite, Aurora, KDE neon, Arch (`plasma-meta`, archinstall) and new CachyOS installs. **SDDM is the default** on Kubuntu 26.04 and 26.10, Debian 13 and testing, openSUSE Tumbleweed and Leap 16.x, NixOS (graphical installer), KDE Linux and SteamOS.
+- **`frameworkintegration`** is a hard dependency of plasma-workspace on Fedora, Debian, Ubuntu and openSUSE and is in the NixOS module; on Arch, CachyOS and SteamOS it is pulled in only by `breeze`.
+- **Qt D-Bus tool name**: `qdbus6` on Arch, CachyOS, SteamOS, Debian, Ubuntu and openSUSE; `qdbus-qt6` on Fedora, Kinoite, Bazzite and Aurora; `qdbus` on NixOS. `busctl` is present wherever systemd is; `gdbus` is a separate package on openSUSE, Debian and Ubuntu.
+- **Konsole** ranges from 25.12.3 (Kubuntu 26.04) to 26.12.0 (Fedora, Arch, Tumbleweed) inside the Plasma 6.6+ window.
 
 ### 3.1 What Framework supports
 
@@ -320,7 +328,7 @@ Archive formats actually used by the 40 newest entries per category: `.tar.gz` d
 
 - Global themes, splash screens, window decorations, widgets and KWin add-ons are separated by **category** (the "Plasma 6" categories above). Uploading a global theme to category 121 "Global Themes (Plasma 5)" makes it invisible to Plasma 6.
 - In addition, each uploaded file and each product can be tagged with a Plasma major version. The OCS data shows `plasma##majorversion=6` on entries (`tags`) and on files (`downloadtags`). All 25 most-downloaded Plasma 6 global themes carry it. [tested]
-- Whether the 6.8 dialogs require that tag is not settled: the only tag filter present in the knsrc files checked is the Plasma Styles one (`plasma##version==5`, a different key). Treat "select Plasma 6 for every file in the upload form" as mandatory hygiene regardless. See Open questions.
+- The 6.8 Global Theme dialog does not require that tag: `lookandfeel.knsrc` has `Categories=Global Themes (Plasma 6)` and no `TagFilter`, so the category alone decides visibility. The only tag filter present in the knsrc files checked is the Plasma Styles one (`TagFilter=ghns_excluded!=1,plasma##version==5` plus `DownloadTagFilter=plasma##version==5`, a different key), which means a Plasma Style upload must carry that file tag to be offered. Treat "select Plasma 6 for every file in the upload form" as mandatory hygiene regardless. See Open questions.
 
 ### 5.5 Dependencies between store items: `X-KPackage-Dependencies`
 
@@ -381,7 +389,7 @@ Every one of them uses `aurorae.knsrc`, not `window-decorations.knsrc`. That wor
 | Fields that matter | Category (must be the Plasma 6 category), licence (chosen from a list), version string, changelog, "original product" flag (appears as the tag `original-product`), source/homepage links, per-file tags (Plasma version). | [tested] tag names seen in OCS data; [community] same thread |
 | Visibility | A new product showed up in the in-app dialog within the same day in the reported case. | [community] same thread |
 | Moderation | No pre-publication review; products can be reported and removed afterwards; the site carries a disclaimer that content is not audited. | [community] sources in 5.1 |
-| Terms | A "Publishing Terms & Conditions" document is linked from pling.com/terms; its text was not retrieved (the store pages sit behind a JavaScript challenge). | [unverified] |
+| Terms | "Publishing Terms" (version of 2015-09-15) at https://www.opendesktop.org/terms/publishing: the uploader is "fully and solely responsible" for the files, grants a "non-exclusive, worldwide, royalty free" licence to store and offer them, must not infringe "trademarks, service marks, trade names and logos" nor "impersonate or pretend affiliation with any person or entity"; files can be removed "without warning". | [docs] read 2027-01-01 |
 | Automation | No official upload API is documented for the KDE Store. A third-party tool, `pling-publisher` (PyPI, version 0.1.32 released 2026-12-26), uploads a file to an existing product with a username and password (`pling publish --username ... --password ... --project-id ... --file ...`). An old KDE task records that the OCS API itself does not support updating content. | [community] https://pypi.org/project/pling-publisher/ ; https://phabricator.kde.org/T10181 |
 | Payout | Pling pays creators per download; irrelevant for Bezel but the reason many store products split into many items. | [docs] https://www.pling.com/faq-pling |
 
@@ -759,7 +767,8 @@ Do not use the `org.kde.` prefix: it signals a KDE-maintained package. Do not us
 
 - KDE Store, all categories, full-text search for "bezel" through the OCS API: 10 hits, none named Bezel; every hit only mentions the word in its description (for example "Hex Minimal Dark" GRUB themes, "Spiro Clock", "PC-DOS" SDDM theme). [tested] `https://api.kde-look.org/ocs/v1/content/data?search=bezel` on 2027-01-01
 - AUR: no package with "bezel" in its name. Arch official repositories: none. [tested] AUR RPC and archlinux.org package search, same day
-- Not checked: other distributions' repositories, GitHub/GitLab project names, and trademarks. "Bezel" is a common English word and is used by unrelated software; a quick trademark and forge search is advisable before publishing (Open questions).
+- Also free on 2027-01-01: gnome-look.org and pling.com (same catalogue), extensions.gnome.org, Debian source names. [tested] Taken elsewhere: `bezel` on PyPI and npm (dormant libraries), "The Bezel Project" (RetroArch artwork), the macOS/iOS phone-mirroring app "Bezel" (Nonstrict), and Bezel Inc. (watch marketplace), for which trademark aggregators list a live US word mark BEZEL, serial 99071112, in classes 9, 14 and 35 (not verified at the USPTO). [community] Details in `verification/C-external-facts.md`, section 6.
+- Not checked: GitHub/GitLab project names, Flathub, nixpkgs, the USPTO and EUIPO registers themselves. The class 9 registration is the one item the owner should look at before publishing.
 ## Recommendations for Bezel
 
 ### R1. Support window

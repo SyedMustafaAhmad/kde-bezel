@@ -1,0 +1,68 @@
+kreadconfig6 options: --default --dump --dump-defaults --include-globals --type 
+===== 4a. cascade read (session environment) versus user-layer read (XDG_CONFIG_DIRS=/nonexistent)
+key (file kwinrc)                              session env            user layer only
+[org.kde.kdecoration2] OnlyUser                'fromuser'             'fromuser'
+[org.kde.kdecoration2] Both                    'fromuser'             'fromuser'
+[org.kde.kdecoration2] OnlyDefaults            'fromkdedefaults'      '@@absent@@'
+[org.kde.kdecoration2] OnlySys                 'fromsys'              '@@absent@@'
+[org.kde.kdecoration2] Empty                   ''                     ''
+[org.kde.kdecoration2] Spacey                  '  leading and trailing ' '  leading and trailing '
+[org.kde.kdecoration2] OnlyGlobals             '@@absent@@'           '@@absent@@'
+[org.kde.kdecoration2] Nowhere                 '@@absent@@'           '@@absent@@'
+[org.kde.kdecoration2] BorderSize              'Normal'               '@@absent@@'
+[Greeter][Wallpaper][org.kde.image][General] Image                        'file:///x.png'
+… EmptyNested                                                       ''
+… Missing                                                           '@@absent@@'
+[PlasmaViews][Panel 2] floating                                       '1'
+without --default: Nowhere / Empty             ''                     ''
+--type bool on a missing key, --default S                             ''
+kdeglobals [KDE] AnimationDurationFactor via --file kwinrc '@@absent@@'           '0.5 (with --include-globals)'
+  empty XDG_CONFIG_DIRS= (falls back to /etc/xdg): '@@absent@@'
+===== 4b. kwriteconfig6 --delete as the undo for a key that was absent in the user file
+  write BorderSize=Large (kdedefaults has Normal): exit 0
+    user file: 9:BorderSize=Large
+  --delete in the session environment: exit 0
+    user file: 9:BorderSize[$d]
+    effective value now: '@@absent@@'   (kdedefaults says Normal)
+  -- the same undo with the lower layers hidden
+  XDG_CONFIG_DIRS=/nonexistent --delete: exit 0
+    lines mentioning BorderSize in the user file: 0
+    effective value now: 'Normal'
+  -- key with no lower-layer value
+  --delete, no default anywhere: exit 0; lines left: 0; empty [Plugins] header left: 0
+  --delete of a key that never existed: exit 0
+  -- writing a value equal to the lower-layer value
+  exit 0; user file has the line: 0
+  the same write with the lower layers hidden: exit 0; user file has the line: 1
+  -- a tombstone is invisible to the user-layer probe
+    Gone[$d] read as: '@@absent@@'
+===== 4c. immutable keys
+  key [$i] in a lower layer, write: exit 2; user file lines: 0
+  key [$i] in a lower layer, --delete: exit 2; user file lines: 0
+  group [$i] in a lower layer, write: exit 2; user file lines: 0
+  group [$i], other key: exit 2; user file lines: 0
+    read of the locked key: 'lockedvalue'  user-layer probe: '@@absent@@'
+  key [$i] in the user's own file, write: exit 2; user file lines: 0
+  lower-layer lock, write with lower layers hidden: exit 0; user file lines: 1
+    effective value after that 'bypass' write: 'lockedvalue'
+  whole file [$i] in a lower layer, write: exit 2; user file exists: no
+  read-only user file (0444), write: exit 2; value: K=1
+===== 4d. the candidate functions (/repo/v2/ledger.sh), run under dash
+  OnlyUser      : present 'fromuser'
+  Empty         : present ''
+  OnlyDefaults  : absent (rc 1)
+  nested Image  : present 'file:///x.png'
+  'Panel 2'     : present '1'
+  bz_write BorderSize=Tiny rc=0
+  bz_write [PlasmaViews][Panel 2] floating=0 rc=0
+  BZ_TYPE=bool bz_write blurEnabled=yes rc=0 -> blurEnabled=true
+  bz_write on an immutable key rc=2
+  bz_write value '--' rc=0 -> Dash=--
+  changed : BorderSize='Tiny' floating='0'
+  bz_restore BorderSize (absent) rc=0
+  bz_restore floating (present '1') rc=0
+  restored: BorderSize='Normal' (from kdedefaults) floating='1'; BorderSize lines in the user file: 0
+===== 4e. does bz_write/bz_restore notify?
+string ":1.6" string ":1.6" 
+    signal time=1798816581.543098 sender=:1.7 -> destination=(null destination) serial=2 path=/kwinrc; interface=org.kde.kconfig.notify; member=ConfigChanged string "org.kde.kdecoration2" 
+    signal time=1798816581.550194 sender=:1.8 -> destination=(null destination) serial=2 path=/kwinrc; interface=org.kde.kconfig.notify; member=ConfigChanged string "org.kde.kdecoration2" 

@@ -23,6 +23,10 @@ Status while this file is being written: sections appear as each experiment fini
 | 2f | The quick Dark Mode switch (Brightness and Color applet) toggles between the two Bezel themes once the pair is registered | CONFIRMED (logic driven through the applet's QML singleton) | `lab/v2/results/x2-toggle.txt`; powerdevil applets/brightness/plugin/darkmodecontrol.cpp:54-80. Unregistered: the switch shows "off" while Bezel dark is active and turning it on applies **Breeze Dark** |
 | 3a | `~/.config/kdedefaults/package` is rewritten on every apply | CONFIRMED | x23-live.txt run 3: exactly one `CLOSE_WRITE` per `plasma-apply-lookandfeel` call, for the same theme, a different theme, `--resetLayout`, `--keep-auto` and the automatic switch; none for `plasma-apply-colorscheme` |
 | 3b | `kdeglobals [KDE] LookAndFeelPackage` always holds the active theme id | PARTLY | the key is removed when the theme is the built-in default `org.kde.breeze.desktop` (x2-pair.txt); `kdedefaults/package` always holds the id |
+| 4a | `XDG_CONFIG_DIRS=/nonexistent kreadconfig6 --file F --group G --key K --default SENTINEL` tells whether a key is in the user's own file | CONFIRMED | `lab/v2/results/x4-ledger.txt` 4a: user-only and user+default keys return the user value; keys that exist only in `kdedefaults` or in the system directory return the sentinel; an empty value returns an empty string (distinct from the sentinel); nested groups and group names with spaces work. With `--file`, kdeglobals is not merged in (kconfig/src/kreadconfig/kreadconfig.cpp:83) |
+| 4b | `kwriteconfig6 --delete` is a correct undo for a key that was absent | REFUTED as written; CONFIRMED with the lower layers hidden | x4-ledger.txt 4b: in the session environment the delete left `BorderSize[$d]` in the user file and the effective value became empty instead of the `kdedefaults` value. With `XDG_CONFIG_DIRS=/nonexistent` the line was removed and the `kdedefaults` value showed again |
+| 4c | `kwriteconfig6` refuses immutable keys | CONFIRMED | x4-ledger.txt 4c: exit status 2, no output, nothing written, for `Key[$i]`, a `[Group][$i]`, a file-level `[$i]` in a lower layer, `Key[$i]` in the user's own file, and a read-only user file (kwriteconfig.cpp:77-79) |
+| 4d | a write always creates a line in the user file | REFUTED | x4-ledger.txt 4b: writing a value equal to the value coming from a lower layer exits 0 and writes nothing |
 
 ## 1. Accent colour versus a theme
 
@@ -169,6 +173,87 @@ Which source to read for "the active Global Theme":
 | `kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage --default org.kde.breeze.desktop` | correct in every tested state, and follows a distribution default set in `/etc/xdg/kdeglobals` |
 
 Verdict: usable, with care. A watch on the **directory** `~/.config/kdedefaults` for `CLOSE_WRITE` of `package` fires exactly once per apply and fires last, so extras can follow the selected theme from it. It also fires when the same theme is re-applied, so the handler must be idempotent, and it must debounce (the truncate makes the file momentarily empty: read on `CLOSE_WRITE`, not on `MODIFY`). It does not fire when only a colour scheme or Plasma Style is changed by hand, which is the desired behaviour. Read the id from the file itself in the handler and cross-check with the `kreadconfig6` form above. A lighter alternative that needs no watcher process: subscribe to the D-Bus signal `org.kde.kconfig.notify.ConfigChanged` on path `/kdeglobals` for group `KDE`, key `LookAndFeelPackage`; every apply route writes that key through KConfig with notification (tool: lnftool.cpp:108-109 via the generated settings class; auto-switcher: :129-130). That signal was seen in the run-1 monitor for group `KDE`, but which key names it carried was not broken down, so treat the D-Bus route as plausible, not measured.
+## 4. Undo ledger probe
+
+Script: `lab/v2/x4-ledger.sh`; candidate functions: `lab/v2/ledger.sh`; output: `lab/v2/results/x4-ledger.txt`. Layers in the test: user file `~/.config/kwinrc`, `~/.config/kdedefaults/kwinrc`, and a stand-in for `/etc/xdg` (`XDG_CONFIG_DIRS=$HOME/.config/kdedefaults:$HOME/sysxdg`). KConfig 6.33.0.
+
+**Reading the user layer.**
+
+| Key in `kwinrc [org.kde.kdecoration2]` | normal read | `XDG_CONFIG_DIRS=/nonexistent … --default @@absent@@` |
+|---|---|---|
+| only in the user file | `fromuser` | `fromuser` |
+| in the user file and in `kdedefaults` | `fromuser` | `fromuser` |
+| only in `kdedefaults` | `fromkdedefaults` | `@@absent@@` |
+| only in the system directory | `fromsys` | `@@absent@@` |
+| in the user file with an empty value (`Empty=`) | empty | empty (not the sentinel) |
+| value with leading/trailing spaces (`\s…\s` in the file) | decoded, spaces kept | the same |
+| same group and key present only in the user's `kdeglobals` | `@@absent@@` | `@@absent@@` (with `--file`, globals are read only with `--include-globals`) |
+| nowhere | `@@absent@@` | `@@absent@@` |
+| nested `[Greeter][Wallpaper][org.kde.image][General] Image`, `[PlasmaViews][Panel 2] floating` (one `--group` per level) | | value returned; a missing key in the same nested group gives the sentinel |
+| `Key[$d]` tombstone in the user file | | `@@absent@@` (indistinguishable from a missing line) |
+
+Traps found on the way:
+- Without `--default`, a missing key and an empty value both print an empty line.
+- `--type bool` and `--type num` print **nothing**: the result is the exit status (`bool`: 0 for true, 1 for false; `num`: the number itself; kreadconfig.cpp:131-144). Never pass `--type` when probing, and never treat the exit status of such a call as success/failure.
+- An empty `XDG_CONFIG_DIRS=` does not hide anything (Qt falls back to `/etc/xdg`); it has to name a non-existent directory.
+- `kreadconfig6 --dump` exists in 6.33 but is recent; do not rely on it for the 6.6 baseline (not checked on older releases).
+
+**Deleting.** `kwriteconfig6 --delete` calls `KConfigGroup::deleteEntry()`. When KConfig knows a value for the key from a lower layer, it writes an explicit tombstone so that the deletion "sticks":
+
+```
+$ kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize Large      # kdedefaults has BorderSize=Normal
+$ kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize --delete ''
+$ grep BorderSize ~/.config/kwinrc
+BorderSize[$d]
+$ kreadconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize --default @@absent@@
+@@absent@@                                    # the Global Theme's value in kdedefaults is now masked
+$ XDG_CONFIG_DIRS=/nonexistent kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize --delete ''
+$ grep -c BorderSize ~/.config/kwinrc
+0                                             # and the effective value is "Normal" again
+```
+
+Because every key a Global Theme sets lives in `kdedefaults`, a plain `--delete` in a Plasma session is exactly the wrong undo for the keys Bezel cares about. With the lower layers hidden the line is removed (and an emptied group header with it). Deleting a key that never existed exits 0.
+
+**Writing.** A write of a value equal to the value already coming from a lower layer exits 0 and writes nothing (the merged entry is unchanged, so KConfig has nothing to save); the same write with the lower layers hidden does create the line. Consequence: a setting "written" by the extras tool that happens to equal the theme default is not pinned and will follow a later theme change. That is acceptable, but the ledger must not assume that a successful write means the key is now present.
+
+**Immutable keys.** `kwriteconfig6` returns 2 and prints nothing when the key, its group or the whole file is marked `[$i]` in any layer, including the user's own file, and when the user file is not writable. Writing with the lower layers hidden bypasses the check (exit 0, line written) but has no effect, because the locked value still wins on read; so writes must run in the normal environment.
+
+**Recommended functions** (POSIX sh, tested under dash 0.5.13 in the rig; the file is `lab/v2/ledger.sh`):
+
+```sh
+BZ_ABSENT='@@bezel-absent@@'
+
+# bz_read FILE KEY GROUP [SUBGROUP...]  -> 0 + value on stdout if KEY is in the user's own FILE (empty counts), 1 if not
+bz_read() {
+    bz_f=$1 bz_k=$2; shift 2
+    for bz_g do set -- "$@" --group "$bz_g"; shift; done
+    bz_v=$(XDG_CONFIG_DIRS=/nonexistent kreadconfig6 --file "$bz_f" "$@" --key "$bz_k" --default "$BZ_ABSENT") || return 2
+    [ "$bz_v" = "$BZ_ABSENT" ] && return 1
+    printf '%s\n' "$bz_v"
+}
+
+# bz_write FILE KEY VALUE GROUP [SUBGROUP...]  -> 0 written (or already effective), 2 immutable / not writable
+bz_write() {
+    bz_f=$1 bz_k=$2 bz_val=$3; shift 3
+    for bz_g do set -- "$@" --group "$bz_g"; shift; done
+    kwriteconfig6 --file "$bz_f" "$@" --key "$bz_k" ${BZ_TYPE:+--type "$BZ_TYPE"} --notify -- "$bz_val"
+}
+
+# bz_restore FILE KEY present|absent VALUE GROUP [SUBGROUP...]
+bz_restore() {
+    bz_f=$1 bz_k=$2 bz_state=$3 bz_val=$4; shift 4
+    if [ "$bz_state" = present ]; then
+        bz_write "$bz_f" "$bz_k" "$bz_val" "$@"
+    else
+        for bz_g do set -- "$@" --group "$bz_g"; shift; done
+        XDG_CONFIG_DIRS=/nonexistent kwriteconfig6 --file "$bz_f" "$@" --key "$bz_k" --delete --notify ''
+    fi
+}
+```
+
+Test transcript (dash): `bz_read` → `OnlyUser: present 'fromuser'`, `Empty: present ''`, `OnlyDefaults: absent`, nested and spaced groups present; `bz_write` on an immutable key → rc 2; `BZ_TYPE=bool bz_write … yes` → `blurEnabled=true`; a value of `--` is written intact; record → write `BorderSize=Tiny` → `bz_restore … absent` leaves 0 lines in the user file and the effective value is `Normal` from `kdedefaults`; `bz_restore … present '1'` puts `floating=1` back. Both `bz_write` and the hidden-layer delete emitted `org.kde.kconfig.notify.ConfigChanged` on `/kwinrc` (monitor output at the end of the result file).
+
+Ledger rules that follow: record `present|absent` plus the decoded value with `bz_read` before the first change only (never overwrite an existing ledger entry on a second run); treat exit 2 from `bz_write` as "locked by the administrator: skip and report"; store values as data, not as shell code. Limits: a pre-existing `Key[$d]` tombstone is recorded as absent and would not be recreated; concurrent writers are not handled (KConfig rewrites whole files).
 ## Corrections to the research files
 
 
@@ -181,6 +266,8 @@ Verdict: usable, with care. A watch on the **directory** `~/.config/kdedefaults`
 5. **The system tray Dark Mode switch exists in 6.8 and is the most likely way users will flip modes.** It reports "dark" only when `LookAndFeelPackage == DefaultDarkLookAndFeel`, so with an unregistered pair it shows "off" on Bezel Dark. It also cancels automatic mode every time it is used (it calls `plasma-apply-lookandfeel -a` without `--keep-auto`).
 6. **Extras that differ between Bezel Light and Bezel Dark (Konsole and Kate colours, wallpaper) must follow theme switches made by those controls.** They all end in one `KLookAndFeelManager::save()`, which rewrites `~/.config/kdedefaults/package` exactly once, last. A directory watch on `CLOSE_WRITE` of that file is a workable trigger (section 3); the design needs either such a follower (a systemd user path unit or a small autostart watcher) or extras that are mode-independent.
 7. **Always pass `--keep-auto` when the installer applies a theme**, otherwise it silently disables a day/night schedule the user had switched on; and skip the apply when `AutomaticLookAndFeel` is already `true`, because the auto-switcher applies the scheduled variant as soon as the pair is registered.
+8. **`kwriteconfig6 --delete` is not a safe undo inside a Plasma session.** It leaves a `Key[$d]` tombstone whenever a lower layer (`kdedefaults`, i.e. every key a Global Theme sets, or `/etc/xdg`) has a value, which masks the theme's value instead of revealing it. The undo must run the delete with `XDG_CONFIG_DIRS=/nonexistent` (section 4, `bz_restore`). The same environment trick is the reliable "is this key the user's own?" probe.
+9. **Shell traps in the KConfig tools:** `kreadconfig6 --type bool|num` answers through the exit status and prints nothing; `kwriteconfig6` signals "immutable" only by exit status 2; a write equal to the effective value writes nothing. The extras tool must check exit codes and must not infer "present" from a successful write.
 
 ## Still open
 
