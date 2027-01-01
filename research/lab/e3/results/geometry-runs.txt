@@ -1,0 +1,78 @@
+=== 3440x1440
+panel id=19 screen=0 location=top formFactor=horizontal height=28 floating=false lengthMode=custom alignment=center offset=0 length=0 min=2560 max=2560 hiding=none opacity=opaque widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=0 min=0 max=0 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks]
+screenGeometry(0)=3440x1440 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=
+[Layout]
+aspectClass=ultrawide
+ran=true
+screenGeometry=3440x1440
+
+[PreLayout]
+ran=true
+
+=== 5120x1440
+panel id=19 screen=0 location=top formFactor=horizontal height=28 floating=false lengthMode=custom alignment=center offset=0 length=16777215 min=2560 max=2560 hiding=none opacity=opaque widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=144 min=5120 max=5120 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks]
+screenGeometry(0)=5120x1440 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=
+[Layout]
+aspectClass=ultrawide
+ran=true
+screenGeometry=5120x1440
+
+[PreLayout]
+ran=true
+
+=== 1080x1920
+panel id=19 screen=0 location=top formFactor=horizontal height=28 floating=false lengthMode=fill alignment=center offset=0 length=1080 min=1080 max=1080 hiding=none opacity=opaque widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=144 min=1080 max=1080 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks]
+screenGeometry(0)=1080x1920 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=
+[Layout]
+aspectClass=portrait
+ran=true
+screenGeometry=1080x1920
+
+[PreLayout]
+ran=true
+
+=== 2256x1504-1_5
+panel id=19 screen=0 location=top formFactor=horizontal height=28 floating=false lengthMode=fill alignment=center offset=0 length=1504 min=1504 max=1504 hiding=none opacity=opaque widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=144 min=1504 max=1504 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks]
+screenGeometry(0)=1504x1003 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=
+[Layout]
+aspectClass=normal
+ran=true
+screenGeometry=1504x1003
+
+[PreLayout]
+ran=true
+
+=== 2880x1920-2
+panel id=19 screen=0 location=top formFactor=horizontal height=28 floating=false lengthMode=fill alignment=center offset=0 length=1440 min=1440 max=1440 hiding=none opacity=opaque widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=144 min=1440 max=1440 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks]
+screenGeometry(0)=1440x960 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=
+[Layout]
+aspectClass=normal
+ran=true
+screenGeometry=1440x960
+
+[PreLayout]
+ran=true
+
+=== 2560x1600-1_25
+panel id=19 screen=0 location=top formFactor=horizontal height=28 floating=false lengthMode=fill alignment=center offset=0 length=2048 min=2048 max=2048 hiding=none opacity=opaque widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=144 min=2048 max=2048 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks]
+screenGeometry(0)=2048x1280 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=
+[Layout]
+aspectClass=normal
+ran=true
+screenGeometry=2048x1280
+
+[PreLayout]
+ran=true
+

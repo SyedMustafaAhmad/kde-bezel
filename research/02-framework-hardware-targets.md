@@ -8,9 +8,26 @@ Evidence tags: [source] read in current source code (paths relative to SRC); [do
 
 Access note: frame.work refuses automated clients and that was respected. Framework's own numbers come from the staff-posted blog mirrors on community.frame.work, guides.frame.work, the FrameworkComputer GitHub organisation (repositories `linux-docs`, `Framework-Laptop-12/13/16`), and search-engine result text for frame.work product pages (tagged [docs, search snippet] because the page itself was not read).
 
-## (section pending: KEY-TAKEAWAYS)
+## Key takeaways for Bezel
 
-Not yet written.
+1. **Four laptop panel geometries, three aspect classes.** 13.5" 3:2 at 2256x1504 (201 PPI, glossy and matte versions) and at 2880x1920 (256 PPI, two different panels); 12.2" 16:10 at 1920x1200 (186 PPI, touch and stylus); 16" 16:10 at 2560x1600 (189 PPI). The Framework Desktop and bare mainboards have no panel and meet every external monitor shape. [docs]
+2. **Fractional scaling is the normal case, not the exception.** KWin 6.8's automatic scale works out to 160 % on the 2256x1504 panel, 150 % on the Laptop 12 and Laptop 16, and 200 % only on the two 2.8K panels (`kwin/src/outputconfigurationstore.cpp:896-978`; computed, not observed on hardware). Community reports cluster at 125 to 160 % on the non-2.8K panels. Bezel must be designed and reviewed at 150 % and 160 % first. [source][community]
+3. **The smallest realistic canvas is 1280x800 logical pixels** (Laptop 12 at 150 %). Every layout, launcher, lock screen and splash must fit it. [tested: arithmetic]
+4. **Hairlines do not survive.** One logical pixel is 1.25, 1.5, 1.6 or 1.75 device pixels at the common scales. Breeze's decoration snaps to the device grid (1 px becomes 2 device px at 150 % and above); unsnapped SVG or QML lines go soft. Separate surfaces by fill and spacing, not by 1 px outlines. [source]
+5. **Sizes that are multiples of 20 logical px land on whole device pixels at 125, 150, 160, 175 and 200 %.** A 40 px panel is pixel-exact on every Framework default scale; Plasma's default 44 px is not at 160 %. [tested: arithmetic]
+6. **A Breeze-style wallpaper set crops the primary target.** With only 16:9, 32:9 and phone masters, Plasma's chooser gives the Laptop 13 a 16:9 image and cuts away 15.6 % of it (10 % on the 16:10 models). One 3:2 master (`5760x3840`) fixes that; six masters (3:2, 16:9, 21:9, 32:9, 9:16, 2:3) keep at least 83 % of the picture on all 31 tested shapes. [source][tested: formula replicated]
+7. **Only one panel has rounded corners, and Plasma has no concept of them.** The 2024 2.8K panel (non-Pro) is rounded 3 mm at the top (about 30 device px, 15 logical px at 200 %) and 1 mm at the bottom. No setting or API for a display corner radius exists in Plasma 6.8. The Laptop 13 Pro panel is square. Keep content 6 logical px clear of top corners; floating panels (8 px inset) are already safe. Do not style the theme around the radius. [docs][source]
+8. **The Laptop 16 is wide gamut (100 % DCI-P3) and Plasma's default colour profile is "None", which assumes sRGB.** sRGB theme colours, including an orange accent, are therefore shown over-saturated there until the user selects "Built-in" or an ICC profile. All Laptop 13 panels are sRGB; the Laptop 12 covers only about 65 to 69 % of sRGB and dulls saturated colours. A theme cannot and should not set the colour profile. [source][docs][community]
+9. **Framework ships no Linux ICC profiles.** A Laptop 16 profile exists inside the Windows driver bundle; Notebookcheck profiles circulate on the forum. Do not redistribute either. [community]
+10. **Blur is enabled by default on every Framework GPU** (KWin only disables it for software rendering and very old or embedded GPUs). A KWin developer measured a Framework 13 at about 4.5 W idle and showed that GPU compositing of changing content "often uses a lot of power"; surfaces that are obstructed or touched by an effect cannot be offloaded to display hardware. Small blurred areas (panel, pop-ups) are cheap; large translucent surfaces over moving content are the expensive pattern. No blur-on versus blur-off measurement on Framework hardware exists. [source][docs]
+11. **Bezel must stay readable with blur off.** A confirmed KDE bug records themes whose text becomes unreadable when blur is unavailable. Opaque fallbacks are mandatory. [community]
+12. **Refresh rates range from 60 to 165 Hz, with VRR on three panels.** KWin's default VRR policy for a new display is "Never". Animation durations are time-based, so they feel the same everywhere but cost two to three times the frames on 120 and 165 Hz panels; keep them short. [source]
+13. **Touch matters now.** The Laptop 12 (touch, stylus, tablet hinge) ships from the factory with Fedora KDE Plasma, and the Laptop 13 Pro has a touch panel. Plasma's touch mode (`kwinrc [Input] TabletMode`, default `auto`) enlarges controls and tray icons by itself; nothing in Bezel may depend on hover, and the panel should be at least 40 to 44 logical px for finger use. [source][docs]
+14. **Fingerprint works on the lock screen and for sudo, not at login.** Framework's own KDE guide says so, and the login manager source has no fingerprint code. Do not draw fingerprint affordances on the login screen; never remove the lock screen's message area. [docs][source]
+15. **Current keyboards carry a Framework gear logo on the Super key.** Pressing it opens the launcher. The gear is a trademark, so Bezel's launcher icon must be an original mark. [community]
+16. **Framework's official guides change nothing in Plasma's appearance.** The only KDE guide (Laptop 12, Fedora KDE) covers updates, touchpad, fingerprint and tablet mode and asks the user to pick light or dark at first boot. GNOME guides suggest 200 % plus 0.8 font scaling, which is the GNOME workaround for what Plasma does natively at about 160 %. Bezel must not touch: display scale, fonts DPI, touchpad options, power profiles, adaptive backlight modulation, virtual keyboard choice, colour profile. [docs]
+17. **Power profiles are someone else's job.** Plasma talks to the `org.freedesktop.UPower.PowerProfiles` D-Bus interface, served by power-profiles-daemon or by Fedora's tuned-ppd. A theme must not install or configure either. [source][docs]
+18. **No Framework panel is an HDR panel.** Plasma exposes an HDR switch on the Laptop 13 Pro anyway and owners who used it turned it off. Ship 8-bit sRGB assets. [community][source]
 
 ## 1. Every Framework display
 
@@ -328,7 +345,7 @@ If Bezel ships device-flavoured layouts, the Laptop 12 flavour should use the la
 
 ## 7. Framework's official Linux guides: what they tell KDE users to change
 
-Sources: the FrameworkComputer/linux-docs repository (main branch, downloaded 2027-01-01, 135 Markdown files) and guides.frame.work Guide 856 (the Fedora KDE guide, version 1.23) [docs]. Officially documented distributions in that repository: Fedora, Ubuntu, NixOS, Arch/CachyOS, openSUSE Tumbleweed, with older Linux Mint and Manjaro pages. No Bazzite-specific page exists in the repository; Bazzite is community-supported and popular on the Desktop (see `01-framework-brand-and-design.md`, takeaway 15).
+Sources: the FrameworkComputer/linux-docs repository (main branch, downloaded 2027-01-01, 135 Markdown files) and guides.frame.work Guide 856 (the Fedora KDE guide, version 1.23) [docs]. Officially documented distributions in that repository: Fedora, Ubuntu, NixOS, Arch/CachyOS, openSUSE Tumbleweed, with older Linux Mint and Manjaro pages. Bazzite and Project Bluefin are listed as "officially supported by Framework" (`linux-docs/log-helper/readme.md:99`) [docs], but the repository contains no Bazzite set-up page, so there is nothing Framework asks Bazzite users to change. Bazzite matters to Bezel for two other reasons: its default desktop is KDE Plasma and it is an image-based system with a read-only `/usr` [unverified: general knowledge of Bazzite], so a per-user install is the only option there (see `06-distribution-install-versioning.md`), and it leads the Framework Desktop polls (see `01-framework-brand-and-design.md`, takeaway 15).
 
 ### 7.1 Everything the guides change that touches the desktop
 
@@ -403,10 +420,48 @@ No Framework panel is sold as HDR. Plasma nevertheless offers the HDR switch on 
 7. Wallpapers: export PNG in sRGB; avoid huge fields of fully saturated orange, which is where the Laptop 16's over-saturation and the Laptop 12's clipping are most visible. Dark neutral fields with small accent areas are robust on all panels.
 8. Pure black (`#000000`) on these IPS panels (1500:1 to 1800:1 contrast) is a dark grey glow in a dark room, not true black. A near-black surface (for example `#191919`, as used by the employee-made Prism theme noted in `01-framework-brand-and-design.md`) hides backlight non-uniformity better than `#000000` and costs nothing: LCD power does not depend on pixel colour.
 
-## (section pending: RECOMMENDATIONS)
+## Recommendations for Bezel
 
-Not yet written.
+### Design targets
 
-## (section pending: OPEN-QUESTIONS)
+1. **Adopt three reference configurations for every design review and screenshot:** (a) 2880x1920 at 200 % (1440x960 logical, the flagship), (b) 2256x1504 at 160 % (1410x940 logical, the most common older Laptop 13), (c) 1920x1200 at 150 % in touch mode (1280x800 logical, the Laptop 12 that ships with Plasma). Add (d) 2560x1600 at 150 % with the colour profile at "None" to see the P3 over-saturation, and (e) a 3440x1440 or 3840x2160 external monitor at 100 % for the Desktop. Trade-off: five configurations is more work per change; it is the minimum that covers the real spread.
+2. **Build the visual language on fills, spacing and generous radii, not hairlines.** Use 2 logical px where a line is unavoidable. Trade-off: slightly heavier look at 200 % than a hairline design would give on the 2.8K panel, in exchange for looking the same on the other three panels.
+3. **Use a 40 logical px floating bottom panel as the default layout** (integer at every default scale; 8.2 mm tall on the Laptop 12; clear of rounded corners). Consider 44 px if touch comfort on the Laptop 12 is judged more important than pixel exactness at 160 %. Trade-off: 40 px is 4 px thinner than Plasma's default, so tray icons are a little smaller.
+4. **Keep blur, but only behind small chrome** (panel, pop-ups, notifications, OSD), at or near KWin's default strength, and provide fully opaque fallbacks in the Plasma style so that the theme is legible with blur disabled. Do not make application windows translucent by default. Offer a documented "solid" variant or a one-line switch for users who want maximum battery life. Trade-off: less "glass" spectacle; in return no battery regression and no readability failures.
+5. **Short animations.** Set the global animation speed no slower than Plasma's default; prefer slightly faster. Never zero, because touchpad and touchscreen gestures need the effects they drive.
+6. **Accent colour:** choose an sRGB orange with some chroma headroom, verify text contrast by luminance, and test it at "None" on a P3 panel and on a 65 % sRGB panel (or simulate both). Keep accent areas small.
+7. **Near-black, not black,** for dark surfaces; mid-to-dark tones at the very top edge of wallpapers and lock screen.
 
-Not yet written.
+### Wallpapers
+
+8. **Ship six masters per variant** (`5760x3840`, `5120x2880`, `6880x2880`, `7680x2160`, `2880x5120`, `3840x5760`) rendered natively from one vector composition, in `images/` and `images_dark/`. Add `5120x3200` if size allows. Keep the motif inside a centred 5:4 safe box and free of fine detail. Trade-off: twelve to fourteen large PNGs increase the download; flat vector art compresses well, and `07-wallpapers-and-assets.md` covers formats.
+
+### Behaviour boundaries
+
+9. **Never write these from the Global Theme or installer:** display scale, font DPI or sizes, `XwaylandClientsScale`, VRR policy, HDR, colour profile, adaptive backlight modulation, automatic brightness, touchpad options, `TabletMode`, virtual keyboard, power profile, and anything requiring root. They are per-device or per-user, and several are explicitly set by Framework's guides or the factory image. Trade-off: "applies every single setting" stops short of hardware settings; this is what keeps Bezel safe on a Laptop 12 and a Desktop alike.
+10. **One theme, not per-device themes.** The differences between devices (scale, touch mode, gamut) are handled by Plasma itself. At most, offer an optional "touch-friendly" layout (44 px panel, larger title-bar buttons) that a Laptop 12 owner can pick. Trade-off: no device-specific flourishes; far less to maintain and test.
+11. **Launcher icon: an original Bezel mark**, not the gear that is printed on the Super key.
+12. **README hardware notes (short, below the install instructions):** Laptop 16: set Color profile to "Built-in" for accurate colours. Laptop 12: works with touch mode; nothing to configure. 2.8K (2024) panel: rounded corners are a property of the panel. Wayland session assumed.
+
+### Testing without owning every device
+
+13. Every resolution and scale in section 1.3 can be reproduced on one development machine by setting a custom mode and scale on a real or virtual output [unverified: method belongs to `10-lab-notes.md`]; touch mode can be forced with `TabletMode=on` (`kwin/src/tabletmodemanager.cpp:135-145`) [source]; the rounded-corner case needs only a masked screenshot. The Laptop 16 colour case can be previewed offline by reinterpreting a screenshot's RGB values as Display P3 and converting them to sRGB, which shows the direction and rough size of the shift; a check on a real Laptop 16 by a community volunteer is worth asking for before release.
+
+## Open questions and things to test
+
+| # | Question | Why it matters | How to settle it |
+|---|---|---|---|
+| 1 | What scale does Plasma 6.8 actually pick on each real panel? The figures here are computed from nominal sizes; the EDID's millimetre values decide. | The 160 % (versus 150 %) default on the 2256x1504 panel drives the "multiples of 20" sizing advice. | Ask owners for `kscreen-doctor -o` output on a fresh user account, or feed the real EDIDs to a virtual output. |
+| 2 | VRR ranges of the 2.8K (2024) and Laptop 16 panels. | Only affects notes to users; no theme impact. | `drm_info` or `edid-decode` from an owner. |
+| 3 | Is the Laptop 12 panel matte or glossy, and does it have an ambient light sensor? | Glare changes how dark surfaces look; ALS determines whether auto-brightness applies. | Review text or an owner; one spec snippet says "Touch Matte". |
+| 4 | Does the Laptop 13 Pro display accept a stylus? | Touch-target and hover assumptions. | Framework spec page or staff answer; none found. |
+| 5 | How strong is the over-saturation of an sRGB orange on the Laptop 16 at "None", and does the EDID "Built-in" profile correct it well on that panel? | Decides how conservative the accent's chroma must be and what the README tells Laptop 16 owners. | Photograph or colorimeter reading from an owner with both settings; compare with a simulated P3 stretch. |
+| 6 | Power cost of Bezel's blur and translucency versus an opaque variant on a Laptop 13 (Intel and AMD) and a Laptop 12. | No measurement exists; the recommendation to keep blur to small chrome is inferential. | Same method as the KWin developer: average battery voltage times current from sysfs over 15 minutes, at 50 % brightness, idle and with a video under a translucent panel; blur on versus off. |
+| 7 | Does Aurorae (SVG window decoration) snap to the device pixel grid at 150 and 160 %? | Determines whether Bezel may ship an Aurorae decoration or should configure Breeze. | Covered by `09-style-colors-decorations.md`; confirm with screenshots at 150 % and 160 % zoomed to pixel level. |
+| 8 | Is the size passed to the wallpaper chooser in device or logical pixels, and is it the rotated size for portrait screens? | Confirms that the portrait masters are selected on rotated screens. | Read the caller of `findPreferredImageInPackage` or rotate a virtual output with a test package; see `07-wallpapers-and-assets.md`. |
+| 9 | How does Plasma treat a wallpaper PNG with an embedded non-sRGB profile? | Decides whether masters must be stripped of profiles. | Test with a Display P3 tagged PNG; safest is to export untagged or sRGB-tagged. |
+| 10 | Does a de-floated top panel on the rounded 2.8K panel visibly clip the first widget? | Validates the 6 logical px rule. | Mask a screenshot with a 30 px (top) and 10 px (bottom) device-pixel corner radius at 2880x1920; no hardware needed. |
+| 11 | Are hardware overlay planes enabled by default in a later Plasma release, and do floating translucent panels then block video offload? | Could turn "translucent panel over video" from slightly to clearly worse for battery. | Re-read `DrmOutput::recommendsOverlayUse()` on each new Plasma branch; measure as in item 6. |
+| 12 | Framework's knowledge-base article on Fedora battery life: does it say anything about desktop effects or refresh rate? | Completes the "must not fight official instructions" audit. | Read the page in a browser; it is script-rendered and could not be reduced to text here. |
+| 13 | Ports and maximum display count of the Framework Desktop, and the GPU model names in section 5.1. | Low; written from general knowledge. | Framework Desktop deep-dive post (community.frame.work/t/66002) and the spec pages. |
+| 14 | Which Plasma release changed automatic scale rounding to 5 % steps? | Explains why long-time users sit on 150 % while new installs get 160 %. | KWin git history of `outputconfigurationstore.cpp` (the local clone is shallow). |

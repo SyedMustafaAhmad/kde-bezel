@@ -1,0 +1,3 @@
+panel id=2 screen=0 location=bottom formFactor=horizontal height=46 floating=true lengthMode=fill alignment=left offset=0 length=0 min=0 max=0 hiding=none opacity=adaptive widgets=[org.kde.plasma.kickoff,org.kde.plasma.pager,org.kde.plasma.icontasks,org.kde.plasma.marginsseparator,org.kde.plasma.systemtray,org.kde.plasma.digitalclock,org.kde.plasma.showdesktop]
+screenGeometry(0)=2256x1504 screenCount=1 gridUnit=18
+desktop id=1 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=

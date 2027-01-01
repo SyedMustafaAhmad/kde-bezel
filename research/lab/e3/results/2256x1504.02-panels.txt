@@ -1,0 +1,4 @@
+panel id=19 screen=0 location=top formFactor=horizontal height=28 floating=false lengthMode=fill alignment=center offset=0 length=2256 min=2256 max=2256 hiding=none opacity=opaque widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=144 min=2256 max=2256 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks]
+screenGeometry(0)=2256x1504 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image= FillMode=

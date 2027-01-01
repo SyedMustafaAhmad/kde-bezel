@@ -1,6 +1,9 @@
 # Beyond theming: configuration a full desktop overhaul touches in Plasma 6.8
 
-Verified against: Plasma 6.8.4 (source branch Plasma/6.8; KDE Frameworks master) · Researched: 2027-01-01
+Verified against: Plasma 6.8.4 · Researched: 2027-01-01
+
+Sources read: Plasma repositories at branch `Plasma/6.8` (version 6.8.4), KDE Frameworks at `master`
+(KConfig 6.33 era), Konsole/Dolphin/KTextEditor at `master`.
 
 Evidence tags: **[source]** read in current source code (paths are relative to the local source
 mirror `SRC`, format `repo/path:line`); **[docs]** official documentation; **[tested]** ran it;
@@ -9,7 +12,85 @@ mirror `SRC`, format `repo/path:line`); **[docs]** official documentation; **[te
 
 ## Key takeaways for Bezel
 
-<!-- TAKEAWAYS-PLACEHOLDER -->
+- **A Global Theme is not a rice.** In 6.8 it can set a fixed list of about twenty keys — colour
+  scheme, widget style, icons, Plasma Style, cursor theme, six fonts, decoration plugin/theme,
+  border size, titlebar buttons, task-switcher layout, window placement, borderless-maximised,
+  splash — plus an optional panel-layout script. Nothing else: no animation speed, no effects, no
+  blur, no panel properties, no scaling, no input settings
+  (plasma-workspace/libklookandfeel/klookandfeelmanager.cpp, table in 1.3). [source]
+- **So "full package" = Global Theme + a small tweak tool.** Every other setting is an ordinary
+  config key reachable with `kwriteconfig6`, a KWin D-Bus call, or a plasmashell script — all in
+  user space, no root, and all of it works on image-based distributions (sections 3, 5.4).
+- **The Global Theme writes to `~/.config/kdedefaults/`, not to the user's files, and deletes the
+  user's own value for each key it sets** (`writeNewDefaults` → `revertToDefault`,
+  klookandfeelmanager.cpp:345-358). The user's pre-Bezel hand-picked values for those keys are
+  gone. (One exception to "not the user's files": the colour values themselves are merged into
+  `~/.config/kdeglobals`, exactly as the Colors page does.) [source]
+- **Switching to another Global Theme only overwrites the keys that theme defines.** Setters
+  return early on empty values, so anything Bezel sets that the next theme does not mention stays
+  behind in kdedefaults. Breeze's `defaults` names only widget style, colour scheme, icons, Plasma
+  Style, cursor, decoration library/theme and splash — so Bezel-set fonts, `BorderSize`, titlebar
+  buttons, task-switcher layout and placement would survive "back to Breeze" (confirmed by test
+  in `10-lab-notes.md`). Keep Bezel's `defaults` close to Breeze's key set and give the
+  uninstaller the job of removing leftovers. [source + tested in 10-lab-notes.md]
+- **Applying a Global Theme's layout wipes the panel configuration without backup:**
+  `loadLookAndFeelDefaultLayout` deletes every group in `plasma-org.kde.plasma.desktop-appletsrc`
+  (plasma-workspace/shell/shellcorona.cpp:694-703). `plasma-apply-lookandfeel -a` leaves the
+  layout alone unless `--resetLayout` is given (lnftool.cpp:98-102). Keep layout replacement
+  opt-in and snapshot first; prefer adjusting existing panels through the scripting API. [source]
+- **Animation speed is one key and applies live:** `kdeglobals [KDE] AnimationDurationFactor`
+  (duration multiplier; 1 default, 0.5 fastest slider stop, 0 = off = "reduced motion"). KWin,
+  Qt Quick, Breeze and the GTK bridge all watch it, so `kwriteconfig6 --notify` is enough
+  (kwin/src/options.cpp:90-93). [source]
+- **Which animations are used is `kwinrc [Plugins] <effect>Enabled`** (open/close: scale | fade |
+  glide; minimise: squash | magiclamp; desktop switch: slide | fadedesktop; …). From 6.6 KWin
+  loads/unloads effects as soon as the key is written with notify
+  (kwin/src/effect/effecthandler.cpp:1564-1600); effect *parameters* need
+  `org.kde.kwin.Effects.reconfigureEffect <id>`. [source]
+- **"Latency" is not a setting in 6.8.** The Plasma 5 latency policy is gone (not even in the 6.0
+  schema), the Compositor page was removed in 6.4, and frame timing/triple buffering are automatic.
+  What remains is per display: refresh rate, adaptive sync, "allow tearing in fullscreen"
+  (default on). Bezel can promise faster animations, not lower latency. [source]
+- **Panels are fully scriptable but not editable as files.** Edge, thickness, floating, length
+  mode, alignment, opacity mode, visibility mode, widgets and each widget's settings are all
+  available through `org.kde.PlasmaShell.evaluateScript` (property names verified in
+  plasma-workspace/shell/scripting/panel.h). The backing files use machine-specific ids and
+  resolution-keyed groups and are rewritten by the running shell. [source]
+- **plasmashell can snapshot its own layout:** D-Bus `dumpCurrentLayoutJS` returns a runnable
+  script describing all panels, widgets and desktops (shellcorona.cpp:442-677). Together with a
+  copy of the two shell config files this is the undo story for any panel change. [source]
+- **Border size is the one gap inside theming proper:** the Global Theme writes `BorderSize`, but
+  KWin ignores it while `BorderSizeAuto=true` (default) and uses the decoration plugin's
+  recommendation — `None` for Breeze, fallback `Normal` for Aurorae. An Aurorae-based Bezel that
+  wants borderless windows needs one imperative write (`BorderSizeAuto=false`); the Catppuccin
+  installer does exactly this for the same reason. [source + community]
+- **`kwriteconfig6` facts that shape the installer:** types are only `bool`, `path` or string;
+  `--notify` emits a D-Bus signal only if the value changed and only for bare file names (never
+  absolute paths); exit code 2 means the key is immutable; `--delete` is the correct undo for a
+  key that did not exist before (kconfig/src/kreadconfig/kwriteconfig.cpp; kconfig.cpp:523-547). [source]
+- **Reversibility needs a per-key ledger.** No existing tool has one: konsave copies whole files
+  and asks for a re-login; plasma-manager deletes the applet config before every panel run and
+  lists live updates as unsupported. Record previous value (or "absent") per key, undo only keys
+  that still hold Bezel's value (section 5.2).
+- **There is no "theme applied" hook, but there is a reliable marker:** every Global Theme apply
+  rewrites `~/.config/kdedefaults/package` with the theme id. An opt-in systemd user path unit on
+  that file can apply the extra tweaks when Bezel is selected and revert them when it is not —
+  the closest thing to "select Bezel Dark and everything loads" (needs testing).
+- **Updates do not propagate by themselves:** at login the kdedefaults layer is regenerated only
+  if the theme *id* changed (startplasma.cpp:439-445); only a changed colour-scheme file is
+  detected by hash. An updater must re-run `plasma-apply-lookandfeel -a <id> --keep-auto`. [source]
+- **Light/dark pairing is native since 6.5:** `kdeglobals [KDE] DefaultLightLookAndFeel`,
+  `DefaultDarkLookAndFeel`, `AutomaticLookAndFeel`; the automatic switch applies appearance only,
+  never layout (startplasma.cpp:396). [source]
+- **Several things in older guides are gone in 6.8:** X11 session (removed in 6.8), background
+  contrast effect (6.5), Compositor page (6.4), forced font DPI on Wayland (6.0), Breeze
+  `OutlineIntensity` (6.6 → boolean `OutlineEnabled`), `kwin4_effect_*` effect ids (already absent
+  in 6.0). The key
+  set used in this document is uniform from **6.6**; that is the natural minimum version.
+- **Root-only and therefore documentation, not automation:** login screen (SDDM or the new Plasma
+  Login Manager, whose themes/fonts must be installed system-wide), Plymouth, system fonts.
+  Hardware-specific and personal settings (scale, refresh rate, touchpad, power, focus policy,
+  hot corners, Night Light) should never be touched by a theme.
 
 ## 1. How Plasma stores settings (the model everything else rests on)
 
@@ -67,7 +148,7 @@ Two traps in the notify mechanism, both visible in the code:
 2. **Absolute paths never notify.** `// Notifying absolute paths is not supported` — if the file is
    given as `/home/u/.config/kwinrc` instead of `kwinrc`, the write happens but no signal is sent
    (kconfig/src/core/kconfig.cpp:541-545), and `KConfigWatcher` refuses to watch absolute paths
-   (kconfig/src/core/kconfigwatcher.cpp:63-68). Always pass bare file names to `kwriteconfig6 --file`. [source]
+   (kconfig/src/core/kconfigwatcher.cpp:64-68). Always pass bare file names to `kwriteconfig6 --file`. [source]
 
 ### 1.3 What the Global Theme page writes, exactly
 
@@ -86,17 +167,29 @@ void KLookAndFeelManager::writeNewDefaults(KConfigGroup &group, KConfigGroup &de
     }
 }
 ```
-plasma-workspace/libklookandfeel/klookandfeelmanager.cpp:346-359 [source]
+plasma-workspace/libklookandfeel/klookandfeelmanager.cpp:345-358 [source]
 
-That is: **the Global Theme never writes its values into the user's own config file. It writes
+That is: **the Global Theme does not write its choices into the user's own config file. It writes
 them into `~/.config/kdedefaults/<file>` and then deletes the user's own override of that key**
-so the new default shows through. Consequences:
+so the new default shows through. (The single exception is the colour scheme: besides the
+`ColorScheme` name, `applyScheme()` merges the scheme's colour groups into `~/.config/kdeglobals`,
+klookandfeelmanager.cpp:219-221.) Consequences:
 
 - Applying a Global Theme is *destructive for the keys it covers*: a hand-picked colour scheme,
   icon theme, cursor theme, font, decoration, button layout, splash, window switcher layout or
   window placement policy in `~/.config` is removed (not saved anywhere) when the corresponding
   part of a Global Theme is applied. Switching to another Global Theme later restores that theme's
   values, not the user's previous hand-made ones.
+- **It does not clean up after the previous theme.** Every setter returns early when the new
+  theme does not define the key (`if (size.isEmpty()) return;` and the like, e.g.
+  klookandfeelmanager.cpp:167-174, 257-315), and whole categories are skipped when the package
+  does not provide them (`packageContents`, :67-105). A key that theme A put into kdedefaults and
+  theme B does not mention therefore keeps A's value. The stock Breeze theme defines only
+  `widgetStyle`, `ColorScheme`, icon theme, Plasma Style, `cursorTheme`, decoration
+  `library`/`theme` and splash (plasma-workspace/lookandfeel/org.kde.breeze/contents/defaults),
+  so fonts, `BorderSize`, `ButtonsOnLeft/Right`, `[TabBox] LayoutName`, `Placement` and
+  `BorderlessMaximizedWindows` written by another theme are left behind when the user returns to
+  Breeze. `10-lab-notes.md` (experiment E2) observed exactly this on 6.8.4. [source + tested there]
 - It is *non-destructive for everything else*: keys the Global Theme does not know about are
   never touched. The complete list of keys it can write is the table below — nothing about
   animation speed, effects, blur, panels' properties (other than through the layout script),
@@ -104,26 +197,26 @@ so the new default shows through. Consequences:
 - `~/.config/kdedefaults/package` holds the id of the Global Theme whose defaults are currently
   in that directory (klookandfeelmanager.cpp:548-550). At login, if that id differs from
   `kdeglobals [KDE] LookAndFeelPackage`, `startplasma` regenerates the directory in `Defaults`
-  mode (write defaults only, do not touch user keys) (startplasma.cpp:441-447). [source]
+  mode (write defaults only, do not touch user keys) (startplasma.cpp:439-445). [source]
 
 Complete list of what `KLookAndFeelManager::save()` writes in 6.8 (all into
 `~/.config/kdedefaults/<file>`, then reverted in `~/.config/<file>`):
 
 | Global Theme `contents/defaults` entry | Target file → [group] key | Extra live action | Source line |
 |---|---|---|---|
-| `[kdeglobals][KDE] widgetStyle` | kdeglobals → [KDE] widgetStyle | `notifyChange(StyleChanged)`; skipped if the style plugin is not installed | :183-206 |
-| `[kdeglobals][General] ColorScheme` (or a `contents/colors` file) | kdeglobals → [General] ColorScheme; plus the whole colour scheme is merged into `~/.config/kdeglobals` by `applyScheme()` | `notifyChange(PaletteChanged)` | :208-229 |
-| `[kdeglobals][Icons] Theme` | kdeglobals → [Icons] Theme | `KIconLoader::emitChange` for every group | :231-245 |
-| `[plasmarc][Theme] name` | plasmarc → [Theme] name | KConfig notify | :247-254 |
-| `[kcminputrc][Mouse] cursorTheme` | kcminputrc → [Mouse] cursorTheme | runs `plasma-setup-xwayland`; `notifyChange(CursorChanged)` | :635-650 |
-| `[kdeglobals][General] font, fixed, smallestReadableFont, toolBarFont, menuFont`; `[kdeglobals][WM] activeFont` | same keys in kdeglobals | signal `org.kde.KDEPlatformTheme.refreshFonts` on `/KDEPlatformTheme` | :256-314, :513-533 |
-| `[kwinrc][org.kde.kdecoration2] library, theme, NoPlugin` | kwinrc → [org.kde.kdecoration2] library, theme, NoPlugin | KWin `reloadConfig` | :140-154 |
+| `[kdeglobals][KDE] widgetStyle` | kdeglobals → [KDE] widgetStyle | `notifyChange(StyleChanged)`; skipped if the style plugin is not installed | :186-208 |
+| `[kdeglobals][General] ColorScheme` (or a `contents/colors` file) | kdeglobals → [General] ColorScheme; plus the whole colour scheme is merged into `~/.config/kdeglobals` by `applyScheme()` | `notifyChange(PaletteChanged)` | :210-230 |
+| `[kdeglobals][Icons] Theme` | kdeglobals → [Icons] Theme | `KIconLoader::emitChange` for every group | :232-246 |
+| `[plasmarc][Theme] name` | plasmarc → [Theme] name | KConfig notify | :248-255 |
+| `[kcminputrc][Mouse] cursorTheme` | kcminputrc → [Mouse] cursorTheme | runs `plasma-setup-xwayland`; `notifyChange(CursorChanged)` | :651-666 |
+| `[kdeglobals][General] font, fixed, smallestReadableFont, toolBarFont, menuFont`; `[kdeglobals][WM] activeFont` | same keys in kdeglobals | signal `org.kde.KDEPlatformTheme.refreshFonts` on `/KDEPlatformTheme` | :257-315, :513-533 |
+| `[kwinrc][org.kde.kdecoration2] library, theme, NoPlugin` | kwinrc → [org.kde.kdecoration2] library, theme, NoPlugin | KWin `reloadConfig` | :141-155 |
 | `[kwinrc][org.kde.kdecoration2] BorderSize` | kwinrc → [org.kde.kdecoration2] BorderSize | KWin `reloadConfig` | :167-174 |
-| `[kwinrc][WindowSwitcher] LayoutName` | kwinrc → **[TabBox]** LayoutName | KWin `reloadConfig` | :122-129 |
-| `[kwinrc][Windows] Placement` | kwinrc → [Windows] Placement | KWin `reloadConfig` | :131-138 |
-| `[ksplashrc][KSplash] Theme` (or the package's own splash) | ksplashrc → [KSplash] Theme, Engine=KSplashQML | none | :104-120 |
-| `contents/layouts/layoutdefaults`: `[kwinrc][org.kde.kdecoration2] ButtonsOnLeft, ButtonsOnRight` | kwinrc → [org.kde.kdecoration2] ButtonsOnLeft/Right | KWin `reloadConfig` | :156-165, :423-429 |
-| `contents/layouts/layoutdefaults`: `[kwinrc][Windows] BorderlessMaximizedWindows` | kwinrc → [Windows] BorderlessMaximizedWindows (forced to `false` when absent) | KWin `reloadConfig` | :176-184, :430-434 |
+| `[kwinrc][WindowSwitcher] LayoutName` | kwinrc → **[TabBox]** LayoutName | KWin `reloadConfig` | :123-130 |
+| `[kwinrc][Windows] Placement` | kwinrc → [Windows] Placement | KWin `reloadConfig` | :132-139 |
+| `[ksplashrc][KSplash] Theme` (or the package's own splash) | ksplashrc → [KSplash] Theme, Engine=KSplashQML | none | :107-121 |
+| `contents/layouts/defaults` (package key `layoutdefaults`; plasma-workspace/shell/packageplugins/lookandfeel/lookandfeel.cpp:27): `[kwinrc][org.kde.kdecoration2] ButtonsOnLeft, ButtonsOnRight` | kwinrc → [org.kde.kdecoration2] ButtonsOnLeft/Right | KWin `reloadConfig` | :157-165, :423-429 |
+| `contents/layouts/defaults`: `[kwinrc][Windows] BorderlessMaximizedWindows` | kwinrc → [Windows] BorderlessMaximizedWindows (forced to `false` when absent) | KWin `reloadConfig` | :176-184, :430-434 |
 | `contents/layouts/*.js` (the desktop layout) | not a key write: D-Bus `org.kde.PlasmaShell.loadLookAndFeelDefaultLayout(packageId)` on `/PlasmaShell` — plasmashell **replaces all panels and desktops** with the script's layout | — | :411-421 |
 
 All line numbers are in plasma-workspace/libklookandfeel/klookandfeelmanager.cpp [source]. The
@@ -138,7 +231,7 @@ Light/dark pairing (relevant to "Bezel Dark"/"Bezel Light"): `kdeglobals [KDE]` 
 default false), `AutomaticLookAndFeelOnIdle` (true), `AutomaticLookAndFeelIdleInterval` (5 s)
 (plasma-workspace/kcms/lookandfeel/lookandfeelsettings.kcfg) [source]. When the automatic
 day/night switch is on, only the *Appearance* subset is applied on each switch, never the layout
-(startplasma.cpp:397, `KLookAndFeelManager::AppearanceSettings`). [source]
+(startplasma.cpp:396, `KLookAndFeelManager::AppearanceSettings`). [source]
 
 ## 2. Settings catalogue
 
@@ -150,12 +243,13 @@ says how a script makes the change take effect without logging out: **N** = the 
 tool; **S** = needs a plasmashell script or a plasmashell restart; **L** = only at next login.
 "Risk" is about clobbering a deliberate user choice or about behaviour surprises, not about crashes.
 
-Premises in the brief that are **false or changed in 6.8** (details in the sections):
+Common assumptions (from Plasma 5 habits and older guides) that are **false or changed in 6.8**
+(details in the sections):
 
-| Brief item | Reality in Plasma 6.8 |
+| Assumption | Reality in Plasma 6.8 |
 |---|---|
-| "Latency policy", "render loop" options | Removed. `kwinrc [Compositing]` has only `Backend`, `Enabled`, `LastFailureTimestamp`, `AllowTearing` (kwin/src/kwin.kcfg:260-274). The old *Compositor* settings page no longer exists: there is no `kwincompositing` module in kwin/src/kcms (modules present: animations, decoration, desktop, effects, options, rules, screenedges, scripts, tabbox, virtualkeyboard, xwayland). [source] |
-| "Background contrast" effect | No such effect plugin in 6.8 (kwin/src/plugins has `blur` but no `contrast`/`backgroundcontrast`). Blur gained a `Saturation` setting instead. [source] |
+| "Latency policy", "render loop" options | Removed. `kwinrc [Compositing]` has only `Backend`, `Enabled`, `LastFailureTimestamp`, `AllowTearing` (kwin/src/kwin.kcfg:261-274). The old *Compositor* settings page no longer exists: there is no `kwincompositing` module in kwin/src/kcms (modules present: animations, decoration, desktop, effects, options, rules, screenedges, scripts, tabbox, virtualkeyboard, xwayland). [source] |
+| "Background contrast" effect | No such effect plugin in 6.8 (kwin/src/plugins has `blur` but no `contrast`/`backgroundcontrast`). Blur gained a `Saturation` setting in 6.6. [source] |
 | "Forced font DPI" | Removed for Wayland in 6.0 (plasma-workspace/kcms/fonts/kconf_update/plasma6.0-remove-dpi-settings.cpp deletes `forceFontDPIWayland`); the Fonts page has no DPI control in 6.8. The X11-only `forceFontDPI` is read only by sddm-kcm. [source] |
 | "Desktop grid" effect | Not a separate effect; it is a mode of Overview (`[Effect-overview] GridBorderActivate`). [source] |
 | X11 session | Not shipped: plasma-workspace/login-sessions installs only `plasmawayland.desktop` into `wayland-sessions`; there is no `startplasma-x11` in plasma-workspace/startkde; the CMake option `WITH_X11_SESSION "(deprecated)"` is declared (CMakeLists.txt:13) but referenced nowhere else. Xwayland for X11 *applications* remains. [source] |
@@ -168,7 +262,7 @@ a grep of its content) [source]:
 
 | Item | Status by version |
 |---|---|
-| Animations page (`kwin/src/kcms/animations`) | absent in 6.3; present 6.4 → 6.8. Before that the speed slider lived on General Behavior and effect choice on Desktop Effects. |
+| Animations page (`kwin/src/kcms/animations`) | absent in 6.3; present 6.4 → 6.8. (Before that the speed slider lived on General Behavior and the effect choice on Desktop Effects [unverified, from memory].) |
 | Compositor page (`kwin/src/kcms/compositing`) | present 6.0 → 6.3; gone from 6.4. |
 | `kwinrc [Compositing]` keys | 6.0–6.3: `Backend`, `Enabled`, `LastFailureTimestamp`, `GLTextureFilter`, `GLStrictBinding`, `GLLegacy`, `HiddenPreviews`, `GLPlatformInterface`, `WindowsBlockCompositing`, `AllowTearing`. 6.5 → 6.8: only `Backend`, `Enabled`, `LastFailureTimestamp`, `AllowTearing`. `LatencyPolicy` is not in the 6.0 schema either: it is a Plasma 5 option. |
 | Background contrast effect (`kwin/src/plugins/backgroundcontrast`) | present through 6.4; gone from 6.5. |
@@ -196,7 +290,7 @@ a "More effects settings:" link to Desktop Effects. kwin/src/kcms/animations/ui/
 
 | Setting | UI label (6.8) | File | Group | Key | Values / default | Live | Notes |
 |---|---|---|---|---|---|---|---|
-| Global animation speed | Animations → "Global animation speed:" (also on Quick Settings) | kdeglobals | KDE | `AnimationDurationFactor` | Double ≥ 0, default `1`. It is a *duration multiplier*: the slider offers 4, 2, 1.5, 1, 0.75, 0.5, 0 (main.qml:45-53). `0` = "Instant" = animations off. | **N** — KWin watches it (kwin/src/options.cpp:90-93), so do Kirigami/QtQuick units (libplasma/.../units.cpp:23, qqc2-desktop-style/.../animationspeedprovider.cpp:41), Breeze widget style (breeze/kstyle/breezestyle.cpp:2079-2083) and kde-gtk-config (kded/gtkconfig.cpp:391). The page additionally broadcasts `notifyChange(3 /*SettingsChanged*/, 0)` (kwin/src/kcms/animations/kcm.cpp:131-139). | Every KWin effect duration goes through `animationTime()` = default × factor (kwin/src/effect/effect.cpp:437-451). GTK apps cannot scale durations; they only get animations on/off. Any value is accepted by the config even if the slider cannot show it (e.g. `0.8`): the slider then snaps to the nearest lower stop. |
+| Global animation speed | Animations → "Global animation speed:" (also on Quick Settings) | kdeglobals | KDE | `AnimationDurationFactor` | Double ≥ 0, default `1`. It is a *duration multiplier*: the slider offers 4, 2, 1.5, 1, 0.75, 0.5, 0 (main.qml:44-52). `0` = "Instant" = animations off. | **N** — KWin watches it (kwin/src/options.cpp:90-93), so do Kirigami/QtQuick units (libplasma/.../units.cpp:23, qqc2-desktop-style/.../animationspeedprovider.cpp:41), Breeze widget style (breeze/kstyle/breezestyle.cpp:2079-2083) and kde-gtk-config (kded/gtkconfig.cpp:391). The page additionally broadcasts `notifyChange(3 /*SettingsChanged*/, 0)` (kwin/src/kcms/animations/kcm.cpp:131-139). | Every KWin effect duration goes through `animationTime()` = default × factor (kwin/src/effect/effect.cpp:437-451). GTK apps cannot scale durations; they only get animations on/off. Any value is accepted by the config even if the slider cannot show it (e.g. `0.8`): the slider then snaps to the nearest lower stop. |
 | Reduced motion | same slider at "Instant" | kdeglobals | KDE | `AnimationDurationFactor=0` | — | N | There is no separate reduced-motion switch. Factor 0 is reported to Qt ≥ 6.12 apps as `Qt::MotionPreference::ReducedMotion` (plasma-integration/qt6/src/platformtheme/khintssettings.cpp:489-494) and to GTK as `gtk-enable-animations=false` (kde-gtk-config/kded/gtkconfig.cpp:323-325). [source] |
 | Window open/close | "Window open/close:" | kwinrc | Plugins | `scaleEnabled` (default **true**), `fadeEnabled` (false), `glideEnabled` (false) | exclusive group `toplevel-open-close-animation`: enable exactly one, disable the others | **N** on 6.6+ — KWin watches `[Plugins]` and loads/unloads the named effects immediately (kwin/src/effect/effecthandler.cpp:1564-1600); on 6.4–6.5 call `loadEffect`/`unloadEffect` | "None" in the combo = all three false. |
 | …Scale parameters | Configure… | kwinrc | Effect-scale | `Duration` (ms, 0 = default), `InScale` (0.8), `OutScale` (0.8) | | **E** = D-Bus `org.kde.kwin.Effects.reconfigureEffect scale` on `/Effects` (a plain KWin `reconfigure` does not make effects re-read their parameters; the effect config dialogs call `reconfigureEffect` themselves, e.g. kwin/src/plugins/blur/blur_config.cpp:40) | kwin/src/plugins/scale/package/contents/config/main.xml |
@@ -269,11 +363,11 @@ input-to-photon latency; the compositor already tunes that per frame, and the re
 | Setting | UI location (6.8) | File | Group | Key | Values / default | Live | Risk / notes |
 |---|---|---|---|---|---|---|---|
 | Blur | Desktop Effects → Blur → Configure: "Blur strength:" (1–15), "Noise strength:" (0–14), "Saturation:" (100–500) (kwin/src/plugins/blur/blur_config.ui) | kwinrc | Plugins; Effect-blur | `blurEnabled` (true); `BlurStrength` (15), `NoiseStrength` (5), `Saturation` (150) (blur.kcfg) | Int | N for enable; E (`reconfigureEffect blur`) for values | Blur only shows where a surface asks for it (panels, popups, Konsole with blur on, translucent Plasma Style). Cosmetic, low risk. |
-| Background contrast | — | — | — | — | does not exist in 6.8 | — | see table of false premises |
+| Background contrast | — | — | — | — | does not exist in 6.8 | — | see the table of changed assumptions at the top of section 2 |
 | Translucency | Desktop Effects → Translucency (off by default) | kwinrc | Plugins; Effect-translucency | `translucencyEnabled`; `MoveResize` (80), `Dialogs` (100), `Inactive` (100), `ComboboxPopups` (100), `Menus` (100), `ExcludeFullScreen`, `IndividualMenuConfig`, `DropdownMenus`, `PopupMenus`, `TornOffMenus` | percent opacity | N / E | Readability cost; not recommended as a default. |
 | Dim inactive | Desktop Effects → Dim Inactive (off) | kwinrc | Plugins; Effect-diminactive | `diminactiveEnabled`; `Strength` (25), `DimPanels` (false), `DimDesktop` (false), `DimKeepAbove` (false), `DimByGroup` (true), `DimFullScreen` (true) | | N / E | |
 | Wobbly windows, magic lamp, etc. | Desktop Effects | kwinrc | Plugins; Effect-wobblywindows … | `wobblywindowsEnabled` (false) … | | N | off by default; keep off for a "clean" theme |
-| Window decoration plugin and theme | Colors & Themes → Window Decorations | kwinrc | org.kde.kdecoration2 | `library` (`org.kde.breeze`), `theme` (`Breeze`); Aurorae themes use `library=org.kde.kwin.aurorae`, `theme=__aurorae__svg__<Name>` | | R (the page sends the `reloadConfig` signal: kwin/src/kcms/decoration/kcm.cpp:132-135) | Global Theme can set this (section 1.3). |
+| Window decoration plugin and theme | Colors & Themes → Window Decorations | kwinrc | org.kde.kdecoration2 | `library` (`org.kde.breeze`), `theme` (`Breeze`); Aurorae SVG themes use `theme=__aurorae__svg__<Name>` with `library=org.kde.kwin.aurorae` (plugin v1) or `org.kde.kwin.aurorae.v2` (aurorae/v1/CMakeLists.txt:9, v2/CMakeLists.txt:6; which one the 6.8 settings page writes: see `09-style-colors-decorations.md`). Note the kwinrc group keeps the name `org.kde.kdecoration2` although the plugin namespace is `org.kde.kdecoration3` | | R (the page sends the `reloadConfig` signal: kwin/src/kcms/decoration/kcm.cpp:132-135) | Global Theme can set this (section 1.3). |
 | Border size | Window Decorations → border size button | kwinrc | org.kde.kdecoration2 | `BorderSize` = None, NoSides, Tiny, Normal, Large, VeryLarge, Huge, VeryHuge, Oversized (kwin/src/kcms/decoration/utils.cpp:16-24); `BorderSizeAuto` (Bool, default **true**) | | R | **When `BorderSizeAuto` is true the `BorderSize` value is ignored** and the decoration's recommended size is used (kwin/src/decorations/settings.cpp:164-170). The Global Theme writes only `BorderSize` (klookandfeelmanager.cpp:167-174), so a theme-supplied border size has no effect unless `BorderSizeAuto=false` is also written. [source] |
 | Titlebar buttons | Window Decorations → "Configure Titlebar Buttons…" | kwinrc | org.kde.kdecoration2 | `ButtonsOnLeft` (default `MSE`), `ButtonsOnRight` (default `HIAX`); letters: M menu, N app menu, S on all desktops, H help, I minimise, A maximise, X close, F keep above, B keep below, E exclude from capture, `_` spacer (kwin/src/decorations/settings.cpp:71-81; kwindecorationsettings.kcfg) | | R | Global Theme can set this via `layoutdefaults`. |
 | Close on double-click menu, tooltips | same dialog | kwinrc | org.kde.kdecoration2 | `CloseOnDoubleClickOnMenu` (false), `ShowToolTips` (true), `AlwaysShowExcludeFromCapture` (false) | | R | |
@@ -330,7 +424,7 @@ running `plasmashell` process:
 
 | File | Contents | Structure |
 |---|---|---|
-| `~/.config/plasma-org.kde.plasma.desktop-appletsrc` | Every containment (one per desktop per screen per activity, one per panel, one for the system tray) and every widget inside it, with each widget's settings and each desktop's wallpaper. | `[Containments][<id>]` keys `plugin` (`org.kde.panel`, `org.kde.plasma.folder` or `org.kde.desktopcontainment`, `org.kde.plasma.private.systemtray`), `location` (3 top, 4 bottom, 5 left, 6 right — libplasma/src/plasma/plasma.h:89-97), `formfactor` (2 horizontal, 3 vertical), `lastScreen`, `activityId`, `wallpaperplugin`, `immutability` (libplasma/src/plasma/containment.cpp:160-170, 225-232). Widgets: `[Containments][<id>][Applets][<id>]` with `plugin`, `immutability`; their settings under `…[Configuration][<Group>]` (libplasma/src/plasma/applet.cpp:117-126). Panel widget order: `[Containments][<id>][General] AppletOrder`. Wallpaper: `[Containments][<id>][Wallpaper][org.kde.image][General] Image`, `FillMode`. [source] |
+| `~/.config/plasma-org.kde.plasma.desktop-appletsrc` | Every containment (one per desktop per screen per activity, one per panel, one for the system tray) and every widget inside it, with each widget's settings and each desktop's wallpaper. | `[Containments][<id>]` keys `plugin` (`org.kde.panel` for panels; `org.kde.plasma.folder` or `org.kde.desktopcontainment` for desktops), `location` (3 top, 4 bottom, 5 left, 6 right — libplasma/src/plasma/plasma.h:89-97), `formfactor` (2 horizontal, 3 vertical), `lastScreen`, `activityId`, `wallpaperplugin`, `immutability` (libplasma/src/plasma/containment.cpp:160-170, 225-232). Widgets: `[Containments][<id>][Applets][<id>]` with `plugin`, `immutability`; their settings under `…[Configuration][<Group>]` (libplasma/src/plasma/applet.cpp:117-126). Panel widget order: `[Containments][<id>][General] AppletOrder`. Wallpaper: `[Containments][<id>][Wallpaper][org.kde.image][General] Image`, `FillMode`. [source] |
 | `~/.config/plasmashellrc` | Panel geometry and behaviour, keyed by the panel's containment id. | `[PlasmaViews][Panel <id>]` keys `alignment`, `floating`, `floatingApplets`, `panelVisibility`, `panelOpacity`, `panelLengthMode`; `[PlasmaViews][Panel <id>][Defaults] thickness`; and **resolution-dependent** sub-groups `[PlasmaViews][Panel <id>][Horizontal<screen-width>]` / `[Vertical<screen-height>]` holding `maxLength`, `minLength`, `offset` (plasma-workspace/shell/panelview.cpp:144-199, 215-512, 829-861). [source] |
 
 Ids are integers allocated at creation time; they differ on every machine. **Neither file can be
@@ -401,14 +495,14 @@ marginsseparator, [kimpanel for CJK/Indic locales], systemtray, digitalclock, sh
 
 | Setting | UI (6.8) | File | Group | Key | Values / default | Live | Notes |
 |---|---|---|---|---|---|---|---|
-| Breeze widget style options | Application Style → Breeze → edit | breezerc | Style | `TabBarDrawCenteredTabs` (false), `ToolBarDrawItemSeparator` (true), `ViewDrawFocusIndicator` (true), `SliderDrawTickMarks` (true), `ViewDrawTreeBranchLines` (true), `ViewInvertSortIndicator` (true), `DockWidgetDrawFrame` (false), `SidePanelDrawFrame` (false), `MenuItemDrawStrongFocus` (true), `MenuOpacity` (100), `MnemonicsMode` = MN_NEVER / **MN_AUTO** / MN_ALWAYS, `ScrollBarAddLineButtons` (0), `ScrollBarSubLineButtons` (0), `WindowDragMode` = WD_NONE / **WD_MINIMAL** / WD_FULL, `SplitterProxyEnabled` (true), `SplitterProxyWidth` (12), `AnimationsEnabled` (true), `AnimationsDuration` (100), `ProgressBarAnimated` (true), `ProgressBarBusyStepDuration` (800), `StackedWidgetTransitionsEnabled` (false) | | G `notifyChange(2 /*StyleChanged*/)`; running apps partly need restart | Full list from breeze/kstyle/breeze.kcfg [source]. `MenuOpacity` < 100 gives translucent (blurred) menus in Qt Widgets apps — the only "glass" knob Breeze has. Corner radius and spacing are compile-time constants (breeze/kstyle/breezemetrics.h), not keys. |
+| Breeze widget style options | Application Style → Breeze → edit | breezerc | Style | `TabBarDrawCenteredTabs` (false), `ToolBarDrawItemSeparator` (true), `ViewDrawFocusIndicator` (true), `SliderDrawTickMarks` (true), `ViewDrawTreeBranchLines` (true), `ViewInvertSortIndicator` (true), `DockWidgetDrawFrame` (false), `SidePanelDrawFrame` (false), `MenuItemDrawStrongFocus` (true), `MenuOpacity` (100), `MnemonicsMode` = MN_NEVER / **MN_AUTO** / MN_ALWAYS, `ScrollBarAddLineButtons` (0), `ScrollBarSubLineButtons` (0), `WindowDragMode` = WD_NONE / **WD_MINIMAL** / WD_FULL, `SplitterProxyEnabled` (true), `SplitterProxyWidth` (12), `AnimationsEnabled` (true), `AnimationsDuration` (100), `ProgressBarAnimated` (true), `ProgressBarBusyStepDuration` (800), `StackedWidgetTransitionsEnabled` (false) | | signal `/BreezeStyle org.kde.Breeze.Style.reparseConfiguration` (breeze/kstyle/breezestyle.cpp:279-288) | Full list from breeze/kstyle/breeze.kcfg [source]. `MenuOpacity` < 100 gives translucent (blurred) menus in Qt Widgets apps — the only "glass" knob Breeze has. Corner radius and spacing are compile-time constants (breeze/kstyle/breezemetrics.h), not keys. |
 | Widget style, Union | Application Style | kdeglobals | KDE | `widgetStyle` (Breeze), `unionStyle` (breeze) | | G | plasma-workspace/kcms/style/stylesettings.kcfg. `unionStyle` selects the style definition for the newer Union engine; see `09-…md`. |
 | Icons in buttons/menus, toolbar text | Application Style | kdeglobals | KDE; Toolbar style | `ShowIconsOnPushButtons` (true), `ShowIconsInMenuItems` (true); `ToolButtonStyle` (TextBesideIcon), `ToolButtonStyleOtherToolbars` (TextBesideIcon) | | G | |
 | Single vs double click | General Behavior → "Clicking files or folders:" "Selects them" / "Opens them" | kdeglobals | KDE | `SingleClick` | Bool, default **false** (double-click opens) | G `notifyChange(3, 0 /*SETTINGS_MOUSE*/)` | **Muscle memory. Never change from a theme.** plasma-desktop/kcms/workspaceoptions/workspaceoptions_kdeglobalssettings.kcfg |
 | Smooth scrolling, double-click interval, scrollbar click | General Behavior | kdeglobals | KDE | `SmoothScroll` (true), `DoubleClickInterval` (400 ms, 100–2000), `ScrollbarLeftClickNavigatesByPage` (false) | | G | |
 | Fonts | Text & Fonts → Fonts: "General:", "Fixed width:", "Small:", "Toolbar:", "Menu:", "Window title:" | kdeglobals | General; WM | `font`, `fixed`, `smallestReadableFont`, `toolBarFont`, `menuFont`; `[WM] activeFont` | QFont strings, e.g. `Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1` | signal `org.kde.KDEPlatformTheme.refreshFonts` on `/KDEPlatformTheme` + `notifyChange(1 /*FontChanged*/)` | Settable by the Global Theme. A theme may only reference fonts that are installed; an unknown family silently falls back. |
 | Anti-aliasing, sub-pixel, hinting | Fonts: "Anti-Aliasing: Enable", "Sub-pixel rendering:", "Hinting:" | kdeglobals **and** the user's fontconfig file (`~/.config/fontconfig/fonts.conf`) | General | `XftAntialias`, `XftSubPixel` (default rgb), `XftHintStyle` (default hintslight) | | next app start; GTK via kde-gtk-config | plasma-workspace/kcms/fonts/fontsaasettings.cpp:37-45, 146-190. Writes XML into fonts.conf through `KXftConfig`; not scriptable with kwriteconfig alone. Panel-type specific (OLED/rotated panels differ). Leave alone. |
-| Forced font DPI | — | — | — | — | removed (see false premises) | — | On Wayland, size is governed by per-output scale. |
+| Forced font DPI | — | — | — | — | removed (see the table at the top of section 2) | — | On Wayland, size is governed by per-output scale. |
 | Display scale | Display Configuration → "Scale:" | kwinoutputconfig.json | per output | — | 50 %–300 % in the slider (kscreen/kcm/ui/OutputPanel.qml:113-114) | T `kscreen-doctor output.<name>.scale.<f>` | Per-display and per-eyesight. Framework panels have known good factors (see `02-framework-hardware-targets.md`); KWin already picks a default scale from the EDID physical size. Do not automate; at most *suggest* a value in the README. |
 | Cursor theme and size | Colors & Themes → Cursors | kcminputrc | Mouse | `cursorTheme` (default `default` in the schema; Breeze Global Theme sets `breeze_cursors`), `cursorSize` (24) | | T `plasma-apply-cursortheme [--size N] <theme>` | Theme is settable by the Global Theme; **size is not**. |
 | Touchpad | Mouse & Touchpad → Touchpad | kcminputrc | `[Libinput][<vendor id>][<product id>][<device name>]` per device; `[Libinput][Defaults][Touchpad]` as the fallback for every touchpad (kwin/src/backends/libinput/connection.cpp:718-736) | `TapToClick`, `TapAndDrag`, `TapDragLock`, `NaturalScroll`, `ScrollMethod`, `ScrollFactor`, `PointerAcceleration`, `PointerAccelerationProfile`, `ClickMethod`, `DisableWhileTyping`, `MiddleButtonEmulation`, `LmrTapButtonMap`, `DisableEventsOnExternalMouse`, `LeftHanded`, `Enabled` (kwin/src/backends/libinput/device.cpp) | | N for the per-device group (kwin/src/input.cpp:2976-2977) [partly verified: watcher exists; which groups re-apply live not traced] | The `Defaults/Touchpad` group is the clean way for a *vendor image* to ship "tap to click on"; for a per-user theme it is still a behavioural change. Tier 2 at most. |
@@ -451,11 +545,11 @@ kreadconfig6  [--file <file>] --dump | --dump-defaults [--include-globals]
 | Aspect | Behaviour (with line reference in kwriteconfig.cpp unless noted) |
 |---|---|
 | `--file` | Bare name (`kwinrc`) resolves to `~/.config/kwinrc`. Default when omitted: `kdeglobals` (:59-63). An absolute path works for writing but disables `--notify` (section 1.2). |
-| `--group` | Default group is `KDE` (:29-32). Repeat the option for nested groups: `--group Greeter --group Wallpaper --group org.kde.image --group General`. Use the literal `<default>` for keys outside any group. Empty group name → exit code 2 (:66-74). |
-| `--type` | Only two types are special: `bool` (accepts `true`, `on`, `yes`, `1` as true; anything else is false) and `path` (stored with `$HOME` substitution via `writePathEntry`). **Everything else, including numbers and lists, is written as the literal string given** (:84-96). There is no `int`/`double` type; pass `0.75`, `1,2,3`, `255,0,0` as text. |
-| `--delete` | Removes the key from the user's file, so the next layer (kdedefaults → /etc/xdg → compiled default) shows through (:82-83). This is the correct "undo" when the key did not exist before. |
-| `--notify` | Sets `KConfig::Notify` on that one write (:80), which makes `sync()` emit `org.kde.kconfig.notify.ConfigChanged` on `/<file>` — only if the value actually changed and the file name is not absolute (section 1.2). It does **not** call any reload method; whether anything happens depends on the target having a `KConfigWatcher` for that file/group. |
-| Immutability | If the file is not writable or the key is immutable (`[$i]` in a lower layer), nothing is written and the exit code is **2** (:76-78). An installer must check the exit code. |
+| `--group` | Default group is `KDE` (:27-30). Repeat the option for nested groups: `--group Greeter --group Wallpaper --group org.kde.image --group General`. Use the literal `<default>` for keys outside any group. Empty group name → exit code 2 (:66-74). |
+| `--type` | Only two types are special: `bool` (accepts `true`, `on`, `yes`, `1` as true; anything else is false) and `path` (stored with `$HOME` substitution via `writePathEntry`). **Everything else, including numbers and lists, is written as the literal string given** (:85-96). There is no `int`/`double` type; pass `0.75`, `1,2,3`, `255,0,0` as text. |
+| `--delete` | Removes the key from the user's file, so the next layer (kdedefaults → /etc/xdg → compiled default) shows through (:83-84). This is the correct "undo" when the key did not exist before. |
+| `--notify` | Sets `KConfig::Notify` on that one write (:81), which makes `sync()` emit `org.kde.kconfig.notify.ConfigChanged` on `/<file>` — only if the value actually changed and the file name is not absolute (section 1.2). It does **not** call any reload method; whether anything happens depends on the target having a `KConfigWatcher` for that file/group. |
+| Immutability | If the file is not writable or the key is immutable (`[$i]` in a lower layer), nothing is written and the exit code is **2** (:77-79). An installer must check the exit code. |
 | Globals | The file is opened with `KConfig::NoGlobals` (:60-63), so writes always land in the named file, never in kdeglobals by accident. |
 | `kreadconfig6` | Reads through the cascade (so it returns the *effective* value, including kdedefaults and /etc/xdg when run inside a Plasma session). It cannot tell you whether the user's own file has the key; for backup purposes parse `~/.config/<file>` directly or compare with `--dump`. `--dump-defaults` prints what the value would be without the user's file (kreadconfig.cpp:96-99). |
 
@@ -475,7 +569,7 @@ kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group o
 
 | Tool (package) | Syntax | What it writes | Live? | Source |
 |---|---|---|---|---|
-| `plasma-apply-lookandfeel` (plasma-workspace) | `-l`/`--list`; `-a`/`--apply <id or absolute package dir>`; `--resetLayout`; `-k`/`--keep-auto` | Sets `kdeglobals [KDE] LookAndFeelPackage`, then `KLookAndFeelManager::save()` (section 1.3). **By default only the Appearance subset** ("By default do not modify the layout, unless explicitly specified"); `--resetLayout` adds DesktopLayout + TitlebarLayout + WindowPlacement, i.e. wipes and rebuilds panels. Without `--keep-auto` it turns `AutomaticLookAndFeel` off. Exit 1 with "Unable to find the theme named …" if not installed. | yes | plasma-workspace/kcms/lookandfeel/tool/lnftool.cpp:40-113 |
+| `plasma-apply-lookandfeel` (plasma-workspace) | `-l`/`--list`; `-a`/`--apply <id or absolute package dir>`; `--resetLayout`; `-k`/`--keep-auto` | Sets `kdeglobals [KDE] LookAndFeelPackage`, then `KLookAndFeelManager::save()` (section 1.3). **By default only the Appearance subset** ("By default do not modify the layout, unless explicitly specified"); `--resetLayout` adds DesktopLayout + TitlebarLayout + WindowPlacement, i.e. wipes and rebuilds panels. Without `--keep-auto` it turns `AutomaticLookAndFeel` off. Exit 1 with "Unable to find the theme named …" if the package is not installed; components named inside `defaults` are not validated, except widget style and colour scheme (`10-lab-notes.md`, E2 [tested there]; klookandfeelmanager.cpp:191-199 for the style check). | yes | plasma-workspace/kcms/lookandfeel/tool/lnftool.cpp:40-113 |
 | `plasma-apply-colorscheme` | `<scheme name>`; `-l`/`--list-schemes`; `-a`/`--accent-color <svg colour name or #hex>` | User layer: `kdeglobals [General] ColorScheme` + the whole scheme merged into kdeglobals; with `-a`: `AccentColor`, `LastUsedCustomAccentColor`, `accentColorFromWallpaper=false`. Starts the KWin "blend changes" cross-fade and broadcasts `PaletteChanged`. | yes | plasma-workspace/kcms/colors/plasma-apply-colorscheme.cpp:42-158 |
 | `plasma-apply-desktoptheme` | `<theme id>`; `--list-themes` | User layer: `plasmarc [Theme] name` | yes | plasma-workspace/kcms/desktoptheme/plasma-apply-desktoptheme.cpp:35-38 |
 | `plasma-apply-cursortheme` | `<theme id>`; `--list-themes`; `--size <n>` | User layer: `kcminputrc [Mouse] cursorTheme`, `cursorSize` | yes (new windows; some apps at next start) | plasma-workspace/kcms/cursortheme/plasma-apply-cursortheme.cpp:40-44 |
@@ -574,8 +668,13 @@ decoration plugin/theme/buttons/border size (workspace.cpp:166; decorations/sett
 KWin scripts enable state (scripting/scripting.cpp:672), task switcher (tabbox/tabbox.cpp:288),
 screen edges (workspace.cpp:201). What it does **not** do: re-read effect parameters (use
 `reconfigureEffect`), nor load/unload effects (that is driven by the `[Plugins]` notify watcher,
-or `loadEffect`/`unloadEffect`). The Breeze decoration's `breezerc` is re-read because the
-decoration bridge is reconfigured [inferred from workspace.cpp:166; confirm on a live system].
+or `loadEffect`/`unloadEffect`). The Breeze decoration re-reads `breezerc` on reconfigure (it
+connects to `DecorationSettings::reconfigured`, breeze/kdecoration/breezedecoration.cpp:227-229)
+and also on *any* `KGlobalSettings.notifyChange` signal (breezedecoration.cpp:204-210). Breeze's
+own settings dialog sends the KWin `reloadConfig` signal followed by the signal
+`/BreezeDecoration org.kde.Breeze.Style.reparseConfiguration` (breeze/kdecoration/config/breezeconfigwidget.cpp:119-129);
+the Breeze widget style listens for that signal and for `/BreezeStyle org.kde.Breeze.Style.reparseConfiguration`
+(breeze/kstyle/breezestyle.cpp:279-288) to re-read `breezerc` in every running application. [source]
 
 Plasma 6 equivalents of the old "global settings changed" notifications
 (plasma-workspace/kcms/kcms-common_p.h:13-37; handler in
@@ -636,7 +735,9 @@ denominator.
 | `kwinrc [Effect-<id>] …` | `kwriteconfig6` | `reconfigureEffect <id>` |
 | `kwinrc [Windows]`, `[org.kde.kdecoration2]`, `[TabBox]`, `[ElectricBorders]`, `[MouseBindings]`, `[Compositing] AllowTearing`; `breezerc` (decoration groups) | `kwriteconfig6` | `reconfigure` |
 | `kwinrc [NightColor]` | `kwriteconfig6 --notify` | nothing |
-| `breezerc [Style]`, `kdeglobals [KDE] widgetStyle`, icon/toolbar options | `kwriteconfig6` | `notifyChange 2 0`; some apps only at next start |
+| `breezerc [Style]` | `kwriteconfig6` | signal `/BreezeStyle org.kde.Breeze.Style.reparseConfiguration` (`dbus-send --session --type=signal /BreezeStyle org.kde.Breeze.Style.reparseConfiguration`) |
+| `breezerc [Common]` shadows (shared by decoration and style) | `kwriteconfig6` | `reconfigure`, then signal `/BreezeDecoration org.kde.Breeze.Style.reparseConfiguration` |
+| `kdeglobals [KDE] widgetStyle`, icon/toolbar options | `kwriteconfig6` | `notifyChange 2 0`; some apps only at next start |
 | `kdeglobals [KDE] SingleClick`, `DoubleClickInterval` | `kwriteconfig6` | `notifyChange 3 0` |
 | Fonts in kdeglobals | `kwriteconfig6` | `refreshFonts` + `notifyChange 1 0` |
 | Panels, widgets, per-desktop wallpaper | Plasma script via `evaluateScript` | nothing |
@@ -651,13 +752,13 @@ denominator.
 |---|---|---|---|---|
 | XDG config cascade | A key missing from `~/.config/<file>` is taken from `<dir>/<file>` for each dir in `$XDG_CONFIG_DIRS` (default `/etc/xdg`). Vendors put their defaults there; users override by simply changing a setting. | all users | No (needs root). | develop-kde-org/content/docs/administration/kiosk/introduction.md:68-155 [docs] |
 | Extra `XDG_CONFIG_DIRS` entry | A distribution appends its own directory so that its settings package never collides with `/etc/xdg` files owned by other packages (Kubuntu's `/usr/share/kubuntu-default-settings/kf5-settings` appears in an example environment in develop-kde-org/content/docs/getting-started/building/ide/kdevelop.md:93). | all users | No. | [docs, incidental] |
-| KConfig immutability | `key[$i]=value`, `[Group][$i]`, or a lone `[$i]` at the top of a file in a system directory locks the key/group/file: user files cannot override it and programs hide the corresponding UI. | all users | No — but a theme installer must *cope* with it: `kwriteconfig6` writes nothing and returns exit code 2 on an immutable key (kconfig/src/kreadconfig/kwriteconfig.cpp:76-78). | kiosk/introduction.md:77-126 [docs]; [source] |
+| KConfig immutability | `key[$i]=value`, `[Group][$i]`, or a lone `[$i]` at the top of a file in a system directory locks the key/group/file: user files cannot override it and programs hide the corresponding UI. | all users | No — but a theme installer must *cope* with it: `kwriteconfig6` writes nothing and returns exit code 2 on an immutable key (kconfig/src/kreadconfig/kwriteconfig.cpp:77-79). | kiosk/introduction.md:77-126 [docs]; [source] |
 | KIOSK action restrictions | `[KDE Action Restrictions][$i]` in a system kdeglobals disables features; `plasma-desktop/scripting_console=false` makes `evaluateScript` fail with "Administrative policies prevent script execution". | all users | Must be detected and reported, not worked around. | plasma-workspace/shell/shellcorona.cpp:2001-2004 [source]; kiosk/keys.md [docs] |
 | `kconf_update` | `*.upd` files in `<data dir>/kconf_update/` (`Version=6`, `Id=`, `Script=file[,interpreter]`, `ScriptArguments=`) are run once per user; completed ids are recorded in `~/.config/kconf_updaterc` (`[<file>.upd] done=`). Used by upstream to migrate renamed or removed keys (6.8 ships e.g. `kwin.upd`, `plasma6.0-remove-dpi-settings.upd`, `plasmashell-6.0-keep-default-floating-setting-for-plasma-5-panels.upd`, `plasma6.8-remove-action-menu-shortcut.upd`). | per user, once | Technically the lookup uses every `GenericDataLocation` (kconfig/src/kconf_update/kconf_update.cpp:142-146), which includes `~/.local/share/kconf_update/`. **Do not use it for a theme**: it runs arbitrary code at login with no UI, no undo and no relation to which theme is selected. The idea worth copying is the *ledger* (record what was done, by id). | kconf_update.cpp:74, 142-154, 171-219, 249-263 [source]. That kded starts it at login is [unverified]. |
 | Shell package `updates/*.js` | Plasma scripts in the shell package run once per user; ledger in `plasmashellrc [Updates] performed=`. | per user, once | No (belongs to the shell package in `/usr/share/plasma/shells`). | develop-kde-org/content/docs/plasma/scripting/_index.md:71-89 [docs] |
 | Default layout (`layout.js`, look-and-feel `layouts/<shell>-layout.js`, optional `-prelayout.js`) | Evaluated when the user has no applets config yet (first login) or when a Global Theme's layout is explicitly applied. | first login / explicit apply | Yes, through the Global Theme package. | plasma-workspace/shell/shellcorona.cpp:1081-1121 [source] |
 | `/etc/skel` | Files are copied into a new home directory at account creation. They become ordinary *user-layer* values: they cannot be updated later and do not affect existing users. Distributions prefer `/etc/xdg` for that reason. | new accounts only | No. | general Linux behaviour [unverified for any specific distribution] |
-| Distribution "settings" packages | Install a Global Theme system-wide and set `/etc/xdg/kdeglobals [KDE] LookAndFeelPackage=<id>`. At each login `startplasma` compares that id with `~/.config/kdedefaults/package` and, if different, regenerates the kdedefaults layer in `Defaults` mode — so the vendor look applies to every user without touching any user file. | all users | The same code path is what makes a user-selected Global Theme work. | plasma-workspace/startkde/startplasma.cpp:430-447; kcms/lookandfeel/lookandfeelsettings.kcfg [source] |
+| Distribution "settings" packages | Install a Global Theme system-wide and set `/etc/xdg/kdeglobals [KDE] LookAndFeelPackage=<id>`. At each login `startplasma` compares that id with `~/.config/kdedefaults/package` and, if different, regenerates the kdedefaults layer in `Defaults` mode — so the vendor look applies to every user without touching any user file. | all users | The same code path is what makes a user-selected Global Theme work. | plasma-workspace/startkde/startplasma.cpp:430-445; kcms/lookandfeel/lookandfeelsettings.kcfg [source] |
 | Vendor input defaults | `kcminputrc [Libinput][Defaults][Touchpad]` (also `[Pointer]`, `[Keyboard]`) supplies defaults for every device of that class. | any layer | Yes, but it is behaviour, not theme. | kwin/src/backends/libinput/connection.cpp:718-736 [source] |
 | Environment scripts | `*.sh` in `plasma-workspace/env/` under every config location (`/etc/xdg/…`, `~/.config/…`) are sourced by `startplasma` before the session starts. | login | Possible in `~/.config/plasma-workspace/env/`, but only takes effect at next login and is the wrong tool for theming. | plasma-workspace/startkde/startplasma.cpp:327-346 [source] |
 
@@ -668,7 +769,7 @@ denominator.
   (startplasma.cpp:421-428).
 - **What writes it:** only `KLookAndFeelManager` — from the Global Theme page, from
   `plasma-apply-lookandfeel`, from the automatic light/dark switcher, and from `startplasma` at
-  login when the recorded package id is stale (startplasma.cpp:441-447). No other settings page
+  login when the recorded package id is stale (startplasma.cpp:439-445). No other settings page
   writes there. One upstream migration also edits it: `kwin-6.0-remove-breeze-tabbox-default`
   deletes a stale `[TabBox] LayoutName=org.kde.breeze.desktop` from `kdedefaults/kwinrc`
   (kwin/kconf_update/kwin-6.0-remove-breeze-tabbox-default.cpp:12-24) — proof that stale values in
@@ -686,12 +787,15 @@ denominator.
   new version of Bezel ships different `defaults` under the same id, existing users keep the old
   kdedefaults values until the theme is applied again. The one exception is the colour scheme
   *file*: `startplasma` hashes it (`ColorSchemeHash`) and re-applies it when the hash changed
-  (startplasma.cpp:448-466). An updater should therefore re-run
+  (startplasma.cpp:446-466). An updater should therefore re-run
   `plasma-apply-lookandfeel -a <id> --keep-auto` after installing new files.
-- **What is cleanly reversible:** everything in this layer is replaced when another Global Theme
-  is applied, and nothing in it is "the user's data". What is *not* restored is the user's own
-  pre-Bezel overrides for the covered keys (deleted at apply time) and the previous panel layout
-  if the layout was applied.
+- **What is reversible, and what is not:** nothing in this layer is "the user's data", and the
+  keys the *next* Global Theme defines are overwritten when it is applied. Keys the next theme does
+  not define keep Bezel's value (section 1.3), so a complete exit needs a cleanup step: for each
+  key Bezel's `defaults` sets that Breeze's does not, delete it from `~/.config/kdedefaults/<file>`
+  if it still holds Bezel's value. What is never restored by Plasma is the user's own pre-Bezel
+  overrides for the covered keys (deleted at apply time) and the previous panel layout if the
+  layout was applied.
 - **Lesson for Bezel:** the kdedefaults layer is the right home for anything the Global Theme
   format can express. It is tempting to write *additional* keys there from an installer (so they
   behave as soft defaults the user can override); section 7 explains why that is rejected (keys
@@ -704,9 +808,9 @@ denominator.
 | | Declarative (Global Theme) | Imperative (script writes) |
 |---|---|---|
 | Where values land | `~/.config/kdedefaults/*` | `~/.config/*` (user layer), plasmashell's own files, display config |
-| Who undoes it | Plasma, when another Global Theme is applied | Only the installer — it must remember what it changed |
+| Who undoes it | Plasma, when another Global Theme is applied — but only for keys that theme also defines; the rest needs the uninstaller | Only the installer — it must remember what it changed |
 | Clobbers user choices? | Yes, for the fixed key list in 1.3 (by design, the user asked for the theme) | Only if the script is careless |
-| Survives "apply Breeze"? | No (good) | **Yes** (bad, unless a revert is run) |
+| Survives "apply Breeze"? | Colours, widget style, icons, Plasma Style, cursor, decoration, splash: no. Fonts, border size, titlebar buttons, task-switcher layout, placement: **yes** | **Yes** (unless a revert is run) |
 | Needs a backup? | Layout only | Always: per-key previous values |
 
 ### 5.2 Rules
@@ -756,7 +860,7 @@ denominator.
 |---|---|---|
 | Is this a Plasma 6 session? | `$KDE_SESSION_VERSION` = `6`, `$XDG_CURRENT_DESKTOP` = `KDE`, `$KDE_FULL_SESSION` = `true` | set in plasma-workspace/startkde/startplasma.cpp:412-415 [source] |
 | Which Plasma version? | `plasmashell --version` → `plasmashell 6.8.4` (version string is the project version, shell/main.cpp:126); or the scripting property `applicationVersion` | [source]; output format [unverified until run] |
-| Wayland or X11? | `$XDG_SESSION_TYPE`. Upstream 6.8 ships only the Wayland session (section 2, false premises); a distribution could still carry an X11 session from the separate `kwin-x11` code base [unverified], so keep the check but treat X11 as untested. | [source] |
+| Wayland or X11? | `$XDG_SESSION_TYPE`. Upstream 6.8 ships only the Wayland session (section 2, first table); a distribution could still carry an X11 session from the separate `kwin-x11` code base [unverified], so keep the check but treat X11 as untested. | [source] |
 | Is a graphical session reachable? | `plasma-apply-lookandfeel`, `-desktoptheme`, `-cursortheme` and `plasma-changeicons` construct a `QApplication`, `plasma-apply-colorscheme` a `QGuiApplication` — they need `WAYLAND_DISPLAY` and the session bus. `kwriteconfig6`, `plasma-apply-wallpaperimage` and `kwin-applywindowdecoration` are `QCoreApplication` programs (no display needed, but notify/D-Bus still needs the session bus). From SSH or a TTY: install files only and tell the user to pick the theme in System Settings. | lnftool.cpp:28; plasma-apply-colorscheme.cpp:31; plasma-apply-desktoptheme.cpp:24; plasma-apply-cursortheme.cpp:29; changeicons.cpp:15; kwriteconfig.cpp:20 [source] |
 | systemd-managed session? | `systemctl --user is-active plasma-plasmashell.service` | startplasma.cpp:608-629 [source] |
 | Widgets locked / scripting forbidden? | `org.kde.PlasmaShell.immutable`; or simply handle the D-Bus error from `evaluateScript` | shellcorona.cpp:1997-2004 [source] |
@@ -789,7 +893,7 @@ writable [general property of rpm-ostree/bootc systems; not re-verified here]. C
 |---|---|---|
 | Keys removed or renamed | Wayland font-DPI keys deleted in 6.0; task-switcher default removed in 6.0; `showpaint` changes in 6.5; an action-menu shortcut removed in 6.8 (the `.upd` files listed in section 4); Breeze `OutlineIntensity` → `OutlineEnabled` in 6.6; background-contrast effect dropped in 6.5; Compositor page dropped in 6.4 (version map in section 2) | Version gate + re-verify the key table against each new `.kcfg` before extending the supported range. |
 | Whole settings surfaces removed | Compositor page and latency policy; X11 session | Do not promise what is not a stable, user-visible setting. |
-| Stale values in `kdedefaults` | `kdedefaults/kwinrc [TabBox] LayoutName` (upstream needed a migration) | Only reference components Bezel itself ships or that are part of Plasma proper; re-apply the Global Theme on update. |
+| Stale values in `kdedefaults` | `kdedefaults/kwinrc [TabBox] LayoutName` (upstream needed a migration); keys left behind after a theme switch (section 1.3) | Only reference components Bezel itself ships or that are part of Plasma proper; re-apply the Global Theme on update; clean Bezel-valued leftovers on uninstall. |
 | Global Theme package format drift | 6.8 moved the manager into `libklookandfeel`; lock screen / logout QML live in the shell package (`plasma-desktop/desktoppackage/contents/lockscreen`, `logout`) rather than in the Breeze look-and-feel package | see `04-global-theme-internals.md`; ship the minimal set of package parts. |
 | Widget ids and config schemas | system tray storage migrated (`migrateFromSystrayContainer`); panels became floating by default in 6.0 with a migration for old panels | Layout scripts must use plugin ids and `writeConfig`, never raw file edits; test the layout script on each feature release. |
 | Plasma Style / SVG cache | replaced theme files under the same id are not re-read by a running shell | bump the theme version in metadata and restart plasmashell after an in-place update [cache behaviour unverified here; see `09-…md`]. |
@@ -825,11 +929,11 @@ Works with no script, applies live, is replaced cleanly when another Global Them
 | Colours, accent, tint, frame contrast | `.colors` file + `[kdeglobals][General] ColorScheme` | |
 | Panel/widget look (Plasma Style) | `[plasmarc][Theme] name` | opacity modes need the style's translucent assets |
 | Window decoration and titlebar buttons | `[kwinrc][org.kde.kdecoration2] library`, `theme`; `layoutdefaults` `ButtonsOnLeft/Right` | |
-| Border size | `[kwinrc][org.kde.kdecoration2] BorderSize` | **Ignored while `BorderSizeAuto=true` (default).** Breeze's plugin metadata recommends `None` (breeze/kdecoration/breeze.json:121); the Aurorae plugin declares no recommendation, so KWin falls back to `Normal` (kwin/src/decorations/settings.cpp:166-170; decorationbridge.cpp:195-209). An Aurorae-based Bezel that wants borderless windows needs the Tier 1 write below. |
+| Border size | `[kwinrc][org.kde.kdecoration2] BorderSize` | **Ignored while `BorderSizeAuto=true` (default).** Breeze's plugin metadata recommends `None` (breeze/kdecoration/breeze.json:121); the Aurorae plugins declare no recommendation (aurorae/v1/aurorae.json, v2/aurorae.json have no `recommendedBorderSize`), so KWin falls back to `Normal` (kwin/src/decorations/settings.cpp:166-170; decorationbridge.cpp:195-209). An Aurorae-based Bezel that wants borderless windows needs the Tier 1 write below. |
 | Icons, cursor theme | `[kdeglobals][Icons] Theme`, `[kcminputrc][Mouse] cursorTheme` | cursor *size* is not covered |
-| Fonts | `[kdeglobals][General] font…`, `[WM] activeFont` | only if the font is installed; recommended: do not set |
+| Fonts | `[kdeglobals][General] font…`, `[WM] activeFont` | only if the font is installed; stays behind when the user switches to a theme that sets no fonts (Breeze); recommended: do not set |
 | Splash screen | package `contents/splash` / `[ksplashrc][KSplash] Theme` | |
-| Task switcher look | `[kwinrc][WindowSwitcher] LayoutName` | must name an installed switcher |
+| Task switcher look | `[kwinrc][WindowSwitcher] LayoutName` | must name an installed switcher (names are written without validation, `10-lab-notes.md`); stays behind on switch to Breeze |
 | Window placement, borderless-maximised | `[kwinrc][Windows] Placement`; `layoutdefaults` `BorderlessMaximizedWindows` | applied with the *layout* group |
 | **Panel placement / layout** | `contents/layouts/org.kde.plasma.desktop-layout.js` | Only when the user ticks the layout option (or `--resetLayout`). **Replaces all panels, widgets and desktop widget settings; no backup** (shellcorona.cpp:694-703). |
 | Light/dark pair | two packages; Plasma's own automatic switching uses `DefaultLightLookAndFeel` / `DefaultDarkLookAndFeel` | the automatic switch applies appearance only |
@@ -855,9 +959,9 @@ explicit "yes". Values are illustrative; the design phase picks them.
 | Open/close animation shape | `kwinrc [Effect-scale] InScale`, `OutScale`, `Duration` | `reconfigureEffect scale` | ledger |
 | Blur character | `kwinrc [Effect-blur] BlurStrength` (1–15), `NoiseStrength` (0–14), `Saturation` (100–500) | `reconfigureEffect blur` | ledger |
 | Breeze decoration details (only if Bezel uses the Breeze decoration) | `breezerc [Common] ShadowSize`, `ShadowStrength`, `ShadowColor`, `OutlineEnabled`, `RoundedCorners`; `[Windeco] TitleAlignment`, `ButtonSize` | `reconfigure` | ledger |
-| Breeze widget-style details | `breezerc [Style] MenuOpacity`, `TabBarDrawCenteredTabs`, … | `notifyChange 2 0` | ledger |
+| Breeze widget-style details | `breezerc [Style] MenuOpacity`, `TabBarDrawCenteredTabs`, … | signal `/BreezeStyle org.kde.Breeze.Style.reparseConfiguration` | ledger |
 | Lock screen wallpaper | `kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General --key Image <url>` (+ `[Greeter] WallpaperPlugin=org.kde.image`) | next lock | ledger |
-| Register the light/dark pair for automatic switching | `kdeglobals [KDE] DefaultLightLookAndFeel=<bezel light id>`, `DefaultDarkLookAndFeel=<bezel dark id>` (leave `AutomaticLookAndFeel` to the user) | picked up by the switcher | ledger |
+| Register the light/dark pair for automatic switching | `kdeglobals [KDE] DefaultLightLookAndFeel=<bezel light id>`, `DefaultDarkLookAndFeel=<bezel dark id>` (leave `AutomaticLookAndFeel` to the user) | read by the automatic switcher and at login (startplasma.cpp:396); whether a running session notices without re-login is [unverified] | ledger |
 | Panel look without replacing the layout (the owner's "placement of the panels" wish, safe variant) | `evaluateScript` setting `floating`, `opacity`, `height`, `lengthMode`, `hiding`, `location` on **existing** panels | immediate | snapshot (5.2 rule 7) + the script's own record of previous property values |
 | Full Bezel panel layout (destructive variant) | `plasma-apply-lookandfeel -a <id> --resetLayout` | immediate | snapshot restore only |
 | Optional ergonomics, default **off** | `plasmanotifyrc [Notifications] PopupPosition`; `krunnerrc [General] FreeFloating`; `plasma-apply-cursortheme --size`; `konsolerc [Desktop Entry] DefaultProfile` | see 3.6 | ledger |
@@ -866,9 +970,10 @@ Making Tier 1 follow the selection in System Settings (the owner's "it loads eve
 setting; if not, some automated process"): Plasma has no "on Global Theme applied" hook, but every
 apply rewrites `~/.config/kdedefaults/package` (klookandfeelmanager.cpp:548-550). An **opt-in**
 systemd user path unit (`PathChanged=%h/.config/kdedefaults/package`) can start
-`bezel-tweaks sync`, which applies the tweaks when the id is one of Bezel's and reverts them when
-it is anything else. That turns "pick Bezel Dark" into the complete look and "pick Breeze" into a
-complete exit, with no daemon running in between. It must be opt-in, visible (`systemctl --user
+`bezel-tweaks sync`, which applies the tweaks when the id is one of Bezel's and, when it is
+anything else, reverts them and removes Bezel-valued leftovers from kdedefaults (section 1.3).
+That turns "pick Bezel Dark" into the complete look and "pick Breeze" into a complete exit, with
+no daemon running in between. It must be opt-in, visible (`systemctl --user
 status bezel-sync.path`), removable by the uninstaller, and it needs testing (see open questions).
 
 ### Tier 2 — documented, not automated (root-level, hardware-specific, or personal)
@@ -906,9 +1011,11 @@ status bezel-sync.path`), removable by the uninstaller, and it needs testing (se
    System Settings must get a coherent Bezel without running any script. Do not put appearance
    essentials in Tier 1.
 2. **Apply with `plasma-apply-lookandfeel -a <id>` (no `--resetLayout`) from the installer**, and
-   only when a graphical Plasma 6 session is detected. It writes the kdedefaults layer, so leaving
-   Bezel is as simple as choosing another Global Theme. Trade-off: it clears the user's own
-   overrides for the covered keys — say this in the README in one sentence.
+   only when a graphical Plasma 6 session is detected. It writes the kdedefaults layer, which keeps
+   Bezel's choices out of the user's own files. Trade-offs: it clears the user's own overrides
+   for the covered keys (say this in the README in one sentence), and keys that Breeze does not
+   define are not reset by simply choosing Breeze again (section 1.3) — so keep Bezel's
+   `defaults` to Breeze's key set plus only what Bezel truly needs.
 3. **Keep the panel layout out of the default path.** Offer "Bezel panel look" as a Tier 1 script
    that adjusts existing panels; offer the full layout replacement separately, behind a clear
    warning, with an automatic snapshot. Trade-off: screenshots in the README will show the full
@@ -937,8 +1044,9 @@ status bezel-sync.path`), removable by the uninstaller, and it needs testing (se
     the active one, then `bezel-tweaks apply` if tweaks were enabled. Otherwise changed `defaults`
     never reach existing users (section 4.1).
 11. **Uninstall = revert tweaks → switch Global Theme back (to the recorded previous id, else
-    Breeze) → remove files → remove the sync unit.** In that order, so no config ever points at a
-    missing component.
+    Breeze) → delete Bezel-valued leftovers from `~/.config/kdedefaults/*` (keys Bezel's `defaults`
+    sets and the new theme does not) → remove files → remove the sync unit.** In that order, so no
+    config ever points at a missing component.
 12. **README wording:** promise "faster, calmer animations", not "lower latency"; promise "works on
     any resolution" only for what Bezel controls; list Tier 2 items as "recommended manual steps
     for Framework hardware".
@@ -950,7 +1058,7 @@ Every item below should be settled on a real 6.8 install (see `10-lab-notes.md`)
 | # | Question | How to settle it |
 |---|---|---|
 | 1 | Does `kwriteconfig6 --notify` on `kwinrc [Plugins] glideEnabled`/`scaleEnabled` really swap the animation live, and is the order of the two writes irrelevant? | Run the two commands, open a window; check `qdbus6 org.kde.KWin /Effects loadedEffects`. |
-| 2 | Is `breezerc` (decoration groups) re-read on `reconfigure`, or does Breeze need its own signal? | Change `ShadowSize`, call `reconfigure`, observe; else look for a watcher in breeze/kdecoration/breezesettingsprovider.cpp. |
+| 2 | Confirm live that `breezerc` changes appear after `reconfigure` (decoration) and after the `reparseConfiguration` signals (widget style), as the source says (section 3.4). | Change `ShadowSize` and `MenuOpacity`, send the calls, observe open windows and menus. |
 | 3 | Do `plasmanotifyrc`, `krunnerrc` and `plasmarc [OSD]` changes apply live with `--notify`? | Write, trigger a notification / KRunner, observe. |
 | 4 | `XDG_CONFIG_DIRS=/nonexistent kreadconfig6 … --default __unset__` as the "does the user layer have this key" probe — reliable for nested groups and for keys with empty values? | Test against hand-made files; otherwise ship a 30-line INI reader. |
 | 5 | Round trip of `dumpCurrentLayoutJS` → remove panels → `evaluateScript`: are system tray contents, widget order, per-widget config and multi-screen assignment preserved? | Do it on a customised layout with two screens. |

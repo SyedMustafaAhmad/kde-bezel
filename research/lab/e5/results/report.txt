@@ -1,0 +1,440 @@
+
+### T1 metadata without KPackageStructure, type given with -t
+$ kpackagetool6 -t Plasma/LookAndFeel -i ~/work/t1
+qt.dbus.integration: QDBusConnection: error: could not send signal to service "" path "/KPackage/" interface "org.kde.plasma.kpackage" member "packageInstalled": Invalid object path: /KPackage/
+Successfully installed ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t1/
+[exit 0]
+    ./plasma/look-and-feel/org.example.bezeltest.t1/contents/colors
+    ./plasma/look-and-feel/org.example.bezeltest.t1/contents/defaults
+    ./plasma/look-and-feel/org.example.bezeltest.t1/contents/layouts/defaults
+    ./plasma/look-and-feel/org.example.bezeltest.t1/contents/layouts/org.kde.plasma.desktop-layout.js
+    ./plasma/look-and-feel/org.example.bezeltest.t1/contents/layouts/org.kde.plasma.desktop-prelayout.js
+    ./plasma/look-and-feel/org.example.bezeltest.t1/contents/splash/Splash.qml
+    ./plasma/look-and-feel/org.example.bezeltest.t1/metadata.json
+
+### T2 no -t; metadata HAS KPackageStructure
+$ kpackagetool6 -i ~/work/t2
+Successfully installed ~/.local/share/kpackage/generic/org.example.bezeltest.t2/
+[exit 0]
+7
+    ./kpackage/generic/org.example.bezeltest.t2/contents/colors
+    ./kpackage/generic/org.example.bezeltest.t2/contents/defaults
+
+### T3 no -t; metadata has NO KPackageStructure
+$ kpackagetool6 -i ~/work/t3
+qt.dbus.integration: QDBusConnection: error: could not send signal to service "" path "/KPackage/" interface "org.kde.plasma.kpackage" member "packageInstalled": Invalid object path: /KPackage/
+Successfully installed ~/.local/share/kpackage/generic/org.example.bezeltest.t3/
+[exit 0]
+    ./kpackage/generic/org.example.bezeltest.t3/contents/colors
+    ./kpackage/generic/org.example.bezeltest.t3/contents/defaults
+
+### T4 Id differs from the source directory name
+$ kpackagetool6 -t Plasma/LookAndFeel -i ~/work/some-other-dirname
+Successfully installed ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t4/
+[exit 0]
+org.example.bezeltest.t1
+org.example.bezeltest.t4
+
+### T5 no Id at all (directory name: t5-noid)
+$ kpackagetool6 -t Plasma/LookAndFeel -i ~/work/t5-noid
+Error: Installation of ~/work/t5-noid failed: Package plugin id not specified: ~/work/t5-noid
+[exit 4]
+org.example.bezeltest.t1
+org.example.bezeltest.t4
+$ plasma-apply-lookandfeel --list
+org.example.bezeltest.t4
+org.kde.breezetwilight.desktop
+org.kde.breeze.desktop
+org.kde.breezedark.desktop
+[exit 0]
+
+### T6 X-KPackage-Dependencies pointing at a knsrc that does not exist
+$ kpackagetool6 -t Plasma/LookAndFeel -i ~/work/t6
+couldn't find knsrc file for "doesnotexist.knsrc"
+Error: Installation of ~/work/t6 failed: Could not install dependency: 'kns://doesnotexist.knsrc/example.org/1'
+[exit 4]
+org.example.bezeltest.t1
+org.example.bezeltest.t4
+
+### T7 install the same package twice
+$ kpackagetool6 -t Plasma/LookAndFeel -i ~/work/t7
+Successfully installed ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7/
+[exit 0]
+$ kpackagetool6 -t Plasma/LookAndFeel -i ~/work/t7
+Error: Installation of ~/work/t7 failed: ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7 already exists
+[exit 4]
+
+### T8 upgrade (-u) to a higher version that drops one file and adds another
+$ kpackagetool6 -t Plasma/LookAndFeel -u ~/work/t7
+Upgrading package from file: ~/work/t7
+Successfully upgraded ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7/
+[exit 0]
+./contents/NEWFILE ./contents/colors ./contents/defaults ./contents/layouts/defaults ./contents/layouts/org.kde.plasma.desktop-layout.js ./contents/layouts/org.kde.plasma.desktop-prelayout.js ./metadata.json 
+        "Version": "0.0.2",
+    "X-Plasma-APIVersion": "2"
+
+### T9 -u again with the SAME version, then -u with a LOWER version, then -i with a higher version
+$ kpackagetool6 -t Plasma/LookAndFeel -u ~/work/t7
+Upgrading package from file: ~/work/t7
+Successfully upgraded ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7/
+[exit 0]
+$ kpackagetool6 -t Plasma/LookAndFeel -u ~/work/t7
+Upgrading package from file: ~/work/t7
+Successfully upgraded ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7/
+[exit 0]
+        "Version": "0.0.1",
+    "X-Plasma-APIVersion": "2"
+$ kpackagetool6 -t Plasma/LookAndFeel -i ~/work/t7
+Error: Installation of ~/work/t7 failed: ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7 already exists
+[exit 4]
+        "Version": "0.0.1",
+    "X-Plasma-APIVersion": "2"
+
+### T10 -u for a package that is not installed yet
+$ kpackagetool6 -t Plasma/LookAndFeel -u ~/work/t10
+Error: Plugin org.example.bezeltest.t10 is not installed.
+[exit 2]
+org.example.bezeltest.t1
+org.example.bezeltest.t4
+org.example.bezeltest.t7
+
+### T11 --show and --list
+$ kpackagetool6 -t Plasma/LookAndFeel --show org.example.bezeltest.t7
+Showing info for package: org.example.bezeltest.t7
+  Name       : Bezel Test Dark
+  Description: Throwaway Global Theme used by the Bezel research lab
+  Plugin     : org.example.bezeltest.t7
+  Author     : Bezel lab
+  Path       : ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7/
+[exit 0]
+$ kpackagetool6 -t Plasma/LookAndFeel --list
+Listing KPackageType: Plasma/LookAndFeel in ~/.local/share/plasma/look-and-feel/
+org.example.bezeltest.t4
+org.example.bezeltest.t7
+[exit 0]
+
+### T12 remove, then remove again
+$ kpackagetool6 -t Plasma/LookAndFeel -r org.example.bezeltest.t7
+Successfully uninstalled ~/.local/share/plasma/look-and-feel/org.example.bezeltest.t7/
+[exit 0]
+$ kpackagetool6 -t Plasma/LookAndFeel -r org.example.bezeltest.t7
+Error: Uninstallation of  failed: Could not delete package from: /usr/share/plasma/look-and-feel/org.kde.breeze.desktop/
+[exit 7]
+org.example.bezeltest.t1
+org.example.bezeltest.t4
+
+### T13 plain copy: listed? removable with -r?
+$ kpackagetool6 -t Plasma/LookAndFeel --list
+Listing KPackageType: Plasma/LookAndFeel in ~/.local/share/plasma/look-and-feel/
+org.example.bezeltest.dark
+org.example.bezeltest.t4
+[exit 0]
+$ kpackagetool6 -t Plasma/LookAndFeel -r org.example.bezeltest.dark
+Successfully uninstalled ~/.local/share/plasma/look-and-feel/org.example.bezeltest.dark/
+[exit 0]
+org.example.bezeltest.t1
+org.example.bezeltest.t4
+
+### T14 Plasma/Theme: minimal style (metadata.json + one SVG)
+$ kpackagetool6 -t Plasma/Theme -i /repo/testpkgs/desktoptheme/bezeltest-min
+qt.dbus.integration: QDBusConnection: error: could not send signal to service "" path "/KPackage/" interface "org.kde.plasma.kpackage" member "packageInstalled": Invalid object path: /KPackage/
+Successfully installed ~/.local/share/plasma/desktoptheme/bezeltest-min/
+[exit 0]
+    ./plasma/desktoptheme/bezeltest-min/metadata.json
+    ./plasma/desktoptheme/bezeltest-min/widgets/panel-background.svg
+$ plasma-apply-desktoptheme --list-themes
+You have the following Plasma themes on your system:
+ * bezeltest-min
+ * default (current theme for this Plasma session)
+ * breeze-dark
+ * breeze-light
+[exit 0]
+$ plasma-apply-desktoptheme bezeltest-min
+The current Plasma session's theme has been set to bezeltest-min
+[exit 0]
+[Theme]
+name=bezeltest-min
+$ /usr/lib/qt6/bin/qml /repo/e6/svgfallback.qml
+QObject::installEventFilter(): Cannot filter events for objects in a different thread.
+kf.windowsystem: Could not find any platform plugin
+Failed to create wl_display (No such file or directory)
+QQmlApplicationEngine failed to load component
+file:///repo/e6/svgfallback.qml:8:5: PlasmaCore.Theme is not a type
+qml: Did not load any objects, exiting.
+[exit 2]
+$ plasma-apply-desktoptheme no-such-style
+Could not find theme "no-such-style". The theme should be one of the following options: bezeltest-min, default, breeze-dark, breeze-light
+[exit 255]
+$ kpackagetool6 -t Plasma/Theme --list
+Listing KPackageType: Plasma/Theme in ~/.local/share/plasma/desktoptheme/
+[exit 0]
+
+### T15 Wallpaper/Images via kpackagetool6
+$ kpackagetool6 -t Wallpaper/Images -i /lab/wp/BezelTest
+qt.dbus.integration: QDBusConnection: error: could not send signal to service "" path "/KPackage/" interface "org.kde.plasma.kpackage" member "packageInstalled": Invalid object path: /KPackage/
+Successfully installed ~/.local/share/BezelTest/
+[exit 0]
+$ kpackagetool6 -t Wallpaper/Images --list
+Listing KPackageType: Wallpaper/Images in ~/.local/share/
+[exit 0]
+
+### T16 KWin/Aurorae via kpackagetool6 (theme has metadata.desktop only), then plain copy
+$ kpackagetool6 -t KWin/Aurorae -i /repo/testpkgs/aurorae/BezelTestDeco
+kf.package: Could not find required file "decoration" for package "/repo/testpkgs/aurorae/BezelTestDeco/" should be QList("decoration.svgz")
+kf.package: Could not find required file "decoration" for package "/repo/testpkgs/aurorae/BezelTestDeco/" should be QList("decoration.svgz")
+Error: Installation of /repo/testpkgs/aurorae/BezelTestDeco failed: Package is not considered valid
+[exit 4]
+    ./aurorae/themes/BezelTestDeco/BezelTestDecorc
+    ./aurorae/themes/BezelTestDeco/decoration.svg
+    ./aurorae/themes/BezelTestDeco/metadata.desktop
+
+### T17 which kwinrc values select an Aurorae theme (kwin-applywindowdecoration)
+$ /usr/lib/kwin-applywindowdecoration --help
+Usage: /usr/lib/kwin-applywindowdecoration [options] theme
+This tool allows you to set the window decoration theme for the currently active session, without accidentally setting it to one that is either not available, or which is already set.
+Options:
+  -h, --help     Displays help on commandline options.
+  --help-all     Displays help, including generic Qt options.
+  --list-themes  Show all the themes available on the system (and which is the
+                 current theme)
+Arguments:
+  theme          The name of the window decoration theme you wish to set for
+                 KWin. Passing a full path will attempt to find a theme in that
+                 directory, and then apply that if one can be deduced.
+[exit 0]
+$ /usr/lib/kwin-applywindowdecoration no-such-theme
+kf.coreaddons: KPluginFactory could not create a KDecoration3::DecorationThemeProvider instance from "/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.breeze.so"
+Could not find theme "no-such-theme". The theme should be one of the following options: Breeze, kwin4_decoration_qml_plastik, __aurorae__svg__BezelTestDeco
+[exit 255]
+$ /usr/lib/kwin-applywindowdecoration __aurorae__svg__BezelTestDeco
+kf.coreaddons: KPluginFactory could not create a KDecoration3::DecorationThemeProvider instance from "/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.breeze.so"
+Successfully applied the pointer theme __aurorae__svg__BezelTestDeco to your current Plasma session
+[exit 0]
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__BezelTestDeco
+$ /usr/lib/kwin-applywindowdecoration ~/.local/share/aurorae/themes/BezelTestDeco
+kf.coreaddons: KPluginFactory could not create a KDecoration3::DecorationThemeProvider instance from "/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.breeze.so"
+kf.i18n: 0 instead of 2 arguments to message "Resolved %1 to the K..." supplied before conversion
+Resolved ~/.local/share/aurorae/themes/BezelTestDeco(I18N_ARGUMENT_MISSING) to the KWin Aurorae theme "__aurorae__svg__BezelTestDeco(I18N_ARGUMENT_MISSING)", and will attempt to set that as your current theme.
+The requested theme "__aurorae__svg__BezelTestDeco" is already set as the window decoration theme.
+[exit 0]
+$ /usr/lib/kwin-applywindowdecoration Breeze
+kf.coreaddons: KPluginFactory could not create a KDecoration3::DecorationThemeProvider instance from "/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.breeze.so"
+Successfully applied the pointer theme Breeze to your current Plasma session
+[exit 0]
+
+### T18 colour scheme installed by the user + accent colour option
+$ plasma-apply-colorscheme --list-schemes
+You have the following color schemes on your system:
+ * BezelTestUser
+ * BreezeClassic
+ * BreezeDark
+ * BreezeLight (current color scheme)
+[exit 0]
+$ plasma-apply-colorscheme BezelTestUser
+Successfully applied the color scheme BezelTestUser to your current Plasma session
+[exit 0]
+      1 > BackgroundNormal=0,200,120
+      1 > ColorScheme=BezelTestUser
+      1 > ColorSchemeHash=089d5f9e9ab2c67647725646c2020bba29177dc4
+      4 > DecorationFocus=0,200,120
+      1 > [ColorEffects:Disabled]
+      1 > [ColorEffects:Inactive]
+      1 > [Colors:Button]
+      1 > [Colors:Selection]
+      1 > [Colors:View]
+      1 > [Colors:Window]
+      1 > [General]
+      1 > [KDE]
+      1 > [WM]
+$ plasma-apply-colorscheme --accent-color #ff7800 BezelTestUser
+Successfully applied the accent color #ff7800
+[exit 0]
+$ plasma-apply-colorscheme --accent-color #ff7800
+Successfully applied the accent color #ff7800
+[exit 0]
+24c24
+< BackgroundAlternate=30,87,116
+---
+> BackgroundAlternate=190,97,14
+26,28c26,28
+< DecorationFocus=0,200,120
+< DecorationHover=0,200,120
+< ForegroundActive=0,200,120
+---
+> DecorationFocus=255,120,0
+> DecorationHover=255,120,0
+> ForegroundActive=255,120,0
+30c30
+< ForegroundLink=29,153,243
+---
+> ForegroundLink=255,120,0
+36a37,42
+> [Colors:Complementary]
+> DecorationFocus=255,120,0
+> DecorationHover=255,120,0
+> ForegroundActive=255,120,0
+> ForegroundLink=255,120,0
+> 
+38,44c44,50
+< BackgroundAlternate=30,87,116
+< BackgroundNormal=0,200,120
+< DecorationFocus=0,200,120
+< DecorationHover=0,200,120
+< ForegroundActive=252,252,252
+< ForegroundInactive=161,169,177
+< ForegroundLink=253,188,75
+---
+> BackgroundAlternate=183,88,4
+> BackgroundNormal=183,88,4
+> DecorationFocus=255,120,0
+> DecorationHover=255,120,0
+> ForegroundActive=255,120,0
+> ForegroundInactive=255,255,255
+> ForegroundLink=186,88,0
+47c53
+$ plasma-apply-colorscheme BreezeDark
+Successfully applied the color scheme BreezeDark to your current Plasma session
+[exit 0]
+ColorScheme=BreezeDark
+ColorSchemeHash=27363f5706202c1c8261fbda7381ddaab8ad48f3
+[Colors:Selection]
+BackgroundAlternate=30,87,116
+BackgroundNormal=61,174,233
+DecorationFocus=61,174,233
+$ plasma-apply-colorscheme /some/path/BezelTestUser.colors
+Successfully applied the color scheme BezelTestUser to your current Plasma session
+[exit 0]
+$ plasma-apply-colorscheme NoSuchScheme
+Could not find theme "NoSuchScheme". The theme should be one of the following options: BezelTestUser, BreezeClassic, BreezeDark, BreezeLight
+[exit 255]
+$ plasma-apply-colorscheme --list-schemes
+You have the following color schemes on your system:
+ * BezelTestUser (current color scheme)
+ * BreezeClassic
+ * BreezeDark
+ * BreezeLight
+[exit 0]
+
+### T19 kwriteconfig6 with and without --notify (signals seen on the session bus)
+dbus-daemon[380]: [session uid=1000 pid=380 pidfd=5] Connection :1.0 (uid=1000 pid=382 comm="dbus-monitor --session type='signal'") became a monitor.
+dbus-daemon[380]: [session uid=1000 pid=380 pidfd=5] Monitoring connection :1.0 closed.
+         string ":1.0"
+         string ":1.0"
+         string ":1.1"
+         string ""
+         string ":1.1"
+         string ":1.1"
+   signal time=1798814066.610844 sender=:1.1 -> destination=(null destination) serial=2 path=/kwinrc; interface=org.kde.kconfig.notify; member=ConfigChanged
+         array [
+            dict entry(
+               string "Plugins"
+               array [
+                  array of bytes "blurEnabled"
+         string ":1.1"
+         string ":1.1"
+         string ":1.1"
+         string ""
+         string ":1.2"
+         string ""
+         string ":1.2"
+         string ":1.2"
+   signal time=1798814067.120699 sender=:1.2 -> destination=(null destination) serial=2 path=/kdeglobals; interface=org.kde.kconfig.notify; member=ConfigChanged
+         array [
+            dict entry(
+               string "KDE"
+               array [
+                  array of bytes "AnimationDurationFactor"
+         string ":1.2"
+         string ":1.2"
+         string ":1.2"
+         string ""
+         string ":1.3"
+         string ""
+         string ":1.3"
+         string ":1.3"
+   signal time=1798814067.630666 sender=:1.3 -> destination=(null destination) serial=2 path=/kdeglobals; interface=org.kde.kconfig.notify; member=ConfigChanged
+         array [
+            dict entry(
+               string "KDE"
+               array [
+                  array of bytes "AnimationDurationFactor"
+         string ":1.3"
+         string ":1.3"
+         string ":1.3"
+         string ""
+[Plugins]
+blurEnabled=false
+[KDE]
+contrast=4
+frameContrast=0.2
+
+[WM]
+
+### T20 (E2b) user overrides present before the Global Theme is applied
+--- user files BEFORE
+@@ kdeglobals
+[General]
+ColorScheme=BreezeClassic
+font=DejaVu Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+[Icons]
+Theme=breeze
+[KDE]
+AnimationDurationFactor=2
+widgetStyle=Breeze
+@@ kwinrc
+[Plugins]
+blurEnabled=false
+[TabBox]
+LayoutName=compact
+[org.kde.kdecoration2]
+BorderSize=Huge
+ButtonsOnLeft=M
+theme=SomethingElse
+@@ kcminputrc
+[Mouse]
+cursorSize=48
+cursorTheme=breeze_cursors
+@@ plasmarc
+[Theme]
+name=breeze-light
+@@ ksplashrc
+[KSplash]
+Engine=none
+Theme=None
+$ plasma-apply-lookandfeel -a org.example.bezeltest.dark
+xcb_connect() failed
+[exit 0]
+--- user files AFTER apply (no --resetLayout)
+@@ kdeglobals
+[ColorEffects:Disabled]
+[ColorEffects:Inactive]
+[Colors:Button]
+[Colors:Selection]
+[Colors:View]
+[Colors:Window]
+[General]
+ColorSchemeHash=cdad8aae07a05e0201c0fbbc13f6fe36166fd3bd
+[KDE]
+AnimationDurationFactor=2
+LookAndFeelPackage=org.example.bezeltest.dark
+contrast=4
+frameContrast=0.2
+[WM]
+@@ kwinrc
+[Plugins]
+blurEnabled=false
+[org.kde.kdecoration2]
+ButtonsOnLeft=M
+@@ kcminputrc
+[Mouse]
+cursorSize=48
+@@ plasmarc
+@@ ksplashrc
+$ plasma-apply-lookandfeel -a org.example.bezeltest.dark --resetLayout
+xcb_connect() failed
+[exit 0]
+--- kwinrc AFTER apply with --resetLayout
+[Plugins]
+blurEnabled=false

@@ -10,7 +10,7 @@ Source paths are relative to `SRC=/tmp/claude-0/s/451550809136/scratchpad/src` u
 2. **The layout half is unticked by default** in the Apply dialog, is off by default in `plasma-apply-lookandfeel`, and is never applied by light/dark switching (plasma-workspace/kcms/lookandfeel/kcm.cpp:533-542; tool/lnftool.cpp:98-102; kded/lookandfeelautoswitcher.cpp:135) [source]. "Pick Bezel Dark and everything applies" therefore holds for the look, but **not** for panels, widgets or title-bar buttons unless the user ticks "Desktop and window layout" or a helper runs `plasma-apply-lookandfeel -a <id> --resetLayout`.
 3. **Applying the layout is destructive and has no undo**: plasmashell deletes every group in `plasma-org.kde.plasma.desktop-appletsrc` and rebuilds from the theme's script (plasma-workspace/shell/shellcorona.cpp:678-704) [source]. Back the file up first.
 4. **Not reachable from a theme at all**: animation speed, KWin effects (blur and so on), decoration/style plugin options, accent colour, lock-screen wallpaper, login screen, GTK theme name, Konsole profile, sound theme, cursor size, shortcuts. The apply code is a hard-coded list of setters, not a generic "copy these keys" mechanism (klookandfeelmanager.cpp:393-561) [source]. A full overhaul needs a Bezel helper/installer for those.
-5. **Lock screen, logout screen and OSD are no longer part of look-and-feel packages.** They moved to the shell package in kscreenlocker commit ddbe4153 (2024-04-02, i.e. Plasma 6.1) "because the screenlocker UI is very security-sensitive and can't be trusted to come from the store"; the stated long-term plan is to "remove everything that is code from the lnf package, which will become a pure pool of settings" (https://invent.kde.org/plasma/kscreenlocker/-/commit/ddbe4153) [source]. Only the splash screen and a window switcher remain as QML a theme may carry.
+5. **Lock screen, logout screen and OSD are no longer part of look-and-feel packages.** They moved to the shell package in kscreenlocker commit ddbe4153 (2024-04-02, between the 6.0 and 6.1 releases). Its message: "The screenlocker UI is very security-sensitive and can't be trusted to come from the store", and "In the long term we'll remove everything that is "code" from the lnf package, which will become a pure pool of settings" (https://invent.kde.org/plasma/kscreenlocker/-/commit/ddbe4153) [source]. Only the splash screen and a window switcher remain as QML a theme may carry.
 6. **Almost nothing can be physically bundled inside the package.** Only the colour scheme (`contents/colors`), splash, window switcher and previews live in it. Plasma Style, Aurorae decoration, icons, cursors, wallpapers and fonts must be installed into their own data directories (section 6). An installer that copies several directories is unavoidable for a complete theme.
 7. **`X-KPackage-Dependencies` works but is fragile; do not build Bezel on it.** It is a list of `kns://<knsrc file>/<provider>/<store id>` URLs resolved by `knshandler` during a KPackage install; any failing dependency aborts the whole theme install, and field reports of "Could not install dependency" are common through 2024-2026 (section 6.2) [source][community].
 8. **There is no "Install from File" on the Global Theme page** (wish bug 436629 still open). Themes appear when their directory exists under `~/.local/share/plasma/look-and-feel/<Id>/` (a plain copy is enough), via `kpackagetool6 -t Plasma/LookAndFeel -i`, or via "Get New…" (section 7) [source].
@@ -22,8 +22,8 @@ Source paths are relative to `SRC=/tmp/claude-0/s/451550809136/scratchpad/src` u
 14. **Theme values live in `~/.config/kdedefaults/`, not in the user's config files.** Flatpak KDE apps (bug 526737) and the login screen user do not see that directory [source][community].
 15. **A user's custom accent colour overrides the theme's accent.** `applyScheme()` re-tints the new scheme with `kdeglobals [General] AccentColor` if present (plasma-workspace/kcms/colors/colorsapplicator.cpp:127-137, 198-224) [source]. Relevant for a brand-accent theme.
 16. **Layout scripts can adapt to any resolution** (`screenGeometry()`, `gridUnit`, `screenCount`, `hasBattery`), can write arbitrary config files through `ConfigFile`, but cannot run commands or send D-Bus signals (section 4) [source].
-17. **Title-bar button order moved to a second file, `contents/layouts/defaults`**, and belongs to the layout half (klookandfeelmanager.cpp:75-78, 423-429) [source]. Older tutorials that put it in `contents/defaults` are wrong for 6.8.
-18. Several official pages are out of date for 6.8 (lock screen in themes, `manifest.json`, `readGlobalConfig`, "Install from File"); this file follows the source where they disagree (section 9.3).
+17. **Title-bar button order is read from a second file, `contents/layouts/defaults`**, and belongs to the layout half (klookandfeelmanager.cpp:75-78, 423-429) [source]. Tutorials and store themes that put it in `contents/defaults` have no effect on 6.8.
+18. Several official pages are out of date for 6.8 (lock screen in themes, `manifest.json`, `readGlobalConfig`); this file follows the source where they disagree (section 9.3).
 
 ## 1. Package anatomy
 
@@ -41,7 +41,7 @@ A Global Theme is a KPackage of type `Plasma/LookAndFeel`. The structure plugin 
 |---|---|---|---|
 | `metadata.json` | n/a | KPackage loader, settings grid, `plasma-apply-lookandfeel --list` | Required. |
 | `contents/defaults` | `defaults` (26) | `KLookAndFeelManager` (appearance), plasmashell (default containment), Image wallpaper plugin (default wallpaper), KWin Task Switcher page, Splash page | Honoured. The core of the package. |
-| `contents/layouts/defaults` | `layoutdefaults` (27) | `KLookAndFeelManager`: title-bar buttons, borderless-maximized | Honoured. Not present in Plasma 5-era layouts. |
+| `contents/layouts/defaults` | `layoutdefaults` (27) | `KLookAndFeelManager`: title-bar buttons, borderless-maximized | Honoured (already present in the 5.27 branch; widely overlooked). |
 | `contents/layouts/org.kde.plasma.desktop-layout.js` | `layouts` (49) | plasmashell `loadDefaultLayout()` (shellcorona.cpp:1117) | Honoured. Name is `<shell id>-layout.js`. |
 | `contents/layouts/org.kde.plasma.desktop-prelayout.js` | `layouts` | plasmashell, before per-screen desktops exist (shellcorona.cpp:1085-1103) | Honoured, rarely used. |
 | `contents/layouts/<layout-template-id>/` | `layouts` | `loadTemplate()` prefers a copy inside the theme (shell/scripting/scriptengine_v1.cpp:529-542) | Honoured. |
@@ -62,7 +62,7 @@ Direct answers to the questions older tutorials raise:
 
 - **Were lock screen, logout and OSD moved out? Yes.** They are keys of the `Plasma/Shell` package structure (shellpackage.cpp:44-45, 63-67) and the QML ships in plasma-desktop (`plasma-desktop/desktoppackage/contents/lockscreen/LockScreen.qml`, `.../logout/Logout.qml`) [source].
 - **Can a third-party package still override the lock screen? Not as a theme.** The greeter takes the shell package named by `plasmashellrc [Shell] ShellPackage` or `PLASMA_DEFAULT_SHELL`, default `org.kde.plasma.desktop` (kscreenlocker/settings/shell_integration.cpp:35-43) [source]. Replacing it means shipping an alternative shell package (with `X-Plasma-FallbackPackage`, shellpackage.cpp:72-84) and switching the user's whole shell, which is out of scope and explicitly what upstream wanted to prevent. The lock screen still follows the colour scheme, Plasma Style and fonts; its wallpaper is a separate setting in `kscreenlockerrc` that no theme key can reach (bug 530231, open, with merge request 7571 proposed for a later release) [community].
-- **Anything new?** `contents/layouts/defaults`; the `BorderSize` and `WindowPlacement` content flags; "Save Current Theme…" (6.6) which writes packages in exactly this format (libklookandfeel/klookandfeelmanifest.cpp:249-371) [source].
+- **Anything new?** The `BorderSize` key (since 6.0); the light/dark keys and auto-switcher (6.5); "Save Current Theme…" (6.6), which writes packages in exactly this format (libklookandfeel/klookandfeelmanifest.cpp:249-371); the apply code itself moved into a small library, `libklookandfeel`, shared by the settings page, the CLI tool, the kded switcher and `startplasma` [source].
 
 What the three Breeze packages contain (plasma-workspace/lookandfeel/) [source]: `org.kde.breeze` has `metadata.json`, `contents/defaults`, `contents/layouts/org.kde.plasma.desktop-layout.js`, four previews and `contents/splash/`. `org.kde.breezedark` and `org.kde.breezetwilight` have only metadata, defaults, the same layout script and two previews; their splash is `Theme=org.kde.breeze.desktop`. They are installed under directory names equal to their ids, e.g. `org.kde.breeze.desktop` (lookandfeel/CMakeLists.txt:1-3).
 
@@ -97,6 +97,24 @@ Breeze's metadata minus translations (plasma-workspace/lookandfeel/org.kde.breez
 | `X-Plasma-APIVersion` | Breeze sets `"2"`. The only reader is the lock-screen greeter, for shell packages (kscreenlocker/greeter/greeterapp.cpp:83-99). Harmless; keep `"2"` for parity. | [source] |
 | `X-Plasma-MainScript` | Written as `"default"` by the snapshot writer (klookandfeelmanifest.cpp:289); unused because the structure removes `mainscript` (lookandfeel.cpp:25). | [source] |
 | `X-KPackage-Dependencies` | Array of dependency URLs (section 6.2). Not used by Breeze. | packagejobthread.cpp:303-318 [source] |
+
+### 1.4 What changed across releases
+
+Compared by fetching the same two files from older branches (`https://invent.kde.org/plasma/plasma-workspace/-/raw/<branch>/shell/packageplugins/lookandfeel/lookandfeel.cpp` and the manager source) [source]:
+
+| Capability | 5.27 | 6.0 | 6.5 | 6.8 |
+|---|---|---|---|---|
+| `contents/layouts/defaults` (title-bar buttons) | yes | yes | yes | yes |
+| `BorderSize` key | no | yes | yes | yes |
+| `contents/lockscreen/`, `[kscreenlockerrc][Greeter] Theme` | yes | yes | no | no |
+| `contents/osd/`, `runcommand/`, `userswitcher/`, `loginmanager/`, `windowdecoration/` | yes | yes | no | no |
+| `[Autostart] Services` in defaults | yes | yes | no | no |
+| `contents/desktopswitcher/` | yes | no | no | no |
+| `contents/systemdialog/` | yes | yes | yes | no |
+| `contents/logout/` key in the structure | yes | yes | yes | yes (unused) |
+| Automatic light/dark switching | no | no | yes | yes |
+
+A theme written to the 6.8 rules in this file (defaults, layouts, splash, colours, previews only) therefore also loads on 6.5 to 6.7; the parts older tutorials add are simply ignored on 6.8.
 
 A package is valid for installation when the structure's required files exist; `Plasma/LookAndFeel` marks none as required, so `metadata.json` with an id is the practical minimum (package.cpp:64-100; packagejobthread.cpp:238-254) [source].
 
@@ -160,7 +178,7 @@ Notes:
 | `[kwinrc][org.kde.kdecoration2] ButtonsOnRight` | `kwinrc [org.kde.kdecoration2] ButtonsOnRight` | same | Titlebar Buttons layout | same |
 | `[kwinrc][Windows] BorderlessMaximizedWindows` | `kwinrc [Windows] BorderlessMaximizedWindows` | `DesktopLayout` selected, Apply mode. If the file exists but the key is absent, `false` is written | Desktop layout | 176-184, 430-434 |
 
-None of the Breeze packages ships this file. The title-bar flag exists only if the file provides one of the two button keys.
+None of the Breeze packages ships this file. The title-bar flag exists only if the file provides one of the two button keys. The file and its role are not new (the 5.27 branch already reads it), but the button keys are not read from `contents/defaults`, where many guides and store themes place them.
 
 ### 2.4 Keys in `contents/defaults` read by other components
 
@@ -663,4 +681,4 @@ Verdicts: **Native** = applied by choosing the theme with default options; **Lay
 | Does the accent colour of a Bezel scheme survive when the user previously chose "accent from wallpaper"? Which keys must the helper clear? | Lab: `kdeglobals [General] AccentColor`, `accentColorFromWallpaper`. |
 | Which binary name should the helper use for D-Bus calls (`qdbus6`, `qdbus-qt6`, `qdbus`) across Fedora, Arch, Ubuntu-based and image-based distributions? | Lab / 06-distribution-install-versioning.md. |
 | Will the proposed lock-screen wallpaper key (merge request 7571) and the colour-scheme lookup fix (7570) land, and in which release? | Watch https://invent.kde.org/plasma/plasma-workspace/-/merge_requests/7571 and 7570. |
-| Minimum Plasma version Bezel supports: `contents/layouts/defaults`, `BorderSize` and the light/dark keys are verified for 6.8 only. | Compare the same files on the Plasma/6.5 to 6.7 branches if older releases must be supported. |
+| Minimum Plasma version Bezel supports. Section 1.4 shows the package format is stable from 6.5, and the CLI flags `--resetLayout` and `--keep-auto` already exist on the 6.5 branch (`kcms/lookandfeel/tool/lnftool.cpp`); the exact dialog wording was checked on 6.8 only. | If 6.5 to 6.7 must be supported, diff the `ui/` folder and `libklookandfeel/` on those branches, and test on one of them. |

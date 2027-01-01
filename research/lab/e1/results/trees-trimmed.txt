@@ -1,0 +1,251 @@
+===== find /usr/share/plasma/look-and-feel =====
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/defaults	341
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/layouts/org.kde.plasma.desktop-layout.js	220
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/previews/fullscreenpreview.jpg	156778
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/previews/lockscreen.png	115895
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/previews/preview.png	134004
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/previews/splash.png	1231
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/splash/Splash.qml	3362
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/splash/images/busywidget.svgz	1338
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/splash/images/kde.svgz	1789
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/contents/splash/images/plasma.svgz	1150
+/usr/share/plasma/look-and-feel/org.kde.breeze.desktop/metadata.json	17810
+/usr/share/plasma/look-and-feel/org.kde.breezedark.desktop/contents/defaults	345
+/usr/share/plasma/look-and-feel/org.kde.breezedark.desktop/contents/layouts/org.kde.plasma.desktop-layout.js	220
+/usr/share/plasma/look-and-feel/org.kde.breezedark.desktop/contents/previews/fullscreenpreview.jpg	152470
+/usr/share/plasma/look-and-feel/org.kde.breezedark.desktop/contents/previews/preview.png	130181
+/usr/share/plasma/look-and-feel/org.kde.breezedark.desktop/metadata.json	10310
+/usr/share/plasma/look-and-feel/org.kde.breezetwilight.desktop/contents/defaults	345
+/usr/share/plasma/look-and-feel/org.kde.breezetwilight.desktop/contents/layouts/org.kde.plasma.desktop-layout.js	220
+/usr/share/plasma/look-and-feel/org.kde.breezetwilight.desktop/contents/previews/fullscreenpreview.jpg	155027
+/usr/share/plasma/look-and-feel/org.kde.breezetwilight.desktop/contents/previews/preview.png	130437
+/usr/share/plasma/look-and-feel/org.kde.breezetwilight.desktop/metadata.json	10655
+===== find /usr/share/plasma/desktoptheme =====
+/usr/share/plasma/desktoptheme/breeze-dark/colors	2798
+/usr/share/plasma/desktoptheme/breeze-dark/metadata.json	9793
+/usr/share/plasma/desktoptheme/breeze-dark/plasmarc	136
+/usr/share/plasma/desktoptheme/breeze-light/colors	2792
+/usr/share/plasma/desktoptheme/breeze-light/metadata.json	9754
+/usr/share/plasma/desktoptheme/breeze-light/plasmarc	136
+/usr/share/plasma/desktoptheme/default/dialogs/background.svgz	3101
+/usr/share/plasma/desktoptheme/default/icons/akonadi.svgz	1514
+/usr/share/plasma/desktoptheme/default/icons/akregator.svgz	721
+/usr/share/plasma/desktoptheme/default/icons/amarok.svgz	4139
+/usr/share/plasma/desktoptheme/default/icons/applications.svgz	1010
+/usr/share/plasma/desktoptheme/default/icons/apport.svgz	1184
+/usr/share/plasma/desktoptheme/default/icons/audio.svgz	1434
+/usr/share/plasma/desktoptheme/default/icons/battery.svgz	4723
+/usr/share/plasma/desktoptheme/default/icons/bookmarks.svgz	918
+/usr/share/plasma/desktoptheme/default/icons/cantata.svgz	1511
+/usr/share/plasma/desktoptheme/default/icons/computer.svgz	1620
+/usr/share/plasma/desktoptheme/default/icons/configure.svgz	827
+/usr/share/plasma/desktoptheme/default/icons/device.svgz	1676
+/usr/share/plasma/desktoptheme/default/icons/disk.svgz	1032
+/usr/share/plasma/desktoptheme/default/icons/distribute.svgz	471
+/usr/share/plasma/desktoptheme/default/icons/document.svgz	1610
+/usr/share/plasma/desktoptheme/default/icons/drive.svgz	617
+/usr/share/plasma/desktoptheme/default/icons/edit.svgz	421
+/usr/share/plasma/desktoptheme/default/icons/fcitx.svgz	19502
+/usr/share/plasma/desktoptheme/default/icons/go.svgz	553
+/usr/share/plasma/desktoptheme/default/icons/ime.svgz	15276
+/usr/share/plasma/desktoptheme/default/icons/input.svgz	2730
+/usr/share/plasma/desktoptheme/default/icons/kalarm.svgz	1526
+/usr/share/plasma/desktoptheme/default/icons/kdeconnect.svgz	5713
+/usr/share/plasma/desktoptheme/default/icons/keyboard.svgz	1418
+/usr/share/plasma/desktoptheme/default/icons/kget.svgz	1400
+/usr/share/plasma/desktoptheme/default/icons/kgpg.svgz	452
+/usr/share/plasma/desktoptheme/default/icons/kleopatra.svgz	2522
+/usr/share/plasma/desktoptheme/default/icons/klipper.svgz	1512
+/usr/share/plasma/desktoptheme/default/icons/kmail.svgz	1495
+/usr/share/plasma/desktoptheme/default/icons/konv_message.svgz	1750
+/usr/share/plasma/desktoptheme/default/icons/konversation.svgz	1409
+/usr/share/plasma/desktoptheme/default/icons/kopete.svgz	1402
+/usr/share/plasma/desktoptheme/default/icons/korgac.svgz	1310
+/usr/share/plasma/desktoptheme/default/icons/kpackagekit.svgz	1676
+/usr/share/plasma/desktoptheme/default/icons/kruler.svgz	903
+/usr/share/plasma/desktoptheme/default/icons/kteatime.svgz	1419
+/usr/share/plasma/desktoptheme/default/icons/ktorrent.svgz	809
+/usr/share/plasma/desktoptheme/default/icons/kup.svgz	510
+/usr/share/plasma/desktoptheme/default/icons/list.svgz	434
+/usr/share/plasma/desktoptheme/default/icons/mail.svgz	1264
+/usr/share/plasma/desktoptheme/default/icons/media.svgz	1321
+/usr/share/plasma/desktoptheme/default/icons/mobile.svgz	585
+/usr/share/plasma/desktoptheme/default/icons/network.svgz	16578
+/usr/share/plasma/desktoptheme/default/icons/notification.svgz	1120
+/usr/share/plasma/desktoptheme/default/icons/osd.svgz	8583
+/usr/share/plasma/desktoptheme/default/icons/phone.svgz	1949
+/usr/share/plasma/desktoptheme/default/icons/plasmavault.svgz	508
+/usr/share/plasma/desktoptheme/default/icons/plasmavault_error.svgz	521
+/usr/share/plasma/desktoptheme/default/icons/preferences.svgz	1530
+/usr/share/plasma/desktoptheme/default/icons/printer.svgz	1458
+/usr/share/plasma/desktoptheme/default/icons/quassel.svgz	1429
+/usr/share/plasma/desktoptheme/default/icons/search.svgz	1183
+/usr/share/plasma/desktoptheme/default/icons/slc.svgz	1968
+/usr/share/plasma/desktoptheme/default/icons/software.svgz	1801
+/usr/share/plasma/desktoptheme/default/icons/start.svgz	1170
+/usr/share/plasma/desktoptheme/default/icons/system.svgz	6861
+/usr/share/plasma/desktoptheme/default/icons/touchpad.svgz	1382
+/usr/share/plasma/desktoptheme/default/icons/user.svgz	1375
+/usr/share/plasma/desktoptheme/default/icons/video-card.svgz	1125
+/usr/share/plasma/desktoptheme/default/icons/video.svgz	2681
+/usr/share/plasma/desktoptheme/default/icons/view.svgz	922
+/usr/share/plasma/desktoptheme/default/icons/vlc.svgz	1004
+/usr/share/plasma/desktoptheme/default/icons/wallet.svgz	1446
+/usr/share/plasma/desktoptheme/default/icons/window.svgz	902
+/usr/share/plasma/desktoptheme/default/icons/yakuake.svgz	1059
+/usr/share/plasma/desktoptheme/default/icons/zoom.svgz	1978
+/usr/share/plasma/desktoptheme/default/metadata.json	9003
+/usr/share/plasma/desktoptheme/default/opaque/dialogs/background.svgz	2252
+/usr/share/plasma/desktoptheme/default/opaque/widgets/panel-background.svgz	2300
+/usr/share/plasma/desktoptheme/default/opaque/widgets/tooltip.svgz	2197
+/usr/share/plasma/desktoptheme/default/plasmarc	136
+/usr/share/plasma/desktoptheme/default/solid/dialogs/background.svgz	2968
+/usr/share/plasma/desktoptheme/default/solid/widgets/background.svgz	3068
+/usr/share/plasma/desktoptheme/default/solid/widgets/panel-background.svgz	3086
+/usr/share/plasma/desktoptheme/default/solid/widgets/tooltip.svgz	2934
+/usr/share/plasma/desktoptheme/default/translucent/dialogs/background.svgz	3063
+/usr/share/plasma/desktoptheme/default/translucent/widgets/background.svgz	4939
+/usr/share/plasma/desktoptheme/default/translucent/widgets/panel-background.svgz	3192
+/usr/share/plasma/desktoptheme/default/translucent/widgets/tooltip.svgz	3035
+/usr/share/plasma/desktoptheme/default/widgets/action-overlays.svgz	2389
+/usr/share/plasma/desktoptheme/default/widgets/actionbutton.svgz	1671
+/usr/share/plasma/desktoptheme/default/widgets/analog_meter.svgz	6499
+/usr/share/plasma/desktoptheme/default/widgets/arrows.svgz	1348
+/usr/share/plasma/desktoptheme/default/widgets/background.svgz	4028
+/usr/share/plasma/desktoptheme/default/widgets/bar_meter_horizontal.svgz	1839
+/usr/share/plasma/desktoptheme/default/widgets/bar_meter_vertical.svgz	1836
+/usr/share/plasma/desktoptheme/default/widgets/branding.svgz	1638
+/usr/share/plasma/desktoptheme/default/widgets/busywidget.svgz	3264
+/usr/share/plasma/desktoptheme/default/widgets/button.svgz	7174
+/usr/share/plasma/desktoptheme/default/widgets/calendar.svgz	1118
+/usr/share/plasma/desktoptheme/default/widgets/checkmarks.svgz	766
+/usr/share/plasma/desktoptheme/default/widgets/clock.svgz	14991
+/usr/share/plasma/desktoptheme/default/widgets/configuration-icons.svgz	6199
+/usr/share/plasma/desktoptheme/default/widgets/containment-controls.svgz	2984
+/usr/share/plasma/desktoptheme/default/widgets/dragger.svgz	2161
+/usr/share/plasma/desktoptheme/default/widgets/frame.svgz	3431
+/usr/share/plasma/desktoptheme/default/widgets/glowbar.svgz	616
+/usr/share/plasma/desktoptheme/default/widgets/line.svgz	760
+/usr/share/plasma/desktoptheme/default/widgets/lineedit.svgz	3084
+/usr/share/plasma/desktoptheme/default/widgets/listitem.svgz	3553
+/usr/share/plasma/desktoptheme/default/widgets/margins-highlight.svgz	2130
+/usr/share/plasma/desktoptheme/default/widgets/media-delegate.svgz	4326
+/usr/share/plasma/desktoptheme/default/widgets/menubaritem.svgz	1908
+/usr/share/plasma/desktoptheme/default/widgets/monitor.svgz	864171
+/usr/share/plasma/desktoptheme/default/widgets/notes.svgz	5259
+/usr/share/plasma/desktoptheme/default/widgets/pager.svgz	2651
+/usr/share/plasma/desktoptheme/default/widgets/panel-background.svgz	3171
+/usr/share/plasma/desktoptheme/default/widgets/picker.svgz	3577
+/usr/share/plasma/desktoptheme/default/widgets/plasmoidheading.svgz	1432
+/usr/share/plasma/desktoptheme/default/widgets/plot-background.svgz	1084
+/usr/share/plasma/desktoptheme/default/widgets/radiobutton.svgz	1688
+/usr/share/plasma/desktoptheme/default/widgets/scrollbar.svgz	2693
+/usr/share/plasma/desktoptheme/default/widgets/scrollwidget.svgz	1515
+/usr/share/plasma/desktoptheme/default/widgets/slider.svgz	2824
+/usr/share/plasma/desktoptheme/default/widgets/switch.svgz	2324
+/usr/share/plasma/desktoptheme/default/widgets/tabbar.svgz	2366
+/usr/share/plasma/desktoptheme/default/widgets/tasks.svgz	6752
+/usr/share/plasma/desktoptheme/default/widgets/toolbar.svgz	722
+/usr/share/plasma/desktoptheme/default/widgets/tooltip.svgz	3021
+/usr/share/plasma/desktoptheme/default/widgets/translucentbackground.svgz	3318
+/usr/share/plasma/desktoptheme/default/widgets/viewitem.svgz	4116
+===== find /usr/share/plasma/layout-templates =====
+/usr/share/plasma/layout-templates/org.kde.plasma.desktop.appmenubar/contents/layout.js	133
+/usr/share/plasma/layout-templates/org.kde.plasma.desktop.appmenubar/metadata.json	11169
+/usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/contents/layout.js	2716
+/usr/share/plasma/layout-templates/org.kde.plasma.desktop.defaultPanel/metadata.json	13611
+/usr/share/plasma/layout-templates/org.kde.plasma.desktop.emptyPanel/contents/layout.js	791
+/usr/share/plasma/layout-templates/org.kde.plasma.desktop.emptyPanel/metadata.json	8606
+===== find /usr/share/color-schemes =====
+/usr/share/color-schemes/BreezeClassic.colors	4320
+/usr/share/color-schemes/BreezeDark.colors	5396
+/usr/share/color-schemes/BreezeLight.colors	5320
+===== find /usr/share/wallpapers =====
+/usr/share/wallpapers/Next/contents/images/1440x2960.png	2588902
+/usr/share/wallpapers/Next/contents/images/5120x2880.png	8131085
+/usr/share/wallpapers/Next/contents/images/7680x2160.png	8835507
+/usr/share/wallpapers/Next/contents/images_dark/1440x2960.png	2634108
+/usr/share/wallpapers/Next/contents/images_dark/5120x2880.png	8128905
+/usr/share/wallpapers/Next/contents/images_dark/7680x2160.png	8797575
+/usr/share/wallpapers/Next/metadata.json	3696
+===== find /usr/share/sddm/themes =====
+/usr/share/sddm/themes/breeze/Background.qml	1386
+/usr/share/sddm/themes/breeze/KeyboardButton.qml	1834
+/usr/share/sddm/themes/breeze/Login.qml	5488
+/usr/share/sddm/themes/breeze/Main.qml	19830
+/usr/share/sddm/themes/breeze/Messages.sh	101
+/usr/share/sddm/themes/breeze/QtVirtualKeyboard.qml	998
+/usr/share/sddm/themes/breeze/SessionButton.qml	1499
+/usr/share/sddm/themes/breeze/VirtualKeyboard.qml	6525
+/usr/share/sddm/themes/breeze/default-logo.svg	5681
+/usr/share/sddm/themes/breeze/faces/.face.icon	782
+/usr/share/sddm/themes/breeze/metadata.desktop	2671
+/usr/share/sddm/themes/breeze/preview.png	579273
+/usr/share/sddm/themes/breeze/theme.conf	223
+===== find /usr/share/aurorae =====
+(absent)
+===== find /usr/share/kwin/decorations =====
+/usr/share/kwin/decorations/kwin4_decoration_qml_plastik/contents/config/main.xml	780
+/usr/share/kwin/decorations/kwin4_decoration_qml_plastik/contents/ui/PlastikButton.qml	6344
+/usr/share/kwin/decorations/kwin4_decoration_qml_plastik/contents/ui/config.ui	2445
+/usr/share/kwin/decorations/kwin4_decoration_qml_plastik/contents/ui/main.qml	14729
+/usr/share/kwin/decorations/kwin4_decoration_qml_plastik/metadata.json	6432
+===== find /usr/share/plasma-login-manager =====
+(absent)
+===== find /usr/share/plasma/login-manager =====
+(absent)
+===== find /usr/share/kstyle =====
+/usr/share/kstyle/themes/breeze.themerc	4374
+/usr/share/kstyle/themes/qtcde.themerc	6314
+/usr/share/kstyle/themes/qtcleanlooks.themerc	7948
+/usr/share/kstyle/themes/qtgtk.themerc	6567
+/usr/share/kstyle/themes/qtmotif.themerc	6636
+/usr/share/kstyle/themes/qtplastique.themerc	7591
+/usr/share/kstyle/themes/qtwindows.themerc	7950
+/usr/share/kstyle/themes/union.themerc	5355
+===== find /usr/lib/qt6/plugins/kf6/packagestructure =====
+/usr/lib/qt6/plugins/kf6/packagestructure/ksysguard_sensorface.so	18816
+/usr/lib/qt6/plugins/kf6/packagestructure/kwin_aurorae.so	22904
+/usr/lib/qt6/plugins/kf6/packagestructure/kwin_decoration.so	18816
+/usr/lib/qt6/plugins/kf6/packagestructure/kwin_effect.so	22904
+/usr/lib/qt6/plugins/kf6/packagestructure/kwin_scripts.so	18808
+/usr/lib/qt6/plugins/kf6/packagestructure/kwin_windowswitcher.so	22912
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_applet.so	35320
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_containmentactions.so	27144
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_generic.so	22904
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_layouttemplate.so	18816
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_lookandfeel.so	22912
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_shell.so	31096
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_theme.so	31096
+/usr/lib/qt6/plugins/kf6/packagestructure/plasma_wallpaper.so	22912
+/usr/lib/qt6/plugins/kf6/packagestructure/wallpaper_images.so	22912
+===== find /usr/lib/qt6/plugins/org.kde.kdecoration3 =====
+/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.breeze.so	142200
+/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.kwin.aurorae.so	147456
+/usr/lib/qt6/plugins/org.kde.kdecoration3/org.kde.kwin.aurorae.v2.so	139912
+===== find /usr/lib/qt6/plugins/org.kde.kdecoration2 =====
+(absent)
+===== find /usr/lib/qt6/plugins/org.kde.kdecoration3.kcm =====
+/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/kcm_auroraedecoration.so	31104
+/usr/lib/qt6/plugins/org.kde.kdecoration3.kcm/kcm_breezedecoration.so	166784
+===== find /usr/lib/qt6/plugins/styles =====
+/usr/lib/qt6/plugins/styles/UnionWidgetsStyle.so	801920
+/usr/lib/qt6/plugins/styles/breeze6.so	651256
+===== find /usr/lib/qt6/plugins/kstyle_config =====
+/usr/lib/qt6/plugins/kstyle_config/breezestyleconfig.so	80384
+===== find /usr/lib/qt6/plugins/platformthemes =====
+/usr/lib/qt6/plugins/platformthemes/KDEPlasmaPlatformTheme6.so	362664
+/usr/lib/qt6/plugins/platformthemes/libqgtk3.so	220616
+/usr/lib/qt6/plugins/platformthemes/libqxdgdesktopportal.so	134992
+===== /usr/share/icons (top level) =====
+total 40
+drwxr-xr-x  10 root root 4096 Jan  1 14:15 .
+drwxr-xr-x 154 root root 4096 Jan  1 14:15 ..
+drwxr-xr-x   6 root root 4096 Jan  1 14:15 Adwaita
+drwxr-xr-x   8 root root 4096 Jan  1 14:15 AdwaitaLegacy
+drwxr-xr-x   4 root root 4096 Jan  1 14:15 Breeze_Light
+drwxr-xr-x  14 root root 4096 Jan  1 14:15 breeze
+drwxr-xr-x  14 root root 4096 Jan  1 14:15 breeze-dark
+drwxr-xr-x   4 root root 4096 Jan  1 14:15 breeze_cursors
+drwxr-xr-x   2 root root 4096 Jan  1 14:15 default
+drwxr-xr-x  30 root root 4096 Jan  1 14:15 hicolor

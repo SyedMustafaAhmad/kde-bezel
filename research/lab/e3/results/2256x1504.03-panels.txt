@@ -1,0 +1,5 @@
+panel id=19 screen=0 location=floating formFactor=horizontal height=64 floating=true lengthMode=fill alignment=right offset=20 length=2256 min=400 max=900 hiding=none opacity=adaptive widgets=[org.kde.plasma.kickoff,org.kde.plasma.panelspacer,org.kde.plasma.digitalclock,org.kde.plasma.panelspacer,org.kde.plasma.systemtray]
+panel id=33 screen=0 location=bottom formFactor=horizontal height=56 floating=true lengthMode=fit alignment=center offset=0 length=144 min=2256 max=2256 hiding=dodgewindows opacity=translucent widgets=[org.kde.plasma.icontasks,org.kde.plasma.digitalclock,org.example.does.not.exist]
+panel id=39 screen=0 location=top formFactor=horizontal height=40 floating=true lengthMode=fill alignment=center offset=0 length=136 min=2256 max=2256 hiding=none opacity=adaptive widgets=[]
+screenGeometry(0)=2256x1504 screenCount=1 gridUnit=20
+desktop id=18 screen=0 plugin=org.kde.plasma.folder wallpaperPlugin=org.kde.image Image=file:///lab/homes/e3-fw13/.local/share/wallpapers/BezelTestSvg/ FillMode=2

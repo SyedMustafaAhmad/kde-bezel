@@ -1,0 +1,32 @@
+$ plasma-apply-wallpaperimage /lab/homes/e3-fw13/.local/share/wallpapers/BezelTest
+Successfully set the wallpaper for all desktops to the KPackage based /lab/homes/e3-fw13/.local/share/wallpapers/BezelTest
+[exit 0]
+  -> Image=file:///lab/homes/e3-fw13/.local/share/wallpapers/BezelTest
+$ plasma-apply-wallpaperimage /lab/homes/e3-fw13/.local/share/wallpapers/BezelTest/
+Successfully set the wallpaper for all desktops to the KPackage based /lab/homes/e3-fw13/.local/share/wallpapers/BezelTest/
+[exit 0]
+  -> Image=file:///lab/homes/e3-fw13/.local/share/wallpapers/BezelTest/
+$ plasma-apply-wallpaperimage BezelTest
+The file passed to be set as wallpaper does not exist, or we cannot identify it as a wallpaper: BezelTest
+[exit 1]
+  -> Image=file:///lab/homes/e3-fw13/.local/share/wallpapers/BezelTest/
+$ plasma-apply-wallpaperimage /lab/wp/loose-3000x2000.svg
+Successfully set the wallpaper for all desktops to the image /lab/wp/loose-3000x2000.svg
+[exit 0]
+  -> Image=file:///lab/wp/loose-3000x2000.svg
+$ plasma-apply-wallpaperimage /lab/wp/loose-1920x1080.png
+Successfully set the wallpaper for all desktops to the image /lab/wp/loose-1920x1080.png
+[exit 0]
+  -> Image=file:///lab/wp/loose-1920x1080.png
+$ plasma-apply-wallpaperimage /usr/share/wallpapers/Next
+Successfully set the wallpaper for all desktops to the KPackage based /usr/share/wallpapers/Next
+[exit 0]
+  -> Image=file:///usr/share/wallpapers/Next
+$ plasma-apply-wallpaperimage /nonexistent/file.png
+The file passed to be set as wallpaper does not exist, or we cannot identify it as a wallpaper: /nonexistent/file.png
+[exit 1]
+  -> Image=file:///usr/share/wallpapers/Next
+$ plasma-apply-wallpaperimage --fill-mode preserveAspectFit /lab/wp/loose-1920x1080.png
+Successfully set the wallpaper for all desktops to the image /lab/wp/loose-1920x1080.png
+[exit 0]
+  -> Image=file:///lab/wp/loose-1920x1080.png FillMode=1

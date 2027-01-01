@@ -1,0 +1,26 @@
+== change properties of the existing top panel and read them back
+now: location=left formFactor=vertical height=64 floating=true lengthMode=custom alignment=right min=400 max=900 offset=20 hiding=autohide opacity=translucent
+== invalid values
+after bogus: location=floating hiding=none opacity=adaptive lengthMode=fill
+== windowsgobelow hiding mode
+hiding=nonehiding=dodgewindows
+== add and configure widgets
+added widget id=35 type=org.kde.plasma.digitalclock index=-1 keys=customDateFormat,showSecondsmissing widget -> WorkspaceScripting::Widget(0x5560bccb84b0)
+== desktop widget with geometry
+desktop widget: org.kde.plasma.analogclock id=38
+== wallpaper plugin and image through scripting
+Image=file:///lab/homes/e3-fw13/.local/share/wallpapers/BezelTestSvg/ FillMode=2known wallpaper plugins: Image,Plain Color,Slideshow
+== colour wallpaper plugin
+plugin=org.kde.color Color=16,16,16
+== ConfigFile on arbitrary files
+kdeglobals[KDE] keys before: LookAndFeelPackage,contrast,frameContrast,widgetStyleAnimationDurationFactor=0.5kwinrc[Plugins] keys: bezeltestWrittenByLayoutScript,blurEnabled
+== misc API
+apiVersion? function; applicationExists(org.kde.konsole.desktop)=true; defaultApplication(browser)=false; userDataPath(config)=/lab/homes/e3-fw13/.config; activities=1; immutability=mutable; languageId=en
+== template
+loadTemplate(emptyPanel) -> true; panels 2 -> 3
+== script error reporting
+Error: org.freedesktop.DBus.Error.Failed
+Error: SyntaxError: Expected token `,' at line 1
+
+Backtrace:
+@:1
