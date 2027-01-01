@@ -1,0 +1,217 @@
+===== 1a. what does plasma-apply-colorscheme --accent-color persist? (fresh profile)
+Successfully applied the accent color #926ee4
+[exit 0]
+--- after --accent-color #926ee4 on a fresh profile (scheme still BreezeLight)
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=178,153,236
+  user  [Colors:Selection] ForegroundNormal=0,0,0
+  user  [Colors:View] DecorationFocus=146,110,228
+  user  [Colors:View] DecorationHover=146,110,228
+  user  [Colors:View] ForegroundActive=146,110,228
+  user  [Colors:View] ForegroundLink=118,54,221
+  user  [Colors:Window] DecorationFocus=146,110,228
+  user  [Colors:Button] BackgroundAlternate=177,152,235
+  user  [Colors:View] BackgroundNormal=255,255,255
+  user  [WM] activeBackground=227,229,231
+  user  [KDE] LookAndFeelPackage  (absent)
+Successfully applied the color scheme BreezeDark to your current Plasma session
+[exit 0]
+--- then plasma-apply-colorscheme BreezeDark (accent keys still set?)
+  user  [General] ColorScheme=BreezeDark
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=61,174,233
+  user  [Colors:Selection] ForegroundNormal=252,252,252
+  user  [Colors:View] DecorationFocus=61,174,233
+  user  [Colors:View] DecorationHover=61,174,233
+  user  [Colors:View] ForegroundActive=61,174,233
+  user  [Colors:View] ForegroundLink=29,153,243
+  user  [Colors:Window] DecorationFocus=61,174,233
+  user  [Colors:Button] BackgroundAlternate=30,87,116
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage  (absent)
+===== 1b. profile with a custom accent (as the Colours page stores it), then the theme is applied
+[exit 0]
+--- custom accent 146,110,228 present, after plasma-apply-lookandfeel -a org.example.bezelv2.dark
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=146,110,228
+  user  [General] LastUsedCustomAccentColor=146,110,228
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=108,83,166
+  user  [Colors:Selection] ForegroundNormal=255,255,255
+  user  [Colors:View] DecorationFocus=146,110,228
+  user  [Colors:View] DecorationHover=146,110,228
+  user  [Colors:View] ForegroundActive=146,110,228
+  user  [Colors:View] ForegroundLink=146,110,228
+  user  [Colors:Window] DecorationFocus=146,110,228
+  user  [Colors:Button] BackgroundAlternate=114,90,174
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+  -- attempt: delete the accent key, then plasma-apply-colorscheme BezelV2Dark
+The requested theme "BezelV2Dark" is already set as the theme for the current Plasma session.
+[exit 0]
+--- after deleting AccentColor + plasma-apply-colorscheme BezelV2Dark
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor=146,110,228
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=108,83,166
+  user  [Colors:Selection] ForegroundNormal=255,255,255
+  user  [Colors:View] DecorationFocus=146,110,228
+  user  [Colors:View] DecorationHover=146,110,228
+  user  [Colors:View] ForegroundActive=146,110,228
+  user  [Colors:View] ForegroundLink=146,110,228
+  user  [Colors:Window] DecorationFocus=146,110,228
+  user  [Colors:Button] BackgroundAlternate=114,90,174
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+  -- attempt: re-apply the Global Theme
+[exit 0]
+--- after deleting AccentColor + plasma-apply-lookandfeel -a org.example.bezelv2.dark again
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor=146,110,228
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=255,120,0
+  user  [Colors:Selection] ForegroundNormal=252,252,252
+  user  [Colors:View] DecorationFocus=255,120,0
+  user  [Colors:View] DecorationHover=255,120,0
+  user  [Colors:View] ForegroundActive=255,120,0
+  user  [Colors:View] ForegroundLink=255,170,90
+  user  [Colors:Window] DecorationFocus=255,120,0
+  user  [Colors:Button] BackgroundAlternate=30,87,116
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+===== 1c. same profile, but the installer clears the accent BEFORE applying
+[exit 0]
+--- accent deleted first, then theme applied (LastUsedCustomAccentColor left alone)
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor=146,110,228
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=255,120,0
+  user  [Colors:Selection] ForegroundNormal=252,252,252
+  user  [Colors:View] DecorationFocus=255,120,0
+  user  [Colors:View] DecorationHover=255,120,0
+  user  [Colors:View] ForegroundActive=255,120,0
+  user  [Colors:View] ForegroundLink=255,170,90
+  user  [Colors:Window] DecorationFocus=255,120,0
+  user  [Colors:Button] BackgroundAlternate=30,87,116
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+===== 1d. AccentColor present but transparent / empty
+--- AccentColor=0,0,0,0 then theme
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=0,0,0,0
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=255,120,0
+  user  [Colors:Selection] ForegroundNormal=252,252,252
+  user  [Colors:View] DecorationFocus=255,120,0
+  user  [Colors:View] DecorationHover=255,120,0
+  user  [Colors:View] ForegroundActive=255,120,0
+  user  [Colors:View] ForegroundLink=255,170,90
+  user  [Colors:Window] DecorationFocus=255,120,0
+  user  [Colors:Button] BackgroundAlternate=30,87,116
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+--- AccentColor= (empty) then theme
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=5,6,7
+  user  [Colors:Selection] ForegroundNormal=255,255,255
+  user  [Colors:View] DecorationFocus=invalid
+  user  [Colors:View] DecorationHover=invalid
+  user  [Colors:View] ForegroundActive=invalid
+  user  [Colors:View] ForegroundLink=0,0,0
+  user  [Colors:Window] DecorationFocus=invalid
+  user  [Colors:Button] BackgroundAlternate=12,13,14
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+===== 1e. accent-from-wallpaper profile (accentColorFromWallpaper=true, AccentColor = last wallpaper colour)
+[exit 0]
+--- wallpaper accent 34,139,34 present, after applying the theme
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=34,139,34
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper=true
+  user  [Colors:Selection] BackgroundNormal=29,103,31
+  user  [Colors:Selection] ForegroundNormal=255,255,255
+  user  [Colors:View] DecorationFocus=34,139,34
+  user  [Colors:View] DecorationHover=34,139,34
+  user  [Colors:View] ForegroundActive=34,139,34
+  user  [Colors:View] ForegroundLink=57,233,57
+  user  [Colors:Window] DecorationFocus=34,139,34
+  user  [Colors:Button] BackgroundAlternate=36,110,38
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+  -- fix: delete both keys, re-apply theme
+--- after deleting accentColorFromWallpaper + AccentColor and re-applying
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=255,120,0
+  user  [Colors:Selection] ForegroundNormal=252,252,252
+  user  [Colors:View] DecorationFocus=255,120,0
+  user  [Colors:View] DecorationHover=255,120,0
+  user  [Colors:View] ForegroundActive=255,120,0
+  user  [Colors:View] ForegroundLink=255,170,90
+  user  [Colors:Window] DecorationFocus=255,120,0
+  user  [Colors:Button] BackgroundAlternate=30,87,116
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+===== 1f. undo: put the recorded accent back and re-tint
+Invalid accent color 34,139,34
+[exit 255] (rgb triple as argument)
+Successfully applied the accent color #228b22
+[exit 0] (hex as argument)
+--- after restoring keys + plasma-apply-colorscheme --accent-color #228b22 (note accentColorFromWallpaper)
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=34,139,34
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper=true
+  user  [Colors:Selection] BackgroundNormal=29,103,31
+  user  [Colors:Selection] ForegroundNormal=255,255,255
+  user  [Colors:View] DecorationFocus=34,139,34
+  user  [Colors:View] DecorationHover=34,139,34
+  user  [Colors:View] ForegroundActive=34,139,34
+  user  [Colors:View] ForegroundLink=57,233,57
+  user  [Colors:Window] DecorationFocus=34,139,34
+  user  [Colors:Button] BackgroundAlternate=36,110,38
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark

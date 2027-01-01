@@ -1,0 +1,124 @@
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.3' (uid=1000 pid=33 comm="kded6")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.4' (uid=1000 pid=41 comm="/usr/lib/xdg-desktop-portal")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.4' (uid=1000 pid=41 comm="/usr/lib/xdg-desktop-portal")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+
+(/usr/lib/xdg-desktop-portal:41): xdg-desktop-portal-WARNING **: 15:05:29.083: Choosing gtk.portal for org.freedesktop.impl.portal.Lockdown as a last-resort fallback
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.4' (uid=1000 pid=41 comm="/usr/lib/xdg-desktop-portal")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.kde.ActivityManager' requested by ':1.7' (uid=1000 pid=34 comm="plasmashell --no-respawn")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.9' (uid=1000 pid=64 comm="/usr/lib/xdg-desktop-portal-gtk")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[89]: Activating service name='org.a11y.atspi.Registry' requested by ':1.1' (uid=1000 pid=64 comm="/usr/lib/xdg-desktop-portal-gtk")
+
+(xdg-desktop-portal-gtk:64): xdg-desktop-portal-gtk-WARNING **: 15:05:29.149: error: Could not connect: No such file or directory
+
+dbus-daemon[89]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.kde.ActivityManager'
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kde' requested by ':1.4' (uid=1000 pid=41 comm="/usr/lib/xdg-desktop-portal")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.13' (uid=1000 pid=33 comm="kded6")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+
+(/usr/lib/xdg-desktop-portal:41): xdg-desktop-portal-WARNING **: 15:05:29.238: Failed to create RealtimeKit proxy: Could not connect: No such file or directory
+
+(/usr/lib/xdg-desktop-portal:41): xdg-desktop-portal-WARNING **: 15:05:29.244: Failed to connect to PipeWire: Couldn't connect to PipeWire
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.kwallet' requested by ':1.4' (uid=1000 pid=41 comm="/usr/lib/xdg-desktop-portal")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+qt.qpa.services: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: App info not found for 'org.kde.ActivityManager'")
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kwallet'
+dbus-run-session: ignoring unknown child process 198
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.kde.KSplash' requested by ':1.7' (uid=1000 pid=34 comm="plasmashell --no-respawn")
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+clock: 2027-01-01 15:05:36 UTC
+auto-switcher module loaded: 1
+
+===== run 3: writes of kdedefaults/package (static mode)
+start                                                     | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package= | kdedefaults ColorScheme=
+dbus-run-session: ignoring unknown child process 255
+dbus-run-session: ignoring unknown child process 260
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+apply dark (first time)                                   | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       1 kdedefaults/kdeglobals CREATE
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       1 kdedefaults/package CREATE
+        inotify:       1 kdedefaults/package MODIFY
+        inotify:       2 kdeglobals MOVED_TO
+dbus-run-session: ignoring unknown child process 288
+dbus-run-session: ignoring unknown child process 293
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+apply dark again (same theme)                             | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       3 kdeglobals MOVED_TO
+dbus-run-session: ignoring unknown child process 321
+dbus-run-session: ignoring unknown child process 326
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+apply light (different theme)                             | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+dbus-run-session: ignoring unknown child process 354
+dbus-run-session: ignoring unknown child process 359
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+apply light --resetLayout                                 | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       1 kdedefaults/package MODIFY
+        inotify:       3 kdeglobals MOVED_TO
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+dbus-run-session: ignoring unknown child process 399
+plasma-apply-colorscheme BreezeDark (not a theme change)  | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdeglobals MOVED_TO
+dbus-run-session: ignoring unknown child process 425
+dbus-run-session: ignoring unknown child process 430
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+apply dark --keep-auto                                    | LookAndFeelPackage=org.example.bezelv2.dark DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=(absent) | package=org.example.bezelv2.dark | kdedefaults ColorScheme=BezelV2Dark
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       4 kdeglobals MOVED_TO
+
+===== run 2A: automatic mode switched on with the two Default keys NOT set (schedule says: day)
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activating service name='org.kde.NightTime' requested by ':1.3' (uid=1000 pid=33 comm="kded6")
+dbus-run-session: ignoring unknown child process 460
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Successfully activated service 'org.kde.NightTime'
+dbus-run-session: ignoring unknown child process 464
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+AutomaticLookAndFeel=true --notify                        | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.kde.breeze.desktop | kdedefaults ColorScheme=BreezeLight
+        inotify:       2 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       5 kdeglobals MOVED_TO
+  knighttimed running: 1
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+schedule changed to: night                                | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.kde.breeze.desktop | kdedefaults ColorScheme=BreezeLight
+org.kde.plasma.waitforname: WaitForName: Service was not registered within timeout
+dbus-daemon[26]: [session uid=1000 pid=26 pidfd=5] Activated service 'org.kde.KSplash' failed: Process org.kde.KSplash exited with status 1
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+schedule changed to: day                                  | LookAndFeelPackage=(absent) DefaultLightLookAndFeel=(absent) DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.kde.breeze.desktop | kdedefaults ColorScheme=BreezeLight
+
+===== run 2B: register the Bezel pair while automatic mode is on (schedule says: day)
+dbus-run-session: ignoring unknown child process 557
+dbus-run-session: ignoring unknown child process 561
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+DefaultLightLookAndFeel=light --notify                    | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=(absent) AutomaticLookAndFeel=true | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdedefaults/kdeglobals MOVED_TO
+        inotify:       1 kdedefaults/package CLOSE_WRITE,CLOSE
+        inotify:       2 kdedefaults/package MODIFY
+        inotify:       5 kdeglobals MOVED_TO
+dbus-run-session: ignoring unknown child process 591
+kpipewire_logging: error: "Failed to connect to PipeWire" 0
+DefaultDarkLookAndFeel=dark --notify                      | LookAndFeelPackage=org.example.bezelv2.light DefaultLightLookAndFeel=org.example.bezelv2.light DefaultDarkLookAndFeel=org.example.bezelv2.dark AutomaticLookAndFeel=true | package=org.example.bezelv2.light | kdedefaults ColorScheme=BezelV2Light
+        inotify:       1 kdeglobals MOVED_TO
+kpipewire_logging: error: "Failed to connect to PipeWire" 0

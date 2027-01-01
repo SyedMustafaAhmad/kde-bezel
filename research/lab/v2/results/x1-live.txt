@@ -1,0 +1,101 @@
+kded modules: statusnotifierwatcher mprisservice plasma_accentcolor_service devicenotifications gtkconfig appmenu donationmessage freespacenotifier trashdirnotify baloosearchmodule plasma_session_shortcuts remotenotifier ktimezoned smbwatcher wpad_detector kded_accounts lookandfeelautoswitcher oom_notifier screenreader 
+accent service on the bus: 1
+--- start: profile has accentColorFromWallpaper=true and AccentColor=34,139,34 (written before the session)
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=34,139,34
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper=true
+  user  [Colors:Selection] BackgroundNormal  (absent)
+  user  [Colors:Selection] ForegroundNormal  (absent)
+  user  [Colors:View] DecorationFocus  (absent)
+  user  [Colors:View] DecorationHover  (absent)
+  user  [Colors:View] ForegroundActive  (absent)
+  user  [Colors:View] ForegroundLink  (absent)
+  user  [Colors:Window] DecorationFocus  (absent)
+  user  [Colors:Button] BackgroundAlternate  (absent)
+  user  [Colors:View] BackgroundNormal  (absent)
+  user  [WM] activeBackground  (absent)
+  user  [KDE] LookAndFeelPackage  (absent)
+== real wallpaper change with accent-from-wallpaper on: does plasmashell deliver a colour here?
+Successfully set the wallpaper for all desktops to the KPackage based /lab/homes/v2-x1live/.local/share/wallpapers/BezelV2
+  AccentColor now: 34,139,34   PlasmaShell.color: 0
+== simulated wallpaper colour 0xffc05a1a (192,90,26) while accentColorFromWallpaper=true
+--- after setAccentColor(192,90,26) with the setting on
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=192,90,26
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper=true
+  user  [Colors:Selection] BackgroundNormal=210,139,94
+  user  [Colors:Selection] ForegroundNormal=0,0,0
+  user  [Colors:View] DecorationFocus=192,90,26
+  user  [Colors:View] DecorationHover=192,90,26
+  user  [Colors:View] ForegroundActive=192,90,26
+  user  [Colors:View] ForegroundLink=140,66,19
+  user  [Colors:Window] DecorationFocus=192,90,26
+  user  [Colors:Button] BackgroundAlternate=209,138,93
+  user  [Colors:View] BackgroundNormal=255,255,255
+  user  [WM] activeBackground=227,229,231
+  user  [KDE] LookAndFeelPackage  (absent)
+== apply the theme in this state
+--- after plasma-apply-lookandfeel (setting still on)
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor=192,90,26
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper=true
+  user  [Colors:Selection] BackgroundNormal=140,69,25
+  user  [Colors:Selection] ForegroundNormal=255,255,255
+  user  [Colors:View] DecorationFocus=192,90,26
+  user  [Colors:View] DecorationHover=192,90,26
+  user  [Colors:View] ForegroundActive=192,90,26
+  user  [Colors:View] ForegroundLink=253,186,166
+  user  [Colors:Window] DecorationFocus=192,90,26
+  user  [Colors:Button] BackgroundAlternate=146,76,32
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+== installer sequence: clear both keys with --notify, re-apply
+  ConfigChanged signals seen: 9
+          1          string "Colors:HeaderInactive"
+          2          string "General"
+          1          string "Icons"
+          1          string "KDE"
+--- after clearing + re-apply
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=255,120,0
+  user  [Colors:Selection] ForegroundNormal=252,252,252
+  user  [Colors:View] DecorationFocus=255,120,0
+  user  [Colors:View] DecorationHover=255,120,0
+  user  [Colors:View] ForegroundActive=255,120,0
+  user  [Colors:View] ForegroundLink=255,170,90
+  user  [Colors:Window] DecorationFocus=255,120,0
+  user  [Colors:Button] BackgroundAlternate=30,87,116
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+== a later wallpaper colour event must now be ignored
+--- after a simulated wallpaper colour 34,139,34 with the setting off
+  user  [General] ColorScheme  (absent)
+  user  [General] AccentColor  (absent)
+  user  [General] LastUsedCustomAccentColor  (absent)
+  user  [General] accentColorFromWallpaper  (absent)
+  user  [Colors:Selection] BackgroundNormal=255,120,0
+  user  [Colors:Selection] ForegroundNormal=252,252,252
+  user  [Colors:View] DecorationFocus=255,120,0
+  user  [Colors:View] DecorationHover=255,120,0
+  user  [Colors:View] ForegroundActive=255,120,0
+  user  [Colors:View] ForegroundLink=255,170,90
+  user  [Colors:Window] DecorationFocus=255,120,0
+  user  [Colors:Button] BackgroundAlternate=30,87,116
+  user  [Colors:View] BackgroundNormal=20,22,24
+  user  [WM] activeBackground=39,44,49
+  user  [KDE] LookAndFeelPackage=org.example.bezelv2.dark
+  kdedefaults [General] ColorScheme=BezelV2Dark
+  kdedefaults/package=org.example.bezelv2.dark
+== gtk colours.css selected colour (kded gtkconfig): @define-color theme_selected_bg_color_breeze #ff7800;
