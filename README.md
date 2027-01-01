@@ -1,31 +1,130 @@
-# Bezel
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo-light.svg" width="96" alt="">
+  </picture>
+</p>
+<h1 align="center">Bezel</h1>
+<p align="center">A KDE Plasma theme designed for Framework computers.<br>Graphite or silver, and one coloured bezel you can swap.</p>
 
-An unofficial KDE Plasma theme for Framework laptops. Not affiliated with Framework Computer.
+## Install
 
-> Work in progress: this repository is only scaffolding so far.
+1. Open a terminal, paste this, press Enter. It asks nothing and needs no password.
 
-## Screenshots
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/SyedMustafaAhmad/kde-bezel/main/install.sh | sh
+   ```
 
-_TODO_
+2. System Settings opens on **Global Theme**. Click **Bezel Dark** or **Bezel Light**, then **Apply**.
 
-## Installation
+That is all. Colours, panel look, wallpaper, splash screen, terminal, editor and animation speed follow your choice.
+To undo everything: `~/.local/bin/bezel uninstall`
 
-_TODO_
+Needs KDE Plasma 6.6 or newer. No curl? Use `wget -qO- URL | sh` with the same address.
 
-## Repository layout
+![Bezel Dark](docs/img/dark.webp)
+![Bezel Light](docs/img/light.webp)
 
-| Folder | For |
+## Swap the bezel
+
+```bash
+bezel accent lavender
+```
+
+Orange, lavender, sage, pink, gray, green, red. Wallpaper, folders, selection, launcher and splash all change together.
+
+![The seven bezel colours](docs/img/accents.webp)
+
+## Use the Bezel panel
+
+Your own panels stay as they are. If you want the one in the pictures:
+
+```bash
+bezel layout on
+```
+
+`bezel layout off` brings your panels back exactly as they were. Avoid the "Desktop and window layout" box in System
+Settings: Plasma then deletes your panels without a copy.
+
+## What changes, and what does not
+
+| | |
 |---|---|
-| `color-schemes/` | Color schemes |
-| `plasma/desktoptheme/` | Plasma Style (panel, widgets) |
-| `plasma/look-and-feel/` | Global Theme |
-| `aurorae/themes/` | Window decorations |
-| `wallpapers/` | Wallpapers |
+| Follows Bezel fully | KDE and Qt apps, panel and popups, title bars, wallpaper, lock screen background¹, splash, Konsole, Kate, GTK 3 and 4 apps |
+| Follows dark/light and accent only | libadwaita (GNOME) apps, Flatpak GTK apps |
+| Not touched | fonts, icons beyond Breeze's tinted folders, display scale, shortcuts, touchpad, power settings, login screen, boot logo |
 
-## Contributing
+¹ If you never chose a lock screen picture yourself.
 
-_TODO_
+**Your own choices win.** If you picked your own wallpaper, accent colour, launcher icon, Konsole profile or animation
+speed, Bezel leaves it alone and tells you. `bezel full` replaces wallpaper, launcher icon and accent as well.
 
-## License
+**Dark mode.** Plasma's dark mode switch and "Switch to Dark Mode at Night" go between Bezel Light and Bezel Dark.
 
-_TODO_
+**Any screen.** The wallpaper is a vector drawing composed separately for 3:2, 16:10, 16:9, 4:3, 21:9, 32:9 and portrait,
+so it is sharp at any resolution. Sizes come from your font and screen, not from fixed pixels.
+
+![Ultrawide](docs/img/ultrawide.webp)
+
+## Commands
+
+| | |
+|---|---|
+| `bezel dark`, `bezel light` | switch variant |
+| `bezel accent COLOUR` | swap the bezel |
+| `bezel layout on`, `off` | Bezel's panel, or yours |
+| `bezel status`, `bezel doctor` | what is active, what was changed, what is wrong |
+| `bezel update` | newest version |
+| `bezel uninstall` | put everything back and remove Bezel |
+
+If the terminal says `bezel: command not found`, use `~/.local/bin/bezel` or log out and in once.
+
+<details>
+<summary><b>Read the script first, or install from a clone</b></summary>
+
+```bash
+git clone https://github.com/SyedMustafaAhmad/kde-bezel
+```
+
+```bash
+cd kde-bezel && ./install.sh
+```
+
+Add `--dark` or `--light` to switch right away, `--accent=sage` to start with another colour.
+</details>
+
+<details>
+<summary><b>What the installer does to your system</b></summary>
+
+- Copies files to `~/.local/share` and one command to `~/.local/bin`. Nothing outside your home directory, no root.
+- Points Plasma's light/dark pair at Bezel.
+- Adds a small systemd user unit that notices when you pick a theme, so the parts a theme cannot carry (animation speed,
+  Konsole profile, running wallpaper) follow. Turn it off with `bezel follow off`.
+- Records every setting it writes, with the previous value. Picking another theme reverts them; uninstalling also
+  restores the icons, colours, cursor and style you had before.
+</details>
+
+<details>
+<summary><b>Framework hardware notes</b></summary>
+
+- **Laptop 16:** colours look too strong until you set System Settings > Display > Color profile to "Built-in".
+- **Laptop 12:** in tablet mode Plasma enlarges its controls by itself; Bezel keeps the standard panel height for touch.
+- **Login screen:** in System Settings > Login Screen press "Apply Plasma Settings" to carry the colours over.
+</details>
+
+## Status
+
+Version 0.9, a first public version. The full install, switch and uninstall cycle is tested automatically on
+Plasma 6.6.7 and 6.8.4. It has been checked in rendered sessions, not yet on every Framework model:
+[reports are welcome](https://github.com/SyedMustafaAhmad/kde-bezel/issues), ideally with the output of `bezel doctor`.
+
+## Rebuild or adapt it
+
+Every colour and size comes from [`src/tokens.json`](src/tokens.json). See [CLAUDE.md](CLAUDE.md) for how the theme is
+put together and how to bring it to a new Plasma version, [CONTRIBUTING.md](CONTRIBUTING.md) to change it, and
+[`research/`](research/) for why it is the way it is.
+
+---
+
+Bezel is an unofficial community project. It is not affiliated with or endorsed by Framework Computer Inc. or KDE.
+"Framework" is a trademark of its owner. Code and theme files: GPL-3.0-or-later. Wallpaper and mark: CC-BY-SA-4.0.

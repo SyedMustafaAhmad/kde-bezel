@@ -1,0 +1,14 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install shapely==2.2.0 resvg-py pillow
+      - run: python3 tests/lint.py
+      - run: shellcheck -s sh -S error bin/bezel install.sh

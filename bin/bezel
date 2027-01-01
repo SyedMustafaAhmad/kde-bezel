@@ -316,6 +316,7 @@ extras_on() { # [full]
         set_key extra polite 'Bezel Dark' konsolerc DarkThemeProfile LightDarkTheme
         set_key extra polite true konsolerc SyncProfileWithSystemTheme LightDarkTheme
     fi
+    set_key extra polite "file://$DATA/wallpapers/Bezel/" kscreenlockerrc Image Greeter,Wallpaper,org.kde.image,General || kept "your lock screen picture"
     shell_part enter "${1:-}"
     own kdeglobals AccentColor General >/dev/null && kept "your accent colour"
     reload

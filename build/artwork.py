@@ -92,7 +92,8 @@ class Scene:
         self.fill(self.project(poly, z + t), top, opacity)
 
 
-def wallpaper(size, variant, accent):
+def wallpaper(size, variant, accent, bare=False):
+    """bare: only the laptop, on a transparent ground, cropped (used on the website)."""
     W, H = (int(v) for v in size.split("x"))
     zoom, spread = SIZES[size]
     p = palette(variant, accent)
@@ -106,6 +107,8 @@ def wallpaper(size, variant, accent):
     s = Scene(W, H, k, W / 2, H / 2 + k * (top - 52) / 2)
     s.out.append(f'<rect width="{W}" height="{H}" fill="{bg}"/>')
 
+    if bare:
+        s.out.clear()
     # Ground: a field of empty module slots, fading out in three flat steps.
     step, half = 62, 27
     span = int((W / k / .866 + H / k / .5) / step / 2) + 2
@@ -125,7 +128,7 @@ def wallpaper(size, variant, accent):
             inner = rrect(cx - half + 2.2, cy - half + 2.2, 2 * half - 4.4, 2 * half - 4.4, 6, 4)
             rows[0 if d < .38 else 1 if d < .72 else 2].append(path(s.project(Polygon(outer.exterior.coords, [inner.exterior.coords]), -58)))
     for lvl, paths in rows.items():
-        if paths:
+        if paths and not bare:
             s.out.append(f'<path fill="{tones[lvl]}" fill-rule="evenodd" d="{"".join(paths)}"/>')
     # Soft contact shadow in three flat steps.
     for grow, op in ((34, .10), (20, .12), (8, .16)):
@@ -201,7 +204,9 @@ def wallpaper(size, variant, accent):
     hi = Polygon(rrect(0, 0, 300, 200, 14, 10).exterior.coords, [rrect(1.5, 1.5, 297, 197, 12.6, 10).exterior.coords])
     s.fill(s.project(hi, zs[4] + 6), "#ffffff", .30)
 
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">\n' + "\n".join(s.out) + "\n</svg>\n")
+    view = f"{n(W/2 - 258*k)} {n(H*.085)} {n(516*k)} {n(H*.86)}" if bare else f"0 0 {W} {H}"
+    dim = "" if bare else f' width="{W}" height="{H}"'
+    return f'<svg xmlns="http://www.w3.org/2000/svg"{dim} viewBox="{view}">\n' + "\n".join(s.out) + "\n</svg>\n"
 
 
 def mark(frame="#f2f2f4", accent="#ff7447", size=64, classes=False, ground=None):

@@ -39,11 +39,11 @@ ForegroundVisited=99,71,173
 [Colors:Complementary]
 BackgroundAlternate=49,49,54
 BackgroundNormal=41,41,45
-DecorationFocus=242,87,95
-DecorationHover=242,87,95
-ForegroundActive=242,87,95
+DecorationFocus=255,105,110
+DecorationHover=255,105,110
+ForegroundActive=255,105,110
 ForegroundInactive=168,168,177
-ForegroundLink=242,87,95
+ForegroundLink=255,105,110
 ForegroundNegative=255,112,136
 ForegroundNeutral=236,192,72
 ForegroundNormal=242,242,244

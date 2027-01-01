@@ -16,13 +16,15 @@ desktop) shot desktop ;;
 swap) ~/.local/bin/bezel accent ${SWAP:-sage}; sleep 5; shot swap ;;
 breeze) plasma-apply-lookandfeel -a org.kde.breezedark.desktop >/dev/null 2>&1; ~/.local/bin/bezel sync; sleep 5; shot breeze ;;
 windows)
-    app dolphin dolphin --new-window ~/Projects; app kate kate ~/Projects/panel.js
-    app konsole konsole -e bash -c "source ~/.bashrc; printf '\n'; for c in 1 2 3 4 5 6; do printf '  \e[4%sm      \e[0m' \$c; done; printf '\n'; printf '\n  \e[1mbezel status\e[0m\n\n'; ~/.local/bin/bezel status | head -7 | sed 's/^/  /'; sleep 99"
-    sleep 13
-    win_place kate $((W*40/100)) $((H*5/100)) $((W*57/100)) $((H*66/100))
-    win_place dolphin $((W*3/100)) $((H*10/100)) $((W*46/100)) $((H*44/100))
-    win_place konsole $((W*12/100)) $((H*48/100)) $((W*42/100)) $((H*41/100))
-    win_activate konsole; sleep 1; win_activate dolphin; sleep 2; shot windows ;;
+    app dolphin dolphin --new-window ~/Projects
+    app konsole konsole -e bash -c "source ~/.bashrc; printf '\n'; for c in 1 2 3 4 5 6; do printf '  \e[4%sm      \e[0m' \$c; done; printf '\n\n'; ~/.local/bin/bezel status | head -7 | sed 's/^/  /'; sleep 99"
+    sleep 11
+    win_place dolphin $((W*4/100)) $((H*7/100)) $((W*46/100)) $((H*47/100))
+    win_place konsole $((W*55/100)) $((H*47/100)) $((W*41/100)) $((H*38/100))
+    win_activate konsole; sleep 1; win_activate dolphin; fi_ move $((W*70/100)) $((H*20/100)); sleep 3; shot windows
+    win_close dolphin; win_close konsole; sleep 1 ;;
+editor)
+    app kate kate ~/Projects/panel.js; sleep 9; win_place kate $((W*12/100)) $((H*7/100)) $((W*76/100)) $((H*76/100)); fi_ move $((W*95/100)) $((H*50/100)); sleep 2; shot editor; win_close kate; sleep 1 ;;
 launcher) busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell activateLauncherMenu >/dev/null; sleep 3; shot launcher; fi_ key esc; sleep 1 ;;
 popups)
     fi_ move $((W-75)) $((H-28)) click sleep 300 move $((W-500)) 300; sleep 3

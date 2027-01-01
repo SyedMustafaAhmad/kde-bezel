@@ -9,7 +9,7 @@ check() { if [ "$2" = "$3" ]; then ok "$1"; else bad "$1: expected '$2', got '$3
 k() { kreadconfig6 --file "$1" --group "$2" --key "$3"; }
 js() { busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$1" | sed 's/^s "//;s/\\n//g;s/"$//'; }
 dump() { # every setting that matters, in a stable order (not the colour-derived keys Plasma itself writes with any theme)
-    for f in kdeglobals kwinrc plasmarc kcminputrc ksplashrc breezerc konsolerc; do [ -f "$C/$f" ] && awk -v f="$f" '/^\[/{g=$0;next} /=/{print f g $0}' "$C/$f"; done | grep -v -E 'ColorSchemeHash|\[KDE\](contrast|frameContrast)=|\[\$Version\]|KFileDialog|\[Tiling\]|LookAndFeelPackage=org.kde.breeze.desktop$|^(kdeglobals\[(Colors|ColorEffects|WM))' | sort
+    for f in kdeglobals kwinrc plasmarc kcminputrc ksplashrc breezerc konsolerc kscreenlockerrc; do [ -f "$C/$f" ] && awk -v f="$f" '/^\[/{g=$0;next} /=/{print f g $0}' "$C/$f"; done | grep -v -E 'ColorSchemeHash|\[KDE\](contrast|frameContrast)=|\[\$Version\]|KFileDialog|\[Tiling\]|LookAndFeelPackage=org.kde.breeze.desktop$|^(kdeglobals\[(Colors|ColorEffects|WM))' | sort
     js 'desktops().forEach(function(d){d.currentConfigGroup=["Wallpaper",d.wallpaperPlugin,"General"];print("desktop "+d.wallpaperPlugin+" "+d.readConfig("Image","")+";")}); panels().forEach(function(p){print("panel "+p.location+" "+p.height+" "+p.widgets().map(function(w){return w.type}).join(",")+";")})' | tr ';' '\n'
 }
 unset XDG_CURRENT_DESKTOP; sleep 3
