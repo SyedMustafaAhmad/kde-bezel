@@ -1,0 +1,18 @@
+diff -ruN /lab/e2/kpackagetool/02-applied/config/kdedefaults/kwinrc /lab/e2/kpackagetool/03-applied-reset/config/kdedefaults/kwinrc
+--- /lab/e2/kpackagetool/02-applied/config/kdedefaults/kwinrc
++++ /lab/e2/kpackagetool/03-applied-reset/config/kdedefaults/kwinrc
+@@ -1,8 +1,14 @@
+ [TabBox]
+ LayoutName=thumbnail_grid
+ 
++[Windows]
++BorderlessMaximizedWindows=true
++Placement=Smart
++
+ [org.kde.kdecoration2]
+ BorderSize=NoSides
++ButtonsOnLeft=XIA
++ButtonsOnRight=HM
+ NoPlugin=false
+ library=org.kde.breeze
+ theme=Breeze

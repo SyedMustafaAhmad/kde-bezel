@@ -1,0 +1,249 @@
+===== kpackagetool6 --help =====
+Usage: kpackagetool6 [options]
+KPackage Manager
+
+Options:
+  -v, --version                       Displays version information.
+  -h, --help                          Displays help on commandline options.
+  --help-all                          Displays help, including generic Qt
+                                      options.
+  --hash <path>                       Generate a SHA1 hash for the package at
+                                      <path>
+  -g, --global                        For install or remove, operates on
+                                      packages installed for all users.
+  -t, --type <type>                   The type of package, corresponding to the
+                                      service type of the package plugin, e.g.
+                                      KPackage/Generic, Plasma/Theme,
+                                      Plasma/Wallpaper, Plasma/Applet, etc.
+  -i, --install <path>                Install the package at <path>
+  -s, --show <name>                   Show information of package <name>
+  -u, --upgrade <path>                Upgrade the package at <path>
+  -l, --list                          List installed packages
+  --list-types                        List all known package types that can be
+                                      installed
+  -r, --remove <name>                 Remove the package named <name>
+  -p, --packageroot <path>            Absolute path to the package root. If not
+                                      supplied, then the standard data
+                                      directories for this KDE session will be
+                                      searched instead.
+  --appstream-metainfo <path>         Outputs the metadata for the package
+                                      <path>
+  --appstream-metainfo-output <path>  Outputs the metadata for the package into
+                                      <path>
+
+===== plasma-apply-lookandfeel --help =====
+Usage: plasma-apply-lookandfeel [options]
+Command line tool to apply global theme packages for changing the look and feel.
+
+Options:
+  -l, --list                 List available global theme packages
+  -a, --apply <packagename>  Apply a global theme package. This can be the name
+                             of a package, or a full path to an installed
+                             package, at which point this tool will ensure it is
+                             a global theme package and then attempt to apply it
+  -k, --keep-auto            Prevent --apply from disabling the automatic mode
+  --resetLayout              Reset the Plasma Desktop layout
+  -h, --help                 Displays help on commandline options.
+  --help-all                 Displays help, including generic Qt options.
+  -v, --version              Displays version information.
+  --author                   Show author information.
+  --license                  Show license information.
+  --desktopfile <file name>  The base file name of the desktop entry for this
+                             application.
+
+===== plasma-apply-colorscheme --help =====
+Usage: plasma-apply-colorscheme [options] colorscheme
+This tool allows you to set the color scheme for the current Plasma session, without accidentally setting it to one that is either not available, or which is already set.
+
+Options:
+  -h, --help                        Displays help on commandline options.
+  --help-all                        Displays help, including generic Qt
+                                    options.
+  --list-schemes, -l                Show all the color schemes available on the
+                                    system (and which is the current theme)
+  --accent-color, -a <accentColor>  The name of the accent color you want to
+                                    set. SVG color names
+                                    (https://www.w3.org/TR/SVG11/types.html#Colo
+                                    rKeywords) and hex color codes are
+                                    supported. Quote the hex code if there is
+                                    possibility of shell expansion
+
+Arguments:
+  colorscheme                       The name of the color scheme you wish to
+                                    set for your current Plasma session (passing
+                                    a full path will only use the last part of
+                                    the path)
+
+===== plasma-apply-desktoptheme --help =====
+Usage: plasma-apply-desktoptheme [options] themename
+This tool allows you to set the theme of the current Plasma session, without accidentally setting it to one that is either not available, or which is already set.
+
+Options:
+  -h, --help     Displays help on commandline options.
+  --help-all     Displays help, including generic Qt options.
+  --list-themes  Show all the themes available on the system (and which is the
+                 current theme)
+
+Arguments:
+  themename      The name of the theme you wish to set for your current Plasma
+                 session (passing a full path will only use the last part of the
+                 path)
+
+===== plasma-apply-cursortheme --help =====
+Usage: plasma-apply-cursortheme [options] cursortheme
+This tool allows you to set the mouse pointer theme for the current Plasma session, without accidentally setting it to one that is either not available, or which is already set.
+
+Options:
+  -h, --help     Displays help on commandline options.
+  --help-all     Displays help, including generic Qt options.
+  --list-themes  Show all the themes available on the system (and which is the
+                 current theme)
+  --size <size>  Use a specific size, rather than the theme default size
+
+Arguments:
+  cursortheme    The name of the pointer theme you wish to set for your current
+                 Plasma session (passing a full path will only use the last part
+                 of the path)
+
+===== plasma-apply-wallpaperimage --help =====
+Usage: plasma-apply-wallpaperimage [options] imagefile
+This tool allows you to set an image as the wallpaper for the Plasma session.
+
+Options:
+  -h, --help                   Displays help on commandline options.
+  --help-all                   Displays help, including generic Qt options.
+  -f, --fill-mode <fill-mode>  Specify the fill mode (e.g., stretch,
+                               preserveAspectCrop, etc.)
+
+Arguments:
+  imagefile                    An image file or an installed wallpaper kpackage
+                               that you wish to set as the wallpaper for your
+                               Plasma session
+
+===== kwriteconfig6 --help =====
+Usage: kwriteconfig6 [options] value
+
+Options:
+  -h, --help       Displays help on commandline options.
+  --help-all       Displays help, including generic Qt options.
+  --file <file>    Use <file> instead of global config
+  --group <group>  Group to look in. Use "<default>" for the root group, or use
+                   repeatedly for nested groups.
+  --key <key>      Key to look for
+  --type <type>    Type of variable. Use "bool" for a boolean, otherwise it is
+                   treated as a string
+  --delete         Delete the designated key if enabled
+  --notify         Notify applications of the change
+
+Arguments:
+  value            The value to write. Mandatory, on a shell use '' for empty
+
+===== kreadconfig6 --help =====
+Usage: kreadconfig6 [options]
+
+Options:
+  -h, --help         Displays help on commandline options.
+  --help-all         Displays help, including generic Qt options.
+  --file <file>      Use <file> instead of global config
+  --group <group>    Group to look in. Use "<default>" for the root group, or
+                     use repeatedly for nested groups.
+  --key <key>        Key to look for
+  --default <value>  Default value
+  --type <type>      Type of variable
+  --dump             Dump all entries
+  --dump-defaults    Dump default values of all entries
+  --include-globals  Include globals; by default, the global config files are
+                     not read if a file is specified
+
+===== kscreen-doctor --help =====
+Usage: kscreen-doctor [options] [output.<name>.<setting> output.<name>.setting [...]]
+kscreen-doctor allows to change the screen setup from the command-line.
+
+Setting the output configuration is done in an atomic fashion, all settings
+are applied in a single command.
+kscreen-doctor can be used to enable and disable outputs, to position screens,
+change resolution (mode setting), etc.. You should put all your options into 
+a single invocation of kscreen-doctor, so they can all be applied at once.
+
+Usage examples:
+
+   Show output information:
+   $ kscreen-doctor -o
+   Output: 1 eDP-1 enabled connected Panel Modes: Modes: 1:800x600@60 [...] Geometry: 0,0 1280x800
+   Output: 70 HDMI-2 enabled connected  HDMI Modes: 1:800x600@60 [...] Geometry: 1280,0 1920x1080
+
+   Disable the hdmi output, enable the laptop panel and set it to a specific mode
+   $ kscreen-doctor output.HDMI-2.disable output.eDP-1.mode.1 output.eDP-1.enable
+
+   Position the hdmi monitor on the right of the laptop panel
+   $ kscreen-doctor output.HDMI-2.position.1280,0 output.eDP-1.position.0,0
+
+   Set resolution mode
+   $ kscreen-doctor output.HDMI-2.mode.1920x1080@60 
+
+   Set scale (note: fractional scaling is only supported on wayland)
+   $ kscreen-doctor output.HDMI-2.scale.2 
+
+   Set rotation (possible values: none, left, right, inverted, flipped, flipped90, flipped180, flipped270)
+   $ kscreen-doctor output.HDMI-2.rotation.left 
+
+   Set HDR mode (possible values: enable, disable)
+   $ kscreen-doctor output.HDMI-2.hdr.enable
+
+   Set SDR brightness (possible values: 100-1000)
+   $ kscreen-doctor output.HDMI-2.sdr-brightness.300
+
+   Toggle HDR and wide color gamut for the current active display
+   $ kscreen-doctor output.activeOutput.hdrAndWcg.toggle
+
+   Set brightness on non HDR screens (possible values: 0-100)
+   $ kscreen-doctor output.HDMI-2.brightness.10
+
+   Set wide color gamut mode (possible values: enable, disable)
+   $ kscreen-doctor output.HDMI-2.wcg.enable
+
+   Set ICC profile path for SDR mode
+   $ kscreen-doctor output.HDMI-2.iccprofile."/path/to/profile.icc"
+
+   Set color profile source for SDR mode (possible values: sRGB, ICC, EDID)
+   $ kscreen-doctor output.HDMI-2.colorProfileSource.ICC
+
+   Set ICC profile path for HDR mode
+   $ kscreen-doctor output.HDMI-2.hdrIccProfile."/path/to/profile.icc"
+
+   Set color profile source for HDR mode (possible values: ICC, EDID)
+   $ kscreen-doctor output.HDMI-2.hdrColorProfileSource.ICC
+
+   Show dpms information:
+   $ kscreen-doctor --dpms show
+
+   Set dpms mode: (possible values: on, off)
+   $ kscreen-doctor --dpms on
+   Add a custom mode: (arguments: width,height,refresh rate in mHz,blanking 'reduced' or 'full')
+   $ kscreen-doctor output.1.addCustomMode.1920.1080.75000.full
+   Remove a custom mode: (arguments: index in the custom mode list)
+   $ kscreen-doctor output.1.removeCustomMode.0
+
+   Set an output to mirror another output (possible values: another output's name, or none)
+   $ kscreen-doctor output.HDMI-2.mirror.eDP-1
+   $ kscreen-doctor output.HDMI-2.mirror.none
+
+Options:
+  -h, --help        Displays help on commandline options.
+  --help-all        Displays help, including generic Qt options.
+  -j, --json        Show configuration in JSON format
+  -o, --outputs     Show outputs
+  -d, --dpms <off>  Display power management (wayland only)
+
+Arguments:
+  config            Specific output settings are separated by spaces, each
+                    setting is in the form of
+                    output.<name>.<setting>[.<value>]
+                    For example:
+                    $ kscreen-doctor output.HDMI-2.enable \ 
+                                   output.eDP-1.mode.4 \ 
+                                   output.eDP-1.position.1280,0
+                    Multiple settings are passed in order to have kscreen-doctor
+                    apply these settings in one go.
+
+

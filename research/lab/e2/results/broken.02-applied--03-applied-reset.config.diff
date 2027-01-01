@@ -1,0 +1,18 @@
+diff -ruN /lab/e2/broken/02-applied/config/kdedefaults/kwinrc /lab/e2/broken/03-applied-reset/config/kdedefaults/kwinrc
+--- /lab/e2/broken/02-applied/config/kdedefaults/kwinrc
++++ /lab/e2/broken/03-applied-reset/config/kdedefaults/kwinrc
+@@ -1,8 +1,14 @@
+ [TabBox]
+ LayoutName=no_such_switcher
+ 
++[Windows]
++BorderlessMaximizedWindows=true
++Placement=Smart
++
+ [org.kde.kdecoration2]
+ BorderSize=NoSides
++ButtonsOnLeft=XIA
++ButtonsOnRight=HM
+ NoPlugin=false
+ library=org.kde.nosuchdeco
+ theme=NoSuchDeco

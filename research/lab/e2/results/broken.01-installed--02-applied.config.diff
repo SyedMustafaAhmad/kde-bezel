@@ -1,0 +1,59 @@
+diff -ruN /lab/e2/broken/01-installed/config/kdedefaults/kcminputrc /lab/e2/broken/02-applied/config/kdedefaults/kcminputrc
+--- /lab/e2/broken/01-installed/config/kdedefaults/kcminputrc	1970-01-01 00:00:00.000000000 +0000
++++ /lab/e2/broken/02-applied/config/kdedefaults/kcminputrc
+@@ -0,0 +1,2 @@
++[Mouse]
++cursorTheme=no-such-cursors
+diff -ruN /lab/e2/broken/01-installed/config/kdedefaults/kdeglobals /lab/e2/broken/02-applied/config/kdedefaults/kdeglobals
+--- /lab/e2/broken/01-installed/config/kdedefaults/kdeglobals	1970-01-01 00:00:00.000000000 +0000
++++ /lab/e2/broken/02-applied/config/kdedefaults/kdeglobals
+@@ -0,0 +1,12 @@
++[General]
++fixed=Hack,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
++font=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
++menuFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
++smallestReadableFont=Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
++toolBarFont=Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
++
++[Icons]
++Theme=no-such-icons
++
++[WM]
++activeFont=Noto Sans,11,-1,5,700,0,0,0,0,0,0,0,0,0,0,1
+diff -ruN /lab/e2/broken/01-installed/config/kdedefaults/ksplashrc /lab/e2/broken/02-applied/config/kdedefaults/ksplashrc
+--- /lab/e2/broken/01-installed/config/kdedefaults/ksplashrc	1970-01-01 00:00:00.000000000 +0000
++++ /lab/e2/broken/02-applied/config/kdedefaults/ksplashrc
+@@ -0,0 +1,3 @@
++[KSplash]
++Engine=KSplashQML
++Theme=no.such.splash
+diff -ruN /lab/e2/broken/01-installed/config/kdedefaults/kwinrc /lab/e2/broken/02-applied/config/kdedefaults/kwinrc
+--- /lab/e2/broken/01-installed/config/kdedefaults/kwinrc	1970-01-01 00:00:00.000000000 +0000
++++ /lab/e2/broken/02-applied/config/kdedefaults/kwinrc
+@@ -0,0 +1,8 @@
++[TabBox]
++LayoutName=no_such_switcher
++
++[org.kde.kdecoration2]
++BorderSize=NoSides
++NoPlugin=false
++library=org.kde.nosuchdeco
++theme=NoSuchDeco
+diff -ruN /lab/e2/broken/01-installed/config/kdedefaults/package /lab/e2/broken/02-applied/config/kdedefaults/package
+--- /lab/e2/broken/01-installed/config/kdedefaults/package	1970-01-01 00:00:00.000000000 +0000
++++ /lab/e2/broken/02-applied/config/kdedefaults/package
+@@ -0,0 +1 @@
++org.example.bezeltest.broken
+\ No newline at end of file
+diff -ruN /lab/e2/broken/01-installed/config/kdedefaults/plasmarc /lab/e2/broken/02-applied/config/kdedefaults/plasmarc
+--- /lab/e2/broken/01-installed/config/kdedefaults/plasmarc	1970-01-01 00:00:00.000000000 +0000
++++ /lab/e2/broken/02-applied/config/kdedefaults/plasmarc
+@@ -0,0 +1,2 @@
++[Theme]
++name=no-such-plasma-style
+diff -ruN /lab/e2/broken/01-installed/config/kdeglobals /lab/e2/broken/02-applied/config/kdeglobals
+--- /lab/e2/broken/01-installed/config/kdeglobals	1970-01-01 00:00:00.000000000 +0000
++++ /lab/e2/broken/02-applied/config/kdeglobals
+@@ -0,0 +1,2 @@
++[KDE]
++LookAndFeelPackage=org.example.bezeltest.broken

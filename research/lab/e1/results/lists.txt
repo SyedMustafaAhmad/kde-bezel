@@ -1,0 +1,108 @@
+===== kpackagetool6 --list-types =====
+Package types that are installable with this tool:
+Built in:
+KPackage Structure Name  Path                  
+-----------------------  --------------------  
+KPackage/Generic         kpackage/packages/
+KPackage/GenericQML      kpackage/genericqml/
+
+Provided by plugins:
+KPackage Structure Name    Path                        
+-------------------------  --------------------------  
+KSysguard/SensorFace       ksysguard/sensorfaces/
+KWin/Aurorae               aurorae/themes/
+KWin/Decoration            kwin/decorations/
+KWin/Effect                kwin/effects/
+    KWin/Script                kwin/scripts/
+KWin/WindowSwitcher        kwin/tabbox/
+   Plasma/Applet              plasma/plasmoids/
+Plasma/ContainmentActions  plasma/containmentactions/
+Plasma/Generic             plasma/packages/
+Plasma/LayoutTemplate      plasma/layout-templates/
+Plasma/LookAndFeel         plasma/look-and-feel/
+Plasma/Shell               plasma/shells/
+  Plasma/Theme               plasma/desktoptheme/
+Plasma/Wallpaper           plasma/wallpapers/
+Wallpaper/Images           
+===== plasma-apply-lookandfeel --list =====
+org.kde.breezetwilight.desktop
+org.kde.breeze.desktop
+org.kde.breezedark.desktop
+===== plasma-apply-colorscheme --list-schemes =====
+You have the following color schemes on your system:
+ * BreezeClassic
+ * BreezeDark
+ * BreezeLight (current color scheme)
+===== plasma-apply-desktoptheme --list-themes =====
+You have the following Plasma themes on your system:
+ * default (current theme for this Plasma session)
+ * breeze-dark
+ * breeze-light
+===== plasma-apply-cursortheme --list-themes =====
+You have the following mouse pointer themes on your system:
+ * Breeze Dark [breeze_cursors]
+ * Breeze Light [Breeze_Light]
+===== ls /usr/bin/plasma-apply-* and friends =====
+/usr/bin/lookandfeelexplorer
+/usr/bin/lookandfeeltool
+/usr/bin/plasma-apply-colorscheme
+/usr/bin/plasma-apply-cursortheme
+/usr/bin/plasma-apply-desktoptheme
+/usr/bin/plasma-apply-lookandfeel
+/usr/bin/plasma-apply-lookandfeel
+/usr/bin/plasma-apply-wallpaperimage
+/usr/lib/kf6/baloo_file
+/usr/lib/kf6/baloo_file_extractor
+/usr/lib/kf6/baloo_idle_monitor
+/usr/lib/kf6/kcmdesktopfilegenerator
+/usr/lib/kf6/kconf_update
+/usr/lib/kf6/kconfig_compiler_kf6
+/usr/lib/kf6/kdeeject
+/usr/lib/kf6/kdesu
+/usr/lib/kf6/kdesu_stub
+/usr/lib/kf6/kdesud
+/usr/lib/kf6/kiod6
+/usr/lib/kf6/kioexec
+/usr/lib/kf6/kioworker
+/usr/lib/kf6/purposeprocess
+/usr/lib/kf6/smbnotifier
+/usr/lib/kwin-applywindowdecoration
+/usr/lib/plasma-changeicons
+
+/usr/lib/kf6/kauth:
+backlighthelper
+chargethresholdhelper
+discretegpuhelper
+fontinst
+fontinst_helper
+fontinst_x11
+kauth-policy-gen
+kauth_ktexteditor_helper
+kcmplasmalogin_authhelper
+kcmsddm_authhelper
+ksysguardprocesslist_helper
+plymouthhelper
+wakeupsourcehelper
+
+/usr/lib/kf6/kpackagehandlers:
+appstreamhandler
+knshandler
+===== kpackagetool6 -t Plasma/LookAndFeel --list -g =====
+Listing KPackageType: Plasma/LookAndFeel in /usr/share/plasma/look-and-feel/
+org.kde.breeze.desktop
+org.kde.breezedark.desktop
+org.kde.breezetwilight.desktop
+===== kpackagetool6 -t Plasma/Theme --list -g =====
+Listing KPackageType: Plasma/Theme in /usr/share/plasma/desktoptheme/
+===== kpackagetool6 -t Plasma/Wallpaper --list -g =====
+Listing KPackageType: Plasma/Wallpaper in /usr/share/plasma/wallpapers/
+org.kde.color
+org.kde.image
+org.kde.slideshow
+===== kpackagetool6 -t Plasma/LayoutTemplate --list -g =====
+Listing KPackageType: Plasma/LayoutTemplate in /usr/share/plasma/layout-templates/
+org.kde.plasma.desktop.appmenubar
+org.kde.plasma.desktop.defaultPanel
+org.kde.plasma.desktop.emptyPanel
+===== kpackagetool6 -t Wallpaper/Images --list -g =====
+Listing KPackageType: Wallpaper/Images in /usr/share/
