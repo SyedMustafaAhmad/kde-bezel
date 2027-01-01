@@ -2,13 +2,25 @@
 
 Verified against: Plasma 6.8 (source branch Plasma/6.8; third-party repositories at their default branch as downloaded 2027-01-01) · Researched: 2027-01-01
 
-> Status: DRAFT IN PROGRESS (sections A and B written first; C, D, E and the synthesis follow below as they are completed).
-
 Conventions: paths such as `plasma-workspace/...` are relative to the local KDE source tree (SRC). Paths written `REPO:path` are inside the named third-party repository as downloaded on 2027-01-01 (unpacked, never executed). Tags: [source] read in current code; [docs] official documentation; [tested] executed; [community] forum/blog/third party; [unverified] memory or one weak source.
 
 ## Key takeaways for Bezel
 
-(written last; see the end of the synthesis if this block is still empty)
+- A Plasma "full package" is never one artefact. Every studied theme is a set of separately installed components (colour scheme, Plasma Style, decoration, icons, cursors, wallpaper, splash, login theme) tied together by a Global Theme whose `defaults` file only names them. In 6.8 the Global Theme settings code applies a fixed list of about twenty keys (`plasma-workspace/libklookandfeel/klookandfeelmanager.cpp:418-546` [source], table in A.0), and plasmashell additionally reads `[Wallpaper]` and `[Desktop]`; other groups that themes put in `defaults` (KWin effects, Kvantum, GTK) are not read.
+- Configuration beyond looks (animation speed, KWin effects, screen edges, key repeat, Breeze decoration options) is delivered by three other channels, all seen in production: (1) `ConfigFile(...).writeEntry(...)` inside the Global Theme's layout script (Klassy A.6, Garuda B.5); (2) cascading system defaults in `/etc/xdg` or an extra `XDG_CONFIG_DIRS` directory (Valve, CachyOS, Kubuntu, Nobara; CachyOS ships `AnimationDurationFactor=0.25` this way); (3) a companion apply script (Nobara B.8). A user-installable theme can use (1) and (3); (2) needs a system install.
+- "Pick Bezel Dark and everything applies" is only partly true in current Plasma: the panel layout is applied from the full Global Theme page, not from the light/dark switch (Klassy's README says so explicitly; `plasma-workspace/startkde/startplasma.cpp:395-396` applies `AppearanceSettings` only). An installer or apply command must close that gap.
+- The theme must set `kdeglobals [KDE] DefaultLightLookAndFeel` and `DefaultDarkLookAndFeel` to its own light and dark Global Themes, otherwise Plasma's light/dark switching is expected to fall back to Breeze (to be confirmed in the lab). Garuda shipped exactly this fix on 2026-12-29; the built-in defaults of the two keys are Breeze and Breeze Dark (`plasma-workspace/kcms/lookandfeel/lookandfeelsettings.kcfg:12-19` [source]).
+- Every hardware vendor or distribution studied that wants low maintenance (Valve/SteamOS, TUXEDO, Kubuntu, CachyOS) keeps Breeze for the application style, window decoration and cursors and brands with data only: colour schemes, a Plasma Style made of `metadata.json` + `colors` (no SVG artwork), an overlay icon theme, wallpaper, layout template, and a light/dark(/twilight) set of Global Themes. This is the recommended architecture for Bezel.
+- The popular community "rices" (Sweet, WhiteSur, Layan, Nordic, Orchis, Utterly: the top of the store's Plasma 6 Global Theme category, A.7) are Aurorae + Kvantum designs. Their recurring problems are structural: SVG decorations and SVG styles pixelate at fractional scale (WhiteSur ships five copies of each decoration for 1x to 2x; new reports after the Aurorae rewrite in Plasma 6.6), Kvantum must be installed and selected by hand, SDDM themes need root and a per-version QML tree, and layouts referencing third-party applets break. Framework panels run at fractional scales, so these are the wrong foundations for Bezel.
+- Compiled styles (Klassy, Darkly) look best and cost most: Klassy keeps a branch per Plasma release ("requires Plasma 6.3", `plasma6.5`), Darkly's KWin effect "will make it crash" below 6.7, both need root and per-distribution binaries, and neither works on immutable systems without a system layer.
+- The best installer found is not a KDE one. Nobara's 45-line companion script detects whether its theme is active by reading `~/.config/kdedefaults/`, applies each extra once behind a marker, respects later user changes, and a cleanup unit reverts the extras when another Global Theme is chosen. catppuccin contributes the packaging idioms (`kpackagetool6 -i || -u`, pre-rendered variants from templates checked by CI, non-interactive and offline flags); HyDE contributes the manifest-with-policy and timestamped backups; gnome-prism contributes "refuse root", a tested script and `gsettings reset` on uninstall.
+- No studied community Plasma theme restores previous settings on uninstall; several have no uninstall at all. A manifest-driven uninstall that switches back to the previous Global Theme is an easy way to be best in class.
+- Anti-patterns to avoid, each observed: overwriting `~/.Xresources` with a fixed 96 DPI (Colloid), full config files in `/etc/skel` (Garuda), keys in `defaults` that Plasma never reads (Garuda, catppuccin's comment), the same key set from two places with different values (Garuda), forked lock/logout/SDDM QML (Sweet, TUXEDO, vinceliuice), install-time downloads as the only path (catppuccin before 0.3.0), Plasma 5 `metadata.desktop` left in place (Sweet repo; TUXEDO until February 2025), unguarded `rm -rf` on computed paths (the March 2024 store incident that deleted a user's data).
+- Plasma shell update scripts (`plasma/shells/org.kde.plasma.desktop/contents/updates/*.js`), used by Bazzite, Kubuntu and Nobara to migrate existing users' panels, are skipped when installed under the user's own data directory (`plasma-workspace/shell/scripting/scriptengine.cpp:292` [source]). A user-scope Bezel must run its own migrations from its installer/updater.
+- Framework-specific prior art is thin and leaves the field open: the look in the Framework Laptop 13 Pro marketing images is gnome-prism, a GNOME-only, MIT-licensed personal project by a Framework employee (black `#000000`, lavender `#BDA7F0`, orange `#FF7447`, DM Mono); users on the Framework forum assumed it was KDE and opened a thread titled "13 Pro KDE Plasma theme?". The only Framework item for Plasma is a splash screen with a fixed 800x600 GIF and no licence file. No Framework-oriented Plasma Global Theme exists.
+- Hardware-aware defaults have a precedent: SteamOS selects its Steam Deck Global Theme variant by reading `/sys/class/dmi/id/board_name`. Bezel's installer can do the same for Framework models without root.
+- Maintenance forecast from observed breakage between Plasma 6.0 and 6.8 (S.5): colour schemes, wallpapers, Konsole schemes and colours-only Plasma Styles had no breaking change; Global Theme metadata had one (6.0) plus the light/dark keys; Aurorae themes were hit at 6.0, 6.3 and 6.6; Kvantum needed engine workarounds for KWin 6.5 and Qt 6.11/6.12; SDDM themes needed new trees at 6.0 and 6.2 and now face a second login manager; compiled styles need work at every release.
+- The KDE Store is useful for discovery of data-only parts but cannot be the primary channel for a complete experience: it has no post-install hook, its dependency mechanism (`X-KPackage-Dependencies` with `kns://` URLs, still read at `kpackage/src/kpackage/private/packagejobthread.cpp:305`) cannot express every component, and users have been warned since 2024 that store themes can run arbitrary code.
 
 ## A. Community full-package themes
 
@@ -35,7 +47,7 @@ What the Global Theme can point to is a fixed list in Plasma 6.8. `plasma-worksp
 | `[kcminputrc][Mouse]` | `cursorTheme` | cursor theme |
 | `[ksplashrc][KSplash]` | `Theme` | splash screen |
 
-Anything else a theme author writes into `defaults` (several do, see Garuda in B.5) is not in that code path. The complete treatment of `defaults`, the layout script and the apply flow is in 04-global-theme-internals.md; this file only uses the list to judge what the studied themes really achieve.
+Two more groups of `defaults` are read by plasmashell itself, outside the settings module: `[Wallpaper]` (key `Image`, the default wallpaper; `plasma-workspace/wallpapers/defaultwallpaper.cpp:21`) and `[Desktop]` (desktop containment defaults; `plasma-workspace/shell/shellcorona.cpp:152-153`) [source]. KWin's task-switcher settings module also opens the file (`kwin/src/kcms/tabbox/main.cpp:147`). Anything else a theme author writes into `defaults` (several do, see Garuda in B.5) is in none of these code paths. Note also that the splash key is read from `[ksplashrc][KSplash]` (as Breeze's own `defaults` spells it, `plasma-workspace/lookandfeel/org.kde.breeze/contents/defaults:23`); several studied themes still write a top-level `[KSplash]` group, which is not the spelling read at `klookandfeelmanager.cpp:538` (when no splash key is found the manager falls back to the package's own id, so themes that bundle their splash still get it). The complete treatment of `defaults`, the layout script and the apply flow is in 04-global-theme-internals.md; this file only uses the list to judge what the studied themes really achieve.
 
 The second channel is the layout script (`contents/layouts/org.kde.plasma.desktop-layout.js`). It is ordinary Plasma desktop scripting and therefore has access to `ConfigFile(name, group)` and `writeEntry` (`plasma-workspace/shell/scripting/scriptengine.cpp:136,173` [source]). Two studied projects use this to smuggle arbitrary configuration (KWin screen edges, keyboard repeat delay, KRunner position) into a Global Theme: Klassy (A.9) and Garuda (B.5). This is the single most important technique found in this teardown for "a theme that also carries settings".
 
@@ -101,7 +113,7 @@ Source: `EliverLara__Sweet` (nova), `EliverLara__Nordic` (master). These are GTK
 | `defaults` | `widgetStyle=kvantum`, colour scheme, icons (`candy-icons`), cursor, Plasma Style, Aurorae decoration. |
 | Light variant | None (dark only). |
 
-Sweet is the most downloaded third-party Global Theme and is used as a base by a distribution (Garuda, B.5), which shows a store-distributed theme can be depended on by others; it also shows the cost: Garuda's own defaults pin `library=org.kde.kwin.aurorae.v2` and `theme=__aurorae__svg__Sweet-Dark`, so it must track both KWin's Aurorae plugin id and Sweet's naming.
+Sweet is the most downloaded item in the store's Plasma 6 Global Theme category (A.7) and is used as a base by a distribution (Garuda, B.5), which shows a store-distributed theme can be depended on by others; it also shows the cost: Garuda's own defaults pin `library=org.kde.kwin.aurorae.v2` and `theme=__aurorae__svg__Sweet-Dark`, so it must track both KWin's Aurorae plugin id and Sweet's naming.
 
 ### A.4 HimDek/Utterly-Round-Plasma-Style and Utterly-Nord-Plasma
 
@@ -147,9 +159,47 @@ The README contains the most relevant single sentence in this teardown for the o
 
 In other words, in current Plasma the layout part of a Global Theme is only applied through the full Global Theme page (where the user can tick "Desktop and window layout"), not through the light/dark quick switch. See 04-global-theme-internals.md for the code path and 10-lab-notes.md for a test.
 
-### A.7 Other Plasma 6 store themes
+### A.7 The KDE Store's Plasma 6 Global Theme category
 
-The KDE Store's Global Theme category for Plasma 6 is dominated by the families above (Sweet, Nordic, WhiteSur, Orchis, Layan, Utterly, Catppuccin) plus Kvantum-based single-author themes. Store-specific facts are collected in E.5 and in 06-distribution-install-versioning.md. (Store listing details: see the update at the end of this section if present.)
+Queried 2027-01-01 through the store's OCS API (`https://api.kde-look.org/ocs/v1/content/data?categories=722&sortmode=down`; category 722 = "Global Themes (Plasma 6)", 399 items) [tested]:
+
+| Rank by downloads | Name | Author account | Downloads | Last changed |
+|---|---|---|---|---|
+| 1 | Sweet KDE | eliverlara | 1,524,901 | 2026-03-29 |
+| 2 | Apple MacOS [WhiteSur-Dark] | vinceliuice | 830,610 | 2025-11-05 |
+| 3 | Layan look and feel theme | vinceliuice | 764,660 | 2025-11-27 |
+| 4 | Nordic KDE | eliverlara | 597,801 | 2026-03-26 |
+| 5 | McMojave LAF | vinceliuice | 466,868 | 2024-10-20 |
+| 6 | Ant-Dark KDE | eliverlara | 444,668 | 2026-03-31 |
+| 7 | Sweet Ambar Blue LAF Plasma 6 | eliverlara | 442,423 | 2026-03-29 |
+| 8 | ChromeOS Global theme | vinceliuice | 385,246 | 2025-10-25 |
+| 9 | Apple MacOS theme [WhiteSur] | vinceliuice | 380,348 | 2025-11-05 |
+| 10 | Otto | jomada | 322,720 | 2026-03-30 |
+| 11 | We10XOS-dark Global Theme | yeyushengfan258 | 305,045 | 2026-03-25 |
+| 12 | Sweet Mars LAF Plasma 6 | eliverlara | 286,903 | 2026-03-26 |
+| 13 | Edna | jomada | 281,773 | 2026-03-28 |
+| 14 | Nothing | jomada | 225,173 | 2026-03-21 |
+| 15 | Orchis kde theme | vinceliuice | 213,571 | 2025-10-18 |
+
+Reading: four author accounts own the top fifteen; two of them (eliverlara, vinceliuice) are the families torn down above. Every one of these is an Aurorae + Kvantum (or Aurorae + Breeze) design imitating another platform or a neon/dark aesthetic. There is no widely used store theme with a restrained, hardware-vendor character, and none that is light-and-dark paired by design. Download counts are cumulative and include Plasma 5 history, so they measure reach, not current quality. The jomada themes were not torn down here.
+
+### A.8 Recurring user complaints and failure modes
+
+| Complaint | Evidence | Applies to |
+|---|---|---|
+| Global Theme does not appear in System Settings on Plasma 6 | catppuccin changelog 0.2.7 "global theme not showing up in KDE settings on plasma 6 (#111)"; TUXEDO changelog 4.0.2 "provide metadata.json instead of metadata.desktop"; Sweet's repository still has only `metadata.desktop` | Any package without valid Plasma 6 `metadata.json` |
+| Picking the theme does not apply the panel layout | Klassy README note quoted in A.6; `startplasma.cpp:395-396` returns `KLookAndFeelManager::AppearanceSettings` for the automatic light/dark choice [source] | All Global Themes with layouts |
+| Theme silently replaced by Breeze on light/dark switching | Garuda commit 2026-12-29 (B.5) | Themes that do not set the default light/dark look-and-feel keys |
+| Pixelated or blurry title-bar buttons at 125% / 150% | "After updating to Plasma 6.6 ... Window decoration buttons (especially Aurorae themes) appear pixelated"; a KDE developer replies "Aurora themes have had a major rewrite in 6.6 ... It could have regressed ... the theme might need some update to take into account the new ABI"; the reporter adds "it's not just aurorae its also application styles ... a kvantum application style"; another user reports blurry tray icons (https://discuss.kde.org/t/non-integer-scaling-application-style-window-decorations-pixelated-on-6-6-with-many-themes/44480, 2026-02, new bug 516219 [community]). Older reports of the same class: bugs.kde.org 472332 "Fractionally Scaled Aurorae Themes Become Pixelated" (closed as duplicate of 475886), 480863 (Oxygen buttons, RESOLVED FIXED 2026-04 per the Bugzilla REST API [tested]). WhiteSur's per-scale Aurorae copies (A.2) are the workaround in the wild | SVG decorations (Aurorae), SVG application styles (Kvantum), SVG tray icons |
+| Rounded corners and blur do not match ("korners") | catppuccin 0.2.7 "corners bleeding blur past the rounded edge (#122)"; willow README: "Until Aurorae gets support for a blur mask ..." with a link to bugs.kde.org 395725 | Translucent Aurorae themes |
+| Borders/border size not as designed | catppuccin "borderless windows now actually apply on install (#120)", "restore thin/no window borders (#118)"; cause: `BorderSizeAuto` is not applied from `defaults` (A.0) | Any theme wanting a non-default border size |
+| Kvantum not applied or missing | vinceliuice READMEs require a manual `kvantummanager` step; Utterly README lists manual installs; Kvantum is not a default package on mainstream KDE distributions | Kvantum-based themes |
+| Login-screen theme needs root and breaks across versions | vinceliuice `sddm/install.sh` refuses non-root and carries three version trees; the KDE Store install path for SDDM themes goes through a privileged helper in the SDDM KCM (see 03-plasma-theming-layers.md); CachyOS keeps SDDM overrides only as "transitional" beside plasma-login-manager | SDDM themes |
+| Missing applets after an update ("widget not found") | Nobara update script comment (B.8); Garuda "NOT PORTED TO PLASMA 6 YET" | Layouts with non-stock applets |
+| Cursor only changes after logout; legacy apps ignore it | catppuccin installer message: "The cursors will fully apply once you log out ... ln -s ~/.local/share/icons/ ~/.icons" | Custom cursor themes |
+| Install needs network and fails when a host is down | catppuccin README Note 2 ("store.kde.org being down") and the later `-c`/`-n` flags | Installers that download |
+| Nothing to undo an install | catppuccin (no uninstall), Orchis (no uninstall) | Most community themes |
+| Third-party themes can run code and have destroyed data | March 2024 incident, E.6 | Store-distributed Global Themes |
 
 ## B. Vendor and distribution-grade Plasma customisations
 
@@ -212,7 +262,7 @@ Source: `kubuntu-settings-lp` (Launchpad git import of the Ubuntu source package
 
 | Mechanism | File | Content |
 |---|---|---|
-| System default Global Theme | `desktop/kf5-settings/kdeglobals:8` (installed under `/usr/share/kubuntu-default-settings/kf5-settings/`, a directory Kubuntu puts on the config cascade) | `LookAndFeelPackage=org.kubuntu.desktop` |
+| System default Global Theme | `desktop/kf5-settings/kdeglobals:8` (installed under `/usr/share/kubuntu-default-settings/kf5-settings/`, which `desktop/etc/xdg/plasma-workspace/env/env.sh` appends to `XDG_CONFIG_DIRS`) | `LookAndFeelPackage=org.kubuntu.desktop` |
 | Three Global Themes | `desktop/theme/look-and-feel/org.kubuntu.desktop`, `org.kubuntulight.desktop`, `org.kubuntudark.desktop` | A base plus explicit light and dark, mirroring upstream's Breeze / Breeze Light / Breeze Dark triple. `defaults` stay on Breeze for style, icons, cursors, decoration; they change `[plasmarc][Theme] name=kubuntu-dark`, `[Wallpaper] Image=Kubuntu`, `[kwinrc][Windows] RollOverDesktops=true` |
 | Layout | `desktop/theme/layout-templates/org.kubuntu.desktop.defaultPanel` + a layout script in each Global Theme | Template reuse as in Klassy. The layout script also sets the wallpaper to `file:///usr/share/wallpapers/Kubuntu#day-night` with `DynamicMode=1` (a day/night wallpaper pair). A block that placed desktop icons is commented out with "THESE ARE DISABLED PER KDE BUG 512005" |
 | Plasma Styles | `desktop/theme/desktoptheme/kubuntu{,-light,-dark}/` | Each contains only `metadata.json`, `plasmarc` and `icons/start.svgz`; the `colors` file is a packaging symlink to Breeze Dark's (`debian/kubuntu-settings-desktop.links`). `plasmarc` sets `[Wallpaper] defaultWallpaperTheme=Kubuntu`, `[ContrastEffect]`, `[AdaptiveTransparency] enabled=true` |
@@ -238,7 +288,7 @@ Source: `garuda-dr460nized` (gitlab.com/garuda-linux). The maximal "rice as a di
 Observations:
 - The non-standard groups in `defaults` are not in the key list that `klookandfeelmanager.cpp` applies (A.0) [source]. Garuda backs every one of them with an `/etc/skel` copy, which suggests the `defaults` entries are documentation or leftovers, not the working mechanism. The Kvantum theme in particular is selected through skel/package files, not through the Global Theme.
 - The same setting appears with different values in two places: the layout script writes `RepeatDelay=250` while `etc/skel/.config/kcminputrc` has `RepeatDelay=600`. Whichever runs last wins. Two sources of truth drift.
-- The most recent commit (2026-12-29) is "fix: set the default dark/light look to Dr460nized, so it doesn't set Breeze instead". Plasma's light/dark switch reads `kdeglobals [KDE] DefaultLightLookAndFeel` / `DefaultDarkLookAndFeel` (`plasma-workspace/kcms/lookandfeel/lookandfeelsettings.kcfg:12-19`, defaults `org.kde.breeze.desktop` / `org.kde.breezedark.desktop` [source]). A theme that sets only `LookAndFeelPackage` is replaced by Breeze the first time the automatic or quick light/dark switch fires. Garuda hit this in production in December 2026. Bezel must set both keys (to `Bezel Light` and `Bezel Dark`).
+- The most recent commit (2026-12-29) is "fix: set the default dark/light look to Dr460nized, so it doesn't set Breeze instead". Plasma's light/dark switch reads `kdeglobals [KDE] DefaultLightLookAndFeel` / `DefaultDarkLookAndFeel` (`plasma-workspace/kcms/lookandfeel/lookandfeelsettings.kcfg:12-19`, defaults `org.kde.breeze.desktop` / `org.kde.breezedark.desktop` [source]). Read together with the kcfg defaults, a theme that sets only `LookAndFeelPackage` gets swapped for Breeze or Breeze Dark when the light/dark switch fires (inference from the defaults plus Garuda's commit message; confirm in the lab, see 10-lab-notes.md). Garuda fixed exactly this in December 2026. Bezel must set both keys (to `Bezel Light` and `Bezel Dark`).
 - `/etc/skel` only affects accounts created afterwards and is never updated; existing users keep old files forever. It also shadows every later change of defaults in `/etc/xdg` for those keys.
 
 ### B.6 KDE neon and KDE Linux (the "no customisation" reference)
@@ -336,7 +386,7 @@ Transferable rules:
 
 ### D.1 gnome-prism (zachfeldman/gnome-prism): the look in the Framework Laptop 13 Pro marketing images
 
-- What it is: a GNOME theme by a Framework employee, published as "an unofficial personal side project". In the Framework forum thread "13 Pro KDE Plasma theme?" a user asked "Can anyone ID the KDE theme used in the 13 Pro announcement?" and the author's answer was relayed: "As a personal side-project, I coded this up as a GNOME theme (with some AI assistance, full disclosure) and have been using it as my daily driver" (https://community.frame.work/t/13-pro-kde-plasma-theme/82042, 2026-04 [community]). A second thread, "Framework 13 Pro Cool Theme" (https://community.frame.work/t/framework-13-pro-cool-theme/82025 [community]), shows users assumed it was KDE ("Looks like KDE with some high contrast theme, and custom icons"; "it really is a GNOME theme with Dash-to-Dock in spite of the Plasma logo on the menu button on some screenshots") and asked whether Framework would release it.
+- What it is: a GNOME theme by a Framework employee, published as "an unofficial personal side project". In the Framework forum thread "13 Pro KDE Plasma theme?" a user asked "Can anyone ID the KDE theme used in the 13 Pro announcement?" and the author's answer was relayed: "As a personal side-project, I coded this up as a GNOME theme [...] and have been using it as my daily driver" (https://community.frame.work/t/13-pro-kde-plasma-theme/82042, 2026-04 [community]). A second thread, "Framework 13 Pro Cool Theme" (https://community.frame.work/t/framework-13-pro-cool-theme/82025 [community]), shows users assumed it was KDE ("Looks like KDE with some high contrast theme, and custom icons"; "it really is a GNOME theme with Dash-to-Dock in spite of the Plasma logo on the menu button on some screenshots") and asked whether Framework would release it.
 - Look: dark, high-contrast, outlined. Design tokens from its README: background `#000000`, accent/stroke `#BDA7F0` (lavender), highlight `#FF7447` (orange), surface `#191919`; font DM Mono (downloaded by the installer). See 01-framework-brand-and-design.md for how these relate to Framework's brand colours.
 - Build: `themes/gnome-prism/{gnome-shell,gtk-3.0,gtk-4.0}` CSS, an icon theme (`icons/gnome-prism/{scalable,256x256}`), one wallpaper JPEG, per-application themes under `apps/` (kitty, ghostty, tilix, firefox, vivaldi, vscode, cursor, mixxx), a Dash to Panel configuration, and 3,100 lines of shell (`install.sh` 869, `setup_bottom_panel.sh` 1,321, `uninstall.sh` 153, tests 327).
 - Licence: MIT (theme); an optional screensaver extension lives in a separate repository under AGPL-3.0 "to avoid mixing licenses in one repo" (README).
@@ -402,7 +452,7 @@ A Python daemon plus Plasma widget that generates light and dark colour schemes 
 - Selection: the active theme is stored in `~/.config/Kvantum/kvantum.kvconfig` (`[General] theme=NAME`) and normally set with `kvantummanager`; the Qt style must separately be set to `kvantum` (Plasma: `widgetStyle=kvantum` or `kvantum-dark`; elsewhere `QT_STYLE_OVERRIDE=kvantum`, `INSTALL.md:192`).
 - How themes ship it: copy the directory (vinceliuice installers), a store zip (Utterly), or a distribution package; none of the studied installers writes `kvantum.kvconfig`, so the user must open Kvantum Manager. Garuda lists `[kvantum.kvconfig][General] theme=...` in its Global Theme `defaults`, which Plasma does not read (A.0).
 - Coupling to Qt/KWin releases, from its own `ChangeLog`: 1.1.9 "workaround for a regression that started with the blur effect of KWin 6.5", "Removed the workaround for RTL menus of Qt 6.11", "workaround ... for local URLs in Qt 6.12"; 1.1.7 "workaround for a backward incompatible change in the behavior of submenus of Qt 6.11 on Wayland". Kvantum is actively maintained, and it needs to be.
-- Cost: a second engine to install (not present by default on any mainstream KDE distribution), a second light/dark switch that Plasma does not drive (the Kvantum theme does not change when the Plasma colour scheme changes unless the theme follows the palette), no effect on QML/Kirigami applications (they use the QQC2 desktop style bridge only when the QStyle supports it), and, per the Plasma 6.6 forum report in A.8, SVG-based styles share the fractional-scaling artefacts of SVG decorations.
+- Cost: a second engine to install (not present by default on any mainstream KDE distribution), a second light/dark switch that Plasma does not drive (the Kvantum theme does not change when the Plasma colour scheme changes unless the theme follows the palette), QML/Kirigami applications are reached only indirectly, through the qqc2-desktop-style bridge that paints Qt Quick controls with the active QStyle (not verified here how completely Kvantum covers that path), and, per the Plasma 6.6 forum report in A.8, an SVG-based Kvantum style showed the same fractional-scaling artefacts as SVG decorations.
 
 ### E.5 plasma-sdk in 6.8
 
@@ -569,5 +619,5 @@ Rough yearly cost for a one-person project, in "release-day checks": a Bezel bui
 6. Which Plasma version introduced `DefaultLightLookAndFeel`/`DefaultDarkLookAndFeel` and the automatic switcher (present in 6.8 source; first version not established here). Affects the minimum supported version.
 7. Is there a Klassy branch for 6.8 and does Darkly 0.7.0 build against it? Only relevant if a compiled style is ever recommended as an optional companion.
 8. Slimbook's and Manjaro's current Plasma settings packages were not obtained (B.9).
-9. TUXEDO's `[kwinrc][LockScreen] LayoutName` and the top-level `[KSplash]` / `[Wallpaper]` groups in several vendors' `defaults` are outside the key list read at `klookandfeelmanager.cpp:418-546`; confirm with 04 whether other code paths (wallpaper, lock screen) consume them in 6.8.
+9. TUXEDO's `[kwinrc][LockScreen] LayoutName`, `[kwinrc][DesktopSwitcher] LayoutName` and the top-level `[KSplash]` group used by several vendors are not in the key list read at `klookandfeelmanager.cpp:418-546` (`[Wallpaper]` is read elsewhere, see A.0). Confirm with 04 and a lab test which of these still have an effect in 6.8, and whether the fallback to the package's own splash works as read.
 10. Licence/trademark position for a "Prism-inspired" preset name and for any Framework logo use (see 01).
