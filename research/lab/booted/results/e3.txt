@@ -1,62 +1,32 @@
 == 0. test dark active
-   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=255,0,255 ColorSchemeHash=2c950cd9 border= |   thickness=60
+   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=255,0,255 ColorSchemeHash=2c950cd9 border= | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
 Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
 == 1. plain logout and login
 logged out after about 0 s
-logged in after about 0 s
-   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=255,0,255 ColorSchemeHash=2c950cd9 border= |   thickness=60
+logged in after about 1 s
+   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=255,0,255 ColorSchemeHash=2c950cd9 border= | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
 Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
 -- config diff:
-161a162
-> shell=org.kde.plasma.desktop
 -- sync log:
-743.511 [26189 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
-743.861 [26189 svc] done id=org.example.booted.dark
+435.103 [50584 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+435.952 [50584 svc] done id=org.example.booted.dark
 == 2. theme files updated while logged out: accent 255,0,255 -> 0,200,0 and a new default BorderSize=Large
 logged out after about 0 s
-logged in after about 0 s
-   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border= |   thickness=60
+logged in after about 1 s
+   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border= | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
 Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
-755.332 [26568 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
-755.732 [26568 svc] done id=org.example.booted.dark
+448.840 [50940 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+449.121 [50940 svc] done id=org.example.booted.dark
 -- apply again by hand (--keep-auto):
-   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large |   thickness=60
+   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large | AnimationDurationFactor=0.5 ShadowStrength=128 thickness=60
 Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
 == 3. change to Breeze while logged in, log in again
    package=org.kde.breeze.desktop LnF= focus=DecorationFocus=61,174,233 ColorSchemeHash=9980f096 border=BorderSize=Large |   thickness=46
 Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
 logged out after about 0 s
-logged in after about 0 s
+logged in after about 1 s
    package=org.kde.breeze.desktop LnF= focus=DecorationFocus=61,174,233 ColorSchemeHash=9980f096 border=BorderSize=Large |   thickness=46
 Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
-773.420 [27038 svc] start id=org.kde.breeze.desktop cfgdirs-ok WAYLAND_DISPLAY=wayland-1
-773.492 [27038 svc] done id=org.kde.breeze.desktop
+468.312 [51407 svc] start id=org.kde.breeze.desktop cfgdirs-ok WAYLAND_DISPLAY=wayland-1
+468.346 [51407 svc] done id=org.kde.breeze.desktop
 == 4. Breeze -> test dark one second before logging out (follower may not finish)
-logged out after about 0 s
-logged in after about 0 s
-   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large |   thickness=60
-Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
-783.900 [27303 svc] align: wrote AlignLeft
-783.918 [27303 svc] panel 2: height 46 -> 60
-783.931 [27303 svc] done id=org.example.booted.dark
-784.955 [27422 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
-785.123 [27422 svc] done id=org.example.booted.dark
-== 5. automatic day/night on, day now; the schedule becomes night while logged out
-   package=org.example.booted.light LnF=LookAndFeelPackage=org.example.booted.light focus=DecorationFocus=0,200,0 ColorSchemeHash=3c1eaddb border=BorderSize=Large |   thickness=60
-Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
-   saved schedule: SerializedSchedule=AAAAAQAAAAgAAAGizL5nAAAAAAAAAAGizBmbgAAAAaLMGoXgAAAAAQAAAaLNYzKAAAABos1kHOAAAAGi0eTDAAAAAAAAAAGi0T/3gAAAAaLRQOHgAAAAAQAAAaLSiY6AAAA
-logged out after about 0 s
-logged in after about 0 s
-   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large |   thickness=60
-Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
-805.553 [27863 svc] start id=org.example.booted.light cfgdirs-ok WAYLAND_DISPLAY=wayland-1
-805.750 [27863 svc] done id=org.example.booted.light
-806.089 [28007 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
-806.315 [28007 svc] done id=org.example.booted.dark
-== 6. log in again at night
-logged out after about 0 s
-logged in after about 0 s
-   package=org.example.booted.dark LnF=LookAndFeelPackage=org.example.booted.dark focus=DecorationFocus=0,200,0 ColorSchemeHash=063ccfe0 border=BorderSize=Large |   thickness=60
-Id=bootedtest-follow.path ActiveState=active Result=success  Id=bootedtest-follow.service ActiveState=inactive Result=success
-816.964 [28245 svc] start id=org.example.booted.dark cfgdirs-ok WAYLAND_DISPLAY=wayland-1
-817.211 [28245 svc] done id=org.example.booted.dark

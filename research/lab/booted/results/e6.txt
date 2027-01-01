@@ -1,34 +1,60 @@
 == original (stock panel plus a second one)
+[PlasmaViews][Panel 18]
+floating=1
+shell=org.kde.plasma.desktop
+
 [PlasmaViews][Panel 2]
-floating=0
+floating=1
+shell=org.kde.plasma.desktop
 
 [PlasmaViews][Panel 2][Defaults]
 thickness=46
 
 [Updates]
-2 bottom 46 true adaptive fill none left
-18 top 0 true adaptive fill none left
+2 bottom 46 true adaptive fill none center
+18 top 30 true adaptive fill none center
 
 == restyle: floating true, height 40, opacity translucent, lengthMode fit
 
+[PlasmaViews][Panel 18]
+floating=1
+panelLengthMode=1
+panelOpacity=2
+shell=org.kde.plasma.desktop
+
+[PlasmaViews][Panel 18][Defaults]
+thickness=40
+
 [PlasmaViews][Panel 2]
-floating=0
+floating=1
+panelLengthMode=1
+panelOpacity=2
+shell=org.kde.plasma.desktop
 
 [PlasmaViews][Panel 2][Defaults]
-thickness=46
+thickness=40
 
 [Updates]
-2 bottom 40 true translucent fit none left
-18 top 40 true translucent fit none left
+2 bottom 40 true translucent fit none center
+18 top 40 true translucent fit none center
 
-== restore through the API from: 2,46,true,adaptive,fill;18,0,true,adaptive,fill
+== restore through the API from: 2,46,true,adaptive,fill;18,30,true,adaptive,fill
 
 
-2 bottom 46 true adaptive fill none left
-18 top 0 true adaptive fill none left
+2 bottom 46 true adaptive fill none center
+18 top 30 true adaptive fill none center
 
 -- diff of plasmashellrc against the original:
-identical
+2a3,4
+> panelLengthMode=0
+> panelOpacity=0
+4a7,9
+> [PlasmaViews][Panel 18][Defaults]
+> thickness=30
+> 
+6a12,13
+> panelLengthMode=0
+> panelOpacity=0
 == the same, then delete the keys that were absent with kwriteconfig6 while plasmashell runs
 identical
 
@@ -36,23 +62,14 @@ identical
 -- after plasmashell wrote the file again:
 identical
 -- after a restart of plasmashell:
-0a1,8
-> [PlasmaViews][Panel 18]
-> floating=1
-> panelLengthMode=0
-> panelOpacity=0
-> 
-> [PlasmaViews][Panel 18][Defaults]
-> thickness=0
-> 
-2c10,12
-< floating=0
----
-> floating=1
-> panelLengthMode=0
-> panelOpacity=0
-2 bottom 46 true adaptive fill none left
-18 top 0 true adaptive fill none left
+identical
+2 bottom 46 true adaptive fill none center
+18 top 30 true adaptive fill none center
+
+== with the shell stopped: delete the absent keys, start it again
+identical
+2 bottom 46 true adaptive fill none center
+18 top 30 true adaptive fill none center
 
 == whole layout: stop the shell, save, replace the layout, restore
 -- does a plain restart change the files?
@@ -62,7 +79,17 @@ identical
 2 bottom 46 true adaptive fill none center
 20 left 90 true adaptive fill none center
 
-Job for plasma-plasmashell.service failed because start of the service was attempted too often.
-See "systemctl --user status plasma-plasmashell.service" and "journalctl --user -xeu plasma-plasmashell.service" for details.
-To force a start use "systemctl --user reset-failed plasma-plasmashell.service"
-followed by "systemctl --user start plasma-plasmashell.service" again.
+-- files after restore:
+identical
+-- shown:
+identical
+s "org.kde.image"
+-- and after another stop (everything flushed):
+identical
+plasmashell restarts counted by systemd: 0
+/usr/bin/qdbus6
+/usr/bin/qdbusviewer6
+/usr/lib/qt6/bin/qdbus
+/usr/lib/qt6/bin/qdbuscpp2xml
+/usr/lib/qt6/bin/qdbusviewer
+/usr/lib/qt6/bin/qdbusxml2cpp

@@ -34,7 +34,10 @@ extra_off() { # NAME FILE KEY GROUP...
 }
 js() { busctl --user --timeout=10 call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$1" | sed 's/^s "//; s/"$//; s/\\n/\n/g'; }
 panels_on() {  # records "id old-height", sets 60; a panel already recorded is never touched again
-    js "panels().forEach(p => print(p.id + ' ' + p.height + '\n'))" | while read -r id h; do
+    # Right after a login the panels have no window yet and report fallback values (height 0 if none is stored): wait for real ones.
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+        ps=$(js "panels().forEach(p => print(p.id + ' ' + p.height + '\n'))"); [ -n "$ps" ] && ! echo "$ps" | grep -q ' 0$' && break; sleep 0.5; done
+    echo "$ps" | while read -r id h; do [ "$h" = 0 ] && continue
         [ -n "$id" ] && [ ! -s "$ST/extras/panel-$id" ] || continue
         printf 'written\n%s\n' "$h" > "$ST/extras/panel-$id"
         js "panelById($id).height = 60" > /dev/null; log "panel $id: height $h -> 60"

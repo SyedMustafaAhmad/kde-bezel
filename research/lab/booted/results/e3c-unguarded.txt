@@ -1,0 +1,19 @@
+new home
+logged in after about 1 s
+before: s "2 bottom 46 true adaptive fill none center 0 | 18 top 30 true adaptive fill none center 0 | "
+[PlasmaViews][Panel 2][Defaults]
+thickness=46
+logged out after about 0 s
+logged in after about 1 s
+233.335 [48111 svc] start id=org.example.booted.dark XDG_CONFIG
+233.717 [48111 svc] panel 2: height 46 -> 60
+234.078 [48111 svc] panel 18: height 0 -> 60
+==> /home/lab/.local/state/bootedtest/extras/panel-18 <==
+written
+0
+
+==> /home/lab/.local/state/bootedtest/extras/panel-2 <==
+written
+46
+active: s "2 bottom 60 true translucent fill none center 0 | 18 top 60 true translucent fill none center 0 | "
+after leaving: s "2 bottom 46 true adaptive fill none center 0 | 18 top 12 true adaptive fill none center 0 | "

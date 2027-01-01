@@ -14,3 +14,7 @@ Status: INTERIM. E1, E2, E3 done; E4 to E8 pending. Scripts and raw output: `lab
 | E2 | lost event | a change that lands in the last ms of a run is lost (path unit does not watch while its service runs, systemd path.c:557-558): 1 of 60 rounds | `results/e2b-no-limits.txt` |
 | E2 | overlap | without a lock two parallel runs marked extras as "changed by the user" for good; with flock clean | `results/e2c.txt` |
 | E3 | login path | follower runs once per login, nothing misfires, also without lingering; colour changes of an updated theme are picked up at login, changed defaults are not | `results/e3.txt`, `e3b.txt` |
+| E4 | complete undo | clean on a heavily customised desktop and on a fresh profile, also with changes made while the theme was active and when undone while logged out; only leftover: an empty `breezerc` | `results/e4-custom.txt`, `e4b.txt`; prototype `baseline.sh` |
+| E5 | remove one variant | other variant complete; schedule then falls to stock Breeze with an inconsistent LookAndFeelPackage; Dark Mode switch does nothing; the path unit can watch the look-and-feel directory (1 activation) | `results/e5.txt` |
+| E6 | panels | values come back, text does not while plasmashell runs (it rewrites from memory, up to 10 s later); whole-layout restore with the shell stopped is byte-identical; plasmashell unit refuses more than 3 starts in 60 s | `results/e6.txt` |
+| E6 | trap | during a login panels have no window yet and report height 0; recording that gave a 12 px panel after leaving | `results/e3c-*.txt` |

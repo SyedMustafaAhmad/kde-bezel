@@ -14,3 +14,10 @@ D=$R/etc/systemd/user/plasma-kwin_wayland.service.d; mkdir -p "$D"
 printf '[Service]\nExecStart=\nExecStart=/usr/bin/kwin_wayland_wrapper --xwayland --virtual --width 1920 --height 1200\n' > "$D/10-virtual.conf"
 # PowerDevil waits for hardware services that do not exist here (up to 90 s), which keeps plasma-workspace.target in "starting"; mask it in the rig.
 ln -sf /dev/null "$R/etc/systemd/user/plasma-powerdevil.service"
+# Compositing without a GPU: the visual rig's preload shim (needs gcc in the root; the file capability would disable LD_PRELOAD).
+# Without it KWin never sends frame callbacks and plasmashell creates no panel views after a login.
+if [ -x "$R/usr/bin/gcc" ]; then
+  cp "$(dirname "$(readlink -f "$0")")/../visual/fake-udmabuf.c" "$R/usr/local/src/"
+  chroot "$R" /bin/bash -c 'gcc -shared -fPIC -O2 -o /usr/local/lib/fake-udmabuf.so /usr/local/src/fake-udmabuf.c -ldl; setcap -r /usr/bin/kwin_wayland || true'
+  printf '[Service]\nEnvironment=LD_PRELOAD=/usr/local/lib/fake-udmabuf.so\n' > "$D/20-shim.conf"
+fi
